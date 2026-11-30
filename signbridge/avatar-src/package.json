@@ -1,0 +1,20 @@
+{
+  "name": "avatar-src",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "@pixiv/three-vrm": "^3.5.5",
+    "esbuild": "^0.28.2",
+    "kalidokit": "^1.1.5",
+    "onnxruntime-web": "^1.31.1",
+    "three": "^0.187.0"
+  }
+}

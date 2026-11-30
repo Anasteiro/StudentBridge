@@ -1,0 +1,739 @@
+{
+ "_help": "Lecture signs (15/11), read by matcher.SignLibrary on top of library.json: 'new' signs are added when their id and gloss are not there yet, 'words' adds trigger words to signs that exist, 'stop' words are skipped. 'video' = a Dicta-Sign video to convert (recorder: from sign videos). tools/record_plan.py prints what is left to record.",
+ "new": [
+  {
+   "id": "lec_programming",
+   "gloss": "ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ",
+   "words": [
+    "προγραμματισμός",
+    "προγραμματισμό",
+    "προγραμματισμού",
+    "προγραμματίζω",
+    "προγραμματίζουμε",
+    "προγραμματιστικό",
+    "προγραμματιστικά",
+    "προγραμματιστής",
+    "προγραμματιστές"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_character_symbol",
+   "gloss": "ΧΑΡΑΚΤΗΡΑΣ",
+   "words": [
+    "χαρακτήρας",
+    "χαρακτήρα",
+    "χαρακτήρες",
+    "χαρακτήρων"
+   ],
+   "pack": "lecture",
+   "video": null,
+   "note": "ΠΡΟΣΟΧΗ: το ΧΑΡΑΚΤΗΡΑΣ του Dicta-Sign είναι ο χαρακτήρας ανθρώπου, όχι γράμμα/σύμβολο κειμένου"
+  },
+  {
+   "id": "lec_user",
+   "gloss": "ΧΡΗΣΤΗΣ",
+   "words": [
+    "χρήστης",
+    "χρήστη",
+    "χρήστες",
+    "χρηστών"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_make",
+   "gloss": "ΦΤΙΑΧΝΩ",
+   "words": [
+    "φτιάχνω",
+    "φτιάχνουμε",
+    "φτιάξω",
+    "φτιάξουμε",
+    "φτιάξεις",
+    "φτιάξαμε",
+    "έφτιαξα"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/517.mp4"
+  },
+  {
+   "id": "lec_put",
+   "gloss": "ΒΑΖΩ",
+   "words": [
+    "βάζω",
+    "βάζουμε",
+    "βάλω",
+    "βάλουμε",
+    "βάλετε",
+    "βάλει",
+    "έβαλα"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/697.mp4"
+  },
+  {
+   "id": "lec_here",
+   "gloss": "ΕΔΩ",
+   "words": [
+    "εδώ"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/416.mp4"
+  },
+  {
+   "id": "lec_deal_with",
+   "gloss": "ΑΣΧΟΛΟΥΜΑΙ",
+   "words": [
+    "ασχολούμαι",
+    "ασχολείσαι",
+    "ασχολούμαστε",
+    "ασχοληθώ",
+    "ασχοληθεί",
+    "ασχοληθείς",
+    "ασχοληθούν"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_thing",
+   "gloss": "ΠΡΑΓΜΑ",
+   "words": [
+    "πράγμα",
+    "πράγματα",
+    "πραγμάτων"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_applause",
+   "gloss": "ΧΕΙΡΟΚΡΟΤΗΜΑ",
+   "words": [
+    "χειροκρότημα",
+    "χειροκροτήματα",
+    "χειροκροτώ",
+    "χειροκροτήσαμε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_at_least",
+   "gloss": "ΤΟΥΛΑΧΙΣΤΟΝ",
+   "words": [
+    "τουλάχιστον"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_other",
+   "gloss": "ΑΛΛΟΣ",
+   "words": [
+    "άλλος",
+    "άλλη",
+    "άλλο",
+    "άλλου",
+    "άλλον"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/618.mp4"
+  },
+  {
+   "id": "lec_something",
+   "gloss": "ΚΑΤΙ",
+   "words": [
+    "κάτι"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_someone",
+   "gloss": "ΚΑΠΟΙΟΣ",
+   "words": [
+    "κάποιος",
+    "κάποια",
+    "κάποιο",
+    "κάποιοι",
+    "κάποιες",
+    "κάποιον"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_name",
+   "gloss": "ΟΝΟΜΑ",
+   "words": [
+    "όνομα",
+    "ονόματα",
+    "ονόματος",
+    "λέγομαι",
+    "λέγεται",
+    "λέγεσαι",
+    "ονομάζεται"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/565.mp4"
+  },
+  {
+   "id": "lec_reason",
+   "gloss": "ΑΙΤΙΑ",
+   "words": [
+    "λόγος",
+    "λόγο",
+    "λόγους",
+    "αιτία"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/711.mp4"
+  },
+  {
+   "id": "lec_experience",
+   "gloss": "ΕΜΠΕΙΡΙΑ",
+   "words": [
+    "εμπειρία",
+    "εμπειρίες"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_interesting",
+   "gloss": "ΕΝΔΙΑΦΕΡΟΝ",
+   "words": [
+    "ενδιαφέρον",
+    "ενδιαφέροντα",
+    "ενδιαφέρει",
+    "ενδιαφέρουν",
+    "ενδιαφέροντες"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_maybe",
+   "gloss": "ΙΣΩΣ",
+   "words": [
+    "ίσως"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_time_occasion",
+   "gloss": "ΦΟΡΑ",
+   "words": [
+    "φορά",
+    "φορές"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_usually",
+   "gloss": "ΣΥΝΗΘΩΣ",
+   "words": [
+    "συνήθως"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_depends",
+   "gloss": "ΕΞΑΡΤΑΤΑΙ",
+   "words": [
+    "εξαρτάται",
+    "εξαρτώνται"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_always",
+   "gloss": "ΠΑΝΤΑ",
+   "words": [
+    "πάντα",
+    "πάντοτε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_more",
+   "gloss": "ΠΙΟ",
+   "words": [
+    "πιο",
+    "πιο_πολύ",
+    "περισσότερο",
+    "περισσότερα",
+    "περισσότερη"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_communicate",
+   "gloss": "ΕΠΙΚΟΙΝΩΝΩ",
+   "words": [
+    "επικοινωνώ",
+    "επικοινωνία",
+    "επικοινωνήσεις",
+    "επικοινωνείτε",
+    "επικοινωνούμε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_element",
+   "gloss": "ΣΤΟΙΧΕΙΟ",
+   "words": [
+    "στοιχείο",
+    "στοιχεία"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_application",
+   "gloss": "ΕΦΑΡΜΟΓΗ",
+   "words": [
+    "εφαρμογή",
+    "εφαρμογές"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_opinion",
+   "gloss": "ΑΠΟΨΗ",
+   "words": [
+    "άποψη",
+    "απόψεις"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_when",
+   "gloss": "ΟΤΑΝ",
+   "words": [
+    "όταν"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_become",
+   "gloss": "ΓΙΝΟΜΑΙ",
+   "words": [
+    "γίνεται",
+    "γίνονται",
+    "έγινε",
+    "γίνει"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_agree",
+   "gloss": "ΣΥΜΦΩΝΩ",
+   "words": [
+    "συμφωνώ",
+    "συμφωνούμε",
+    "συμφωνήσω",
+    "συμφωνείς"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_algorithm",
+   "gloss": "ΑΛΓΟΡΙΘΜΟΣ",
+   "words": [
+    "αλγόριθμος",
+    "αλγόριθμο",
+    "αλγορίθμου",
+    "αλγόριθμοι"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_discuss",
+   "gloss": "ΣΥΖΗΤΩ",
+   "words": [
+    "συζητώ",
+    "συζητάμε",
+    "συζητήσουμε",
+    "συζήτηση"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_none",
+   "gloss": "ΚΑΝΕΝΑΣ",
+   "words": [
+    "κανένας",
+    "κανένα",
+    "καμία",
+    "κανέναν"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_prefer",
+   "gloss": "ΠΡΟΤΙΜΩ",
+   "words": [
+    "προτιμώ",
+    "προτιμάς",
+    "προτιμούσα"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_variable",
+   "gloss": "ΜΕΤΑΒΛΗΤΗ",
+   "words": [
+    "μεταβλητή",
+    "μεταβλητές"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_case",
+   "gloss": "ΠΕΡΙΠΤΩΣΗ",
+   "words": [
+    "περίπτωση",
+    "περιπτώσεις"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_every",
+   "gloss": "ΚΑΘΕ",
+   "words": [
+    "κάθε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_better",
+   "gloss": "ΚΑΛΥΤΕΡΑ",
+   "words": [
+    "καλύτερα",
+    "καλύτερο",
+    "καλύτερος"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_often",
+   "gloss": "ΣΥΧΝΑ",
+   "words": [
+    "συχνά"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/606.mp4"
+  },
+  {
+   "id": "lec_until",
+   "gloss": "ΜΕΧΡΙ",
+   "words": [
+    "μέχρι"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_like",
+   "gloss": "ΑΡΕΣΕΙ",
+   "words": [
+    "αρέσει",
+    "αρέσουν",
+    "άρεσε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_fast",
+   "gloss": "ΓΡΗΓΟΡΑ",
+   "words": [
+    "γρήγορα",
+    "γρήγορος",
+    "γρήγορο"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_try",
+   "gloss": "ΠΡΟΣΠΑΘΩ",
+   "words": [
+    "προσπαθώ",
+    "προσπαθούμε",
+    "προσπαθήσουμε",
+    "προσπάθεια"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_then",
+   "gloss": "ΤΟΤΕ",
+   "words": [
+    "τότε"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_difficult",
+   "gloss": "ΔΥΣΚΟΛΟ",
+   "words": [
+    "δύσκολο",
+    "δύσκολα",
+    "δύσκολος",
+    "δυσκολεύομαι",
+    "δυσκολευόμαστε",
+    "δυσκολούτσικα"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_boring",
+   "gloss": "ΒΑΡΕΤΟ",
+   "words": [
+    "βαρετό",
+    "βαρετός",
+    "βαρετά"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_welcome",
+   "gloss": "ΚΑΛΩΣΟΡΙΖΩ",
+   "words": [
+    "καλωσορίζω",
+    "καλωσορίσουμε",
+    "καλώς_ήρθατε",
+    "καλωσόρισμα"
+   ],
+   "pack": "lecture",
+   "video": null
+  },
+  {
+   "id": "lec_hear",
+   "gloss": "ΑΚΟΥΩ",
+   "words": [
+    "ακούω",
+    "ακούσω",
+    "ακούμε",
+    "ακούσατε"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/409.mp4"
+  },
+  {
+   "id": "lec_play",
+   "gloss": "ΠΑΙΖΩ",
+   "words": [
+    "παίζω",
+    "παίζουμε",
+    "παίζεις",
+    "παίξεις"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/663.mp4"
+  },
+  {
+   "id": "lec_world",
+   "gloss": "ΚΟΣΜΟΣ",
+   "words": [
+    "κόσμος",
+    "κόσμο",
+    "κόσμου"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1034.mp4"
+  },
+  {
+   "id": "lec_talk",
+   "gloss": "ΜΙΛΩ",
+   "words": [
+    "μιλώ",
+    "μιλάμε",
+    "μιλήσουμε",
+    "μιλήσετε",
+    "μιλάει"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/828.mp4"
+  },
+  {
+   "id": "lec_moment",
+   "gloss": "ΣΤΙΓΜΗ",
+   "words": [
+    "στιγμή",
+    "στιγμής"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/547.mp4"
+  },
+  {
+   "id": "lec_language",
+   "gloss": "ΓΛΩΣΣΑ",
+   "words": [
+    "γλώσσα",
+    "γλώσσες"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/930.mp4"
+  },
+  {
+   "id": "lec_enough",
+   "gloss": "ΑΡΚΕΤΑ",
+   "words": [
+    "αρκετά",
+    "αρκετός"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/285.mp4"
+  },
+  {
+   "id": "lec_story",
+   "gloss": "ΙΣΤΟΡΙΑ",
+   "words": [
+    "ιστορία",
+    "ιστορίες"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/420.mp4"
+  },
+  {
+   "id": "lec_past",
+   "gloss": "ΠΑΡΕΛΘΟΝ",
+   "words": [
+    "παρελθόν"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/636.mp4"
+  },
+  {
+   "id": "lec_somewhere",
+   "gloss": "ΚΑΠΟΥ",
+   "words": [
+    "κάπου"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/818.mp4"
+  },
+  {
+   "id": "lec_use",
+   "gloss": "ΧΡΗΣΙΜΟΠΟΙΩ",
+   "words": [
+    "χρησιμοποιώ",
+    "χρησιμοποιούμε",
+    "χρησιμοποιήσω",
+    "χρησιμοποιείς"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/971.mp4"
+  },
+  {
+   "id": "lec_hope",
+   "gloss": "ΕΛΠΙΖΩ",
+   "words": [
+    "ελπίζω",
+    "ελπίζουμε"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/421.mp4"
+  },
+  {
+   "id": "lec_environment",
+   "gloss": "ΠΕΡΙΒΑΛΛΟΝ",
+   "words": [
+    "περιβάλλον",
+    "περιβάλλοντα"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/288.mp4"
+  },
+  {
+   "id": "lec_automatic",
+   "gloss": "ΑΥΤΟΜΑΤΟΣ",
+   "words": [
+    "αυτόματα",
+    "αυτόματος",
+    "αυτοματοποιήσαμε",
+    "αυτοματοποιήθηκε",
+    "αυτοματισμός"
+   ],
+   "pack": "lecture",
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/55.mp4"
+  }
+ ],
+ "words": {
+  "ΕΧΩ": [
+   "υπάρχει",
+   "υπάρχουν"
+  ],
+  "ΤΕΛΕΙΩΝΩ": [
+   "τερματίζω",
+   "τερματίσει",
+   "τερματίσουμε",
+   "τερματίστηκε"
+  ],
+  "ΠΟΛΥ": [
+   "πάρα_πολύ"
+  ],
+  "ΜΠΟΡΩ": [
+   "δυνατότητα"
+  ],
+  "ΑΛΗΘΕΙΑ": [
+   "πραγματικότητα"
+  ],
+  "ΘΕΛΩ": [
+   "θες"
+  ],
+  "ΕΛΕΓΧΩ": [
+   "τσεκάρω",
+   "τσεκάρεις",
+   "τσεκάρετε"
+  ]
+ },
+ "stop": [
+  "ούτω",
+  "καθεξής",
+  "κτλ",
+  "κλπ",
+  "κιόλας"
+ ],
+ "check_recorded": [
+  "ΚΑΝΩ",
+  "ΑΡΑ",
+  "ΠΙΝΑΚΑΣ",
+  "ΔΙΑΦΟΡΕΤΙΚΟ",
+  "ΠΑΝΕΠΙΣΤΗΜΙΟ",
+  "ΥΠΟΛΟΓΙΣΤΗΣ",
+  "ΔΙΑΛΕΞΗ",
+  "ΤΕΛΕΥΤΑΙΟ",
+  "ΧΡΟΝΙΑ"
+ ]
+}

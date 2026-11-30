@@ -1,0 +1,8 @@
+# FacePilot Desktop (SPEC §10). Run-time: the legacy app's own dependencies, same versions.
+# mediapipe 0.10.35+ (incl. the legacy app's 1.2.3) contain a Google analytics logger (clearcut, play.googleapis.com)
+# that phones home from inside the native library: measured. 0.10.21 has none. build.bat re-checks.
+mediapipe==0.10.21        # Apache-2.0: Face Landmarker
+opencv-python>=4.9,<5      # Apache-2.0: camera (mediapipe 0.10.21 brings its own opencv-contrib; this pins a compatible one)
+PyAutoGUI==0.9.54         # BSD: moves the real mouse / presses keys
+# Build-time only (not shipped as a dependency of the app itself):
+pyinstaller>=6.10         # GPL-2.0 with bootloader exception: the built .exe may carry any licence

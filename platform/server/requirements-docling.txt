@@ -1,0 +1,2 @@
+# Optional: much better PDF reading (layout, reading order, tables). Large download (~2-3 GB with models).
+docling>=2.30

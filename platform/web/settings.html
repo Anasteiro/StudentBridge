@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Ρυθμίσεις · StudentBridge</title>
+</head>
+<body class="sb" data-page="settings">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1" class="settings-wrap">
+  <div class="page-head">
+    <div>
+      <h1>Ρυθμίσεις</h1>
+      <p>Ισχύουν σε όλο το StudentBridge: στις σελίδες, στις σημειώσεις, στη νοηματική και στο FacePilot. Αποθηκεύονται μόνο σε αυτόν τον υπολογιστή.</p>
+    </div>
+    <p class="saved" id="saved" role="status" aria-live="polite"></p>
+  </div>
+
+  <form id="f" class="settings" novalidate>
+    <details class="set-group card" id="sg-read" open>
+      <summary>
+        <span class="sg-t">Ανάγνωση &amp; εμφάνιση</span>
+        <span class="sg-s">Χρώματα, μέγεθος γραμμάτων, προφίλ ClearNotes, φωνή και οδηγός «Τι σε βοηθά;»</span>
+      </summary>
+      <div class="sg-body">
+        <section aria-labelledby="look-h">
+          <header><h2 id="look-h">Εμφάνιση</h2><p>Χρώματα και μέγεθος κειμένου.</p></header>
+          <div>
+            <fieldset class="field">
+              <legend class="label">Χρώματα</legend>
+              <div class="themes">
+                <label class="theme"><input type="radio" name="theme" value="auto"><span class="swatch" style="background:linear-gradient(90deg,#f6f7fb 50%,#111318 50%)"></span>Αυτόματα</label>
+                <label class="theme"><input type="radio" name="theme" value="light"><span class="swatch" style="background:#f6f7fb"><i style="background:#1c1d22"></i><i style="background:#1f5fbf"></i></span>Ανοιχτά</label>
+                <label class="theme"><input type="radio" name="theme" value="cream"><span class="swatch" style="background:#f7f2e4"><i style="background:#1c1d22"></i><i style="background:#1a52a8"></i></span>Κρεμ χαρτί</label>
+                <label class="theme"><input type="radio" name="theme" value="dark"><span class="swatch" style="background:#111318"><i style="background:#eceef3"></i><i style="background:#8ab4ff"></i></span>Σκούρα</label>
+                <label class="theme"><input type="radio" name="theme" value="contrast"><span class="swatch" style="background:#000;border-color:#fff"><i style="background:#fff"></i><i style="background:#99c2ff"></i></span>Υψηλή αντίθεση</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="font_scale">Μέγεθος κειμένου</label>
+              <div class="range"><input type="range" id="font_scale" min="0.8" max="2" step="0.1"><output for="font_scale" id="font_scale-o"></output></div>
+            </div>
+            <div class="field"><label class="check"><input type="checkbox" id="reduce_motion"><span>Λιγότερη κίνηση
+              <small>Χωρίς κινήσεις και εφέ όταν ανοίγουν ή κλείνουν στοιχεία και όταν αλλάζεις σελίδα.</small></span></label></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="read-h">
+          <header><h2 id="read-h">Ανάγνωση</h2><p>Πώς σου ετοιμάζει τις σημειώσεις το ClearNotes. Μπορείς να το αλλάζεις όποτε θέλεις.</p></header>
+          <div>
+            <fieldset class="field">
+              <legend class="label">Πώς διαβάζεις καλύτερα</legend>
+              <div class="profiles" id="profiles"></div>
+            </fieldset>
+            <div class="field">
+              <label for="tts_rate">Ταχύτητα φωνής ανάγνωσης</label>
+              <div class="range"><input type="range" id="tts_rate" min="0.5" max="2" step="0.1"><output for="tts_rate" id="tts_rate-o"></output></div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="needs-h">
+          <header><h2 id="needs-h">Τι σε βοηθά</h2><p>Προαιρετικό. Προσαρμόζει αυτόματα τις ρυθμίσεις και μπορείς να το αλλάξεις όποτε θέλεις.</p></header>
+          <div>
+            <p class="privacy">Δεν το βλέπει κανείς άλλος: ούτε ο διδάσκων ούτε το ίδρυμα. Μένει σε αυτόν τον υπολογιστή. <a href="/privacy">Απόρρητο</a>.</p>
+            <fieldset class="field">
+              <legend class="sr-only">Τι σε βοηθά</legend>
+              <label class="check"><input type="checkbox" name="needs" value="dyslexia"><span>Δυσλεξία · δυσκολεύομαι να διαβάζω πυκνό κείμενο</span></label>
+              <label class="check"><input type="checkbox" name="needs" value="adhd"><span>ΔΕΠΥ / συγκέντρωση · χάνω εύκολα τη συγκέντρωσή μου</span></label>
+              <label class="check"><input type="checkbox" name="needs" value="lowvision"><span>Χαμηλή όραση · βλέπω καλύτερα με μεγάλα γράμματα και αντίθεση</span></label>
+              <label class="check"><input type="checkbox" name="needs" value="deaf"><span>Κώφωση / βαρηκοΐα · παρακολουθώ καλύτερα με νοηματική (ΕΝΓ)</span></label>
+              <label class="check"><input type="checkbox" name="needs" value="motor"><span>Κινητικά · χειρίζομαι δύσκολα ποντίκι ή πληκτρολόγιο</span></label>
+            </fieldset>
+            <div class="field">
+              <div><button type="button" class="small-btn" id="reopen-onb" data-sb-target>Άνοιγμα οδηγού «Τι σε βοηθά;»</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <details class="set-group card" id="sg-sign">
+      <summary>
+        <span class="sg-t">SignFlow · Νοηματική</span>
+        <span class="sg-s">Χαρακτήρας ΕΝΓ, δικός σου χαρακτήρας VRM, ταχύτητα</span>
+      </summary>
+      <div class="sg-body">
+        <section aria-labelledby="sign-h">
+          <header><h2 id="sign-h">SignFlow · Νοηματική</h2><p>Ο χαρακτήρας που αποδίδει τη διάλεξη στην ΕΝΓ. <span id="sign-state"></span></p></header>
+          <div>
+            <div class="field"><label class="check"><input type="checkbox" id="sign_enabled" data-sb-target><span>Εμφάνιση νοηματικής στον χώρο μελέτης
+              <small>Εναλλαγή οποτεδήποτε με το πλήκτρο <kbd>S</kbd>.</small></span></label></div>
+            <div class="field">
+              <label for="sign_speed">Ταχύτητα</label>
+              <div class="range"><input type="range" id="sign_speed" min="0.5" max="2" step="0.1"><output for="sign_speed" id="sign_speed-o"></output></div>
+              <p class="hint">Όταν ο διδάσκων μιλά γρήγορα, ο χαρακτήρας επιταχύνει μόνος του και δείχνει ως κείμενο τις λέξεις που μόνο συλλαβίζει.</p>
+            </div>
+            <div class="field"><label class="check"><input type="checkbox" id="sign_show_spelled"><span>Εμφάνιση συλλαβισμένων ή άγνωστων λέξεων
+              <small>Κάτω από τον χαρακτήρα, για να ξέρεις τι να ελέγξεις στις σημειώσεις.</small></span></label></div>
+            <fieldset class="field avatar-box" id="avatar-box">
+              <legend>Χαρακτήρας</legend>
+              <div id="avatar-off" class="state-box" role="status" hidden>
+                <p class="state-t">Το SignFlow δεν τρέχει τώρα</p>
+                <p class="state-d">Η λίστα χαρακτήρων φορτώνει όταν τρέχει η τοπική υπηρεσία νοηματικής.</p>
+                <div class="state-acts"><button type="button" class="small-btn" id="avatar-retry">Νέος έλεγχος</button></div>
+              </div>
+              <ul class="avatar-list" id="avatar-list"></ul>
+              <div id="avatar-tools">
+                <button type="button" class="small-btn" id="avatar-add" data-sb-target>Προσθήκη δικού μου χαρακτήρα (.vrm)…</button>
+                <input type="file" id="avatar-file" accept=".vrm" hidden aria-hidden="true" tabindex="-1">
+                <p class="hint">Μόνο VRM 0.x ή 1.0 (π.χ. από VRoid Studio), έως 64 MB. Ελέγχεται ότι έχει χέρια και δάχτυλα για νοηματική. Μένει σε αυτόν τον υπολογιστή.</p>
+              </div>
+              <p id="avatar-msg" class="avatar-msg" role="status" aria-live="polite"></p>
+              <div class="avatar-stage" id="avatar-stage" hidden><p id="avatar-pmsg" class="avatar-msg" role="status"></p></div>
+            </fieldset>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <details class="set-group card" id="sg-fp">
+      <summary>
+        <span class="sg-t">FacePilot</span>
+        <span class="sg-s">Χειρισμός χωρίς χέρια στον περιηγητή, βαθμονόμηση και εφαρμογή για όλο τον υπολογιστή</span>
+      </summary>
+      <div class="sg-body">
+        <section aria-labelledby="fp-h">
+          <header><h2 id="fp-h">FacePilot</h2><p>Χειρισμός χωρίς χέρια. Η κάμερα ανοίγει μόνο όταν το ενεργοποιήσεις, και η εικόνα δεν φεύγει από τη σελίδα.</p></header>
+          <div>
+            <p class="privacy" id="fp-missing" hidden>Λείπουν τα αρχεία του μοντέλου. Τρέξε μία φορά το <code>setup</code> του StudentBridge και άνοιξε ξανά αυτή τη σελίδα.</p>
+            <div class="field"><label class="check"><input type="checkbox" id="fp_enabled" data-sb-target><span>Ενεργοποίηση FacePilot
+              <small>Άμεση διακοπή κάμερας με <kbd>Esc</kbd> ή <kbd>Alt</kbd>+<kbd>X</kbd> · παύση/συνέχεια με <kbd>Alt</kbd>+<kbd>P</kbd>.</small></span></label></div>
+            <fieldset class="field">
+              <legend class="label">Πώς επιλέγεις</legend>
+              <div class="seg">
+                <label><input type="radio" name="fp_select" value="blink">Κλείσιμο αριστερού ματιού</label>
+                <label><input type="radio" name="fp_select" value="dwell">Επιλογή με αναμονή (βλέμμα)</label>
+                <label><input type="radio" name="fp_select" value="both">Και τα δύο</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="fp_sensitivity">Ευαισθησία</label>
+              <div class="range"><input type="range" id="fp_sensitivity" min="0" max="1" step="0.05"><output for="fp_sensitivity" id="fp_sensitivity-o"></output></div>
+            </div>
+            <div class="field">
+              <label for="fp_dwell">Χρόνος αναμονής για επιλογή</label>
+              <div class="range"><input type="range" id="fp_dwell" min="600" max="3000" step="100"><output for="fp_dwell" id="fp_dwell-o"></output></div>
+            </div>
+            <div class="field">
+              <button type="button" id="calibrate" disabled data-sb-target>Προσαρμογή στο πρόσωπό μου</button>
+              <p class="hint" id="cal-hint">Χρειάζεται ενεργό FacePilot. Διαρκεί περίπου 10 δευτερόλεπτα, με απλά βήματα στα ελληνικά.</p>
+            </div>
+
+            <div class="fp-desktop" id="fp-desktop" aria-labelledby="fp-desktop-h">
+              <h3 id="fp-desktop-h">Κατέβασε το FacePilot για όλο τον υπολογιστή</h3>
+              <p class="small muted">Αυτόνομη εφαρμογή που δουλεύει σε <strong>κάθε πρόγραμμα</strong> (όχι μόνο στο StudentBridge), σε λειτουργία ποντικιού ή πλήκτρων. Ανοίγει ένα μικρό παράθυρο πάντα από πάνω με ένδειξη κάμερας και βαθμονόμηση 5 δευτερολέπτων.</p>
+
+              <div id="fp-desktop-dl"></div>
+
+              <div class="fp-desktop-flow">
+                <h4>Ξεκίνα με το FacePilot</h4>
+                <ol class="fp-steps-list">
+                  <li><strong>Δες τα πακέτα:</strong> άνοιξε τη σελίδα λήψεων FacePilot από το κουμπί παραπάνω.</li>
+                  <li><strong>Διάλεξε σύστημα:</strong> η σελίδα περιλαμβάνει Windows και Ubuntu/Linux· οι σύνδεσμοι είναι προσωρινοί μέχρι να προστεθούν τα αρχεία.</li>
+                  <li><strong>Έλεγξε τη συμβατότητα:</strong> για Linux, το τεκμηριωμένο baseline είναι Ubuntu 22.04 x86_64 με X11. Δώσε στην εφαρμογή μόνο τα δικαιώματα κάμερας και προσβασιμότητας που χρειάζεσαι.</li>
+                </ol>
+              </div>
+
+              <div id="fp-desktop-gestures" class="fp-desktop-gestures"></div>
+
+              <ul class="fp-desktop-facts">
+                <li><strong>Απόρρητο:</strong> η εικόνα της κάμερας επεξεργάζεται μόνο σε αυτόν τον υπολογιστή, δεν φεύγει ποτέ και δεν υπάρχει καμία δικτυακή σύνδεση. Το πακέτο περνάει από ενσωματωμένο έλεγχο απορρήτου (privacy scan) κατά τη δημιουργία του.</li>
+                <li><strong>Άμεση διακοπή:</strong> πάτα <kbd>F9</kbd> από οποιοδήποτε πρόγραμμα για παύση/συνέχεια, το μεγάλο κουμπί διακοπής στο παράθυρο ή σπρώξε το ποντίκι σε μια γωνία της οθόνης (σταμάτημα έκτακτης ανάγκης).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <details class="set-group card" id="sg-data">
+      <summary>
+        <span class="sg-t">Τα δεδομένα μου</span>
+        <span class="sg-s">Συνδέσεις διαδικτύου, τοπική ποιότητα ClearNotes, επαναφορά και διαγραφή δεδομένων</span>
+      </summary>
+      <div class="sg-body">
+        <section aria-labelledby="conn-h" id="conn">
+          <header><h2 id="conn-h">Συνδέσεις</h2><p>Ό,τι ζητά το StudentBridge από το διαδίκτυο. Όλα τα άλλα μένουν σε αυτόν τον υπολογιστή.</p></header>
+          <div>
+            <div class="field"><label class="check"><input type="checkbox" id="conn_uniflix"><span>Βιντεοδιαλέξεις από το Uniflix
+              <small>Διαβάζει τις δημόσιες λίστες διαλέξεων του uniflix.uoa.gr για τα μαθήματά σου. Δεν στέλνει κωδικούς, cookies ή στοιχεία σου:
+              μόνο τη διεύθυνση της σελίδας. Για νοηματική, ο ήχος της διάλεξης αναγνωρίζεται τοπικά εδώ.</small></span></label></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="cnq-h" id="cnq-sec">
+          <header><h2 id="cnq-h">Ποιότητα ClearNotes</h2><p>Συγκεντρωτικοί αριθμοί των ελέγχων ακρίβειας σε αυτόν τον υπολογιστή.</p></header>
+          <div>
+            <details class="way cnq-details" id="cnq-details">
+              <summary><span class="way-t">Η ποιότητα του ClearNotes σε αυτόν τον υπολογιστή (μόνο εσύ το βλέπεις)</span><span class="way-s">Αριθμοί ανά προφίλ και αξιολογήσεις, χωρίς αποσπάσματα κειμένου</span></summary>
+              <div class="cnq-body">
+                <p id="cnq-meta" class="muted small"></p>
+                <div id="cnq-loading" class="state-box is-loading" role="status" hidden>
+                  <p class="state-t">Φόρτωση μετρήσεων…</p>
+                </div>
+                <div id="cnq-err" class="state-box is-error" role="alert" hidden>
+                  <p class="state-t">Δεν φορτώθηκαν οι μετρήσεις</p>
+                  <p class="state-d" id="cnq-err-msg"></p>
+                  <div class="state-acts"><button type="button" class="small-btn primary" id="cnq-retry">Επανάληψη</button></div>
+                </div>
+                <div id="cnq-empty" class="empty" hidden>
+                  <p class="small">Δεν υπάρχουν ακόμα εκτελέσεις ClearNotes σε αυτόν τον υπολογιστή.</p>
+                </div>
+                <div id="cnq-content" class="cnq-content" hidden>
+                  <div id="cnq-profiles"></div>
+                  <div class="cnq-sub">
+                    <h3>Γιατί κρατήθηκε το πρωτότυπο</h3>
+                    <ol id="cnq-reasons" class="reasons-list"></ol>
+                  </div>
+                  <div class="cnq-sub">
+                    <h3>Αξιολογήσεις (μόνο αριθμοί)</h3>
+                    <div id="cnq-votes"></div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="reset-h">
+          <header><h2 id="reset-h">Επαναφορά</h2><p>Όλες οι ρυθμίσεις στις αρχικές τους τιμές.</p></header>
+          <div><button type="button" id="reset" class="danger" data-sb-target>Επαναφορά ρυθμίσεων</button></div>
+        </section>
+
+        <section aria-labelledby="erase-h" id="erase-sec">
+          <header><h2 id="erase-h">Απόρρητο και δεδομένα</h2><p>Δες τι κρατιέται τοπικά ή διάγραψε όλα τα δεδομένα σου από αυτόν τον υπολογιστή.</p></header>
+          <div class="field">
+            <div><a class="btn small-btn" href="/privacy" data-sb-target>Απόρρητο (Ελληνικά / English)</a></div>
+            <div><button type="button" id="erase-open" class="danger" data-sb-target>Διαγραφή όλων των δεδομένων μου</button></div>
+            <div id="erase-box" class="state-box is-error" hidden>
+              <p class="state-t">Μόνιμη διαγραφή από αυτόν τον υπολογιστή</p>
+              <p class="state-d">Θα σβηστούν μαθήματα, αρχεία, χώροι μελέτης, προφίλ, προσωρινά αρχεία, μετρήσεις και αξιολογήσεις. Μένει μόνο το πρόγραμμα. Γράψε <code>ΔΙΑΓΡΑΦΗ</code> για επιβεβαίωση.</p>
+              <label for="erase-confirm" class="sr-only">Πληκτρολόγησε ΔΙΑΓΡΑΦΗ για επιβεβαίωση</label>
+              <div class="row-in">
+                <input type="text" id="erase-confirm" autocomplete="off" placeholder="ΔΙΑΓΡΑΦΗ">
+                <button type="button" id="erase-go" class="danger">Οριστική διαγραφή</button>
+                <button type="button" id="erase-cancel" class="quiet">Ακύρωση</button>
+              </div>
+              <p id="erase-msg" class="formmsg" role="alert"></p>
+            </div>
+            <p id="erase-done" class="saved" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+    </details>
+  </form>
+</main>
+<script src="/static/fp-desktop.js" defer></script>
+<script src="/static/settings.js" defer></script>
+<script src="/static/sign-avatars.js" defer></script>
+</body>
+</html>

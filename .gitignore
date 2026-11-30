@@ -1,0 +1,14 @@
+# local scratch space (recordings, reports), never committed
+.worktrees/
+# environments, packages, models, data: set up by setup.command, never committed
+.venv
+node_modules
+facepilot/models
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.key
+*.pem
+.env
+facepilot/vendor

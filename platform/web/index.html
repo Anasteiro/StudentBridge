@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>ClearNotes · StudentBridge</title>
+</head>
+<body class="sb" data-page="clearnotes">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<main id="main" tabindex="-1" class="cn">
+  <nav id="cn-crumb" class="cn-crumb" aria-label="Διαδρομή" hidden></nav>
+  <div class="page-head">
+    <div>
+      <h1>ClearNotes</h1>
+      <p>Διαφάνειες, σημειώσεις ή απομαγνητοφώνηση διάλεξης, στη μορφή που σε βοηθά να διαβάζεις. Όλα γίνονται σε αυτόν τον υπολογιστή.</p>
+    </div>
+    <div class="page-head-actions">
+      <p id="status" class="status" role="status">Έλεγχος τοπικού AI…</p>
+    </div>
+  </div>
+  <form id="form" class="card" novalidate>
+    <div id="cn-course-bar" class="cn-course-bar" hidden>
+      <a id="cn-back-form" class="btn small-btn" href="/library" data-sb-target>← Πίσω στο μάθημα</a>
+      <label id="cn-other-form-wrap" class="inline" hidden>Άλλο αρχείο του μαθήματος
+        <select id="cn-other-form" data-sb-target></select></label>
+    </div>
+
+    <fieldset class="step">
+      <legend><span class="num" aria-hidden="true">1</span> Υλικό</legend>
+      <div class="tabs" role="tablist" aria-label="Τρόπος εισαγωγής">
+        <button type="button" role="tab" id="tab-file" aria-selected="true" aria-controls="pane-file" data-sb-target>Αρχείο</button>
+        <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="pane-text" tabindex="-1" data-sb-target>Επικόλληση κειμένου</button>
+      </div>
+      <div id="pane-file" role="tabpanel" aria-labelledby="tab-file">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".pptx,.docx,.pdf,.txt,.md,.vtt,.srt">
+          <span class="drop-main">Σύρε ένα αρχείο εδώ ή <u>διάλεξε αρχείο</u></span>
+          <span class="drop-sub" id="formats">PowerPoint (.pptx) · Word (.docx) · PDF · κείμενο · υπότιτλοι (.vtt/.srt)</span>
+          <span class="drop-file" id="filename" aria-live="polite"></span>
+        </label>
+      </div>
+      <div id="pane-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <label for="text" class="sr-only">Κείμενο</label>
+        <textarea id="text" rows="9" placeholder="Επικόλλησε εδώ σημειώσεις ή κείμενο από το μάθημα… (υποστηρίζονται # επικεφαλίδες, - λίστες και ``` για κώδικα)"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend><span class="num" aria-hidden="true">2</span> Πώς διαβάζεις καλύτερα;</legend>
+      <div id="profiles" class="profiles">
+        <div class="state-box is-loading" role="status">
+          <p class="state-t">Φόρτωση προφίλ ανάγνωσης…</p>
+        </div>
+      </div>
+      <p class="hint">Δεν χρειάζεται να δηλώσεις τίποτα για σένα. Δοκίμασε όποιο προφίλ θέλεις· όλες οι ρυθμίσεις αλλάζουν και μετά.</p>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" id="go" class="primary" data-sb-target>Δημιουργία προσβάσιμης σελίδας</button>
+      <p id="formmsg" class="formmsg" role="alert"></p>
+    </div>
+  </form>
+
+  <section id="progress" class="card" hidden aria-labelledby="prog-title">
+    <h2 id="prog-title">Επεξεργασία…</h2>
+    <progress id="bar" max="100" value="0" aria-describedby="prog-label"></progress>
+    <p id="prog-label" class="prog-label" aria-live="polite"></p>
+    <div class="prog-actions">
+      <button type="button" id="peek" hidden>Προεπισκόπηση</button>
+      <button type="button" id="cancel">Ακύρωση</button>
+    </div>
+    <iframe id="preview" title="Προεπισκόπηση όσων είναι έτοιμα" hidden></iframe>
+  </section>
+
+  <p id="cn-live" class="sr-only" role="status"></p>
+  <section id="result" hidden aria-labelledby="res-title">
+    <div class="card res-head">
+      <div>
+        <h2 id="res-title">Έτοιμο</h2>
+        <p id="res-sub" class="muted"></p>
+      </div>
+      <div class="res-actions">
+        <a id="open" class="btn small-btn" target="_blank" rel="noopener">Νέα καρτέλα</a>
+        <a id="download" class="btn small-btn primary" download>Λήψη HTML</a>
+        <a id="docx" class="btn small-btn" download>Λήψη Word</a>
+        <button type="button" id="audio" class="small-btn" hidden>Λήψη ήχου</button>
+        <label class="inline">Προφίλ
+          <select id="reprofile"></select></label>
+        <button type="button" id="again" class="small-btn">Νέο αρχείο</button>
+        <span class="res-view" role="group" aria-label="Προβολή">
+          <button type="button" id="toggle-report" class="small-btn" aria-controls="cn-report" aria-expanded="true" data-sb-target>Απόκρυψη «Τι άλλαξε»</button>
+          <button type="button" id="immersive" class="small-btn" aria-pressed="false" data-sb-target title="Μόνο οι σημειώσεις, σε όλη την οθόνη (Esc για έξοδο)">Πλήρης οθόνη</button>
+        </span>
+      </div>
+      <div id="res-course-bar" class="res-course-bar" hidden>
+        <a id="back-course" class="btn small-btn" href="/library" data-sb-target>← Πίσω στο μάθημα</a>
+        <label id="other-file-wrap" class="inline" hidden>Άλλο αρχείο του μαθήματος
+          <select id="other-file" data-sb-target></select></label>
+      </div>
+    </div>
+    <div class="res-grid" id="res-grid">
+      <div class="immersive-bar" id="immersive-bar" hidden>
+        <span class="immersive-title" id="immersive-title"></span>
+        <button type="button" id="immersive-report" class="small-btn" aria-controls="cn-report" aria-expanded="false">«Τι άλλαξε»</button>
+        <button type="button" id="immersive-exit" class="small-btn primary">Έξοδος από πλήρη οθόνη <kbd>Esc</kbd></button>
+      </div>
+      <iframe id="frame" title="Προσβάσιμη έκδοση του υλικού"></iframe>
+      <aside class="card report" id="cn-report" aria-label="Τι άλλαξε και αναφορά">
+        <h3>Τι άλλαξε</h3>
+        <dl id="changes" class="kv"></dl>
+        <h3>Για τον διδάσκοντα</h3>
+        <p class="muted small">Προβλήματα στο <em>πρωτότυπο</em> αρχείο, που αξίζει να διορθωθούν στην πηγή.</p>
+        <ul id="author" class="findings"></ul>
+        <div id="fixbox" hidden>
+          <a id="fixed" class="btn primary small-btn" download>Λήψη διορθωμένου αρχείου</a>
+          <ul id="fixlist" class="findings"></ul>
+        </div>
+        <h3>Έλεγχος προσβασιμότητας της σελίδας</h3>
+        <ul id="checks" class="findings"></ul>
+        <button type="button" id="run-axe">Πλήρης έλεγχος (axe-core)</button>
+        <ul id="axe-out" class="findings" aria-live="polite"></ul>
+      </aside>
+    </div>
+  </section>
+  <p class="foot">ClearNotes<span id="ver"></span>. Το AI μπορεί να κάνει λάθη· το πρωτότυπο είναι πάντα ένα κλικ μακριά.</p>
+</main>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# SignBridge settings. Lines starting with # are ignored. Restart start.bat after a change.
+
+# Most accurate option on any PC: free Groq key (https://console.groq.com/keys, no card).
+# Paste it after the = sign. Leave empty to run fully offline on this PC.
+# Note: with a key, speech audio is sent to Groq for recognition.
+GROQ_API_KEY=
+
+# auto = use Groq if a key is set, otherwise this PC.   local = never use the internet.
+ENGINE=auto
+
+# Words from your course that should be spelled right (comma separated), e.g.
+# VOCABULARY=γράφος, κορυφή, αλγόριθμος, Διακριτά Μαθηματικά
+VOCABULARY=
+
+# Leave empty for automatic: large-v3 on an NVIDIA GPU, small on the CPU.
+WHISPER_MODEL=
+# auto / cuda / cpu
+WHISPER_DEVICE=auto
+
+# Phone as camera (same Wi-Fi). 0 = switch it off completely. HTTPS_PORT = port the phone connects to.
+# PHONE_CAMERA=1
+# HTTPS_PORT=8443
+
+# Local language model (Krikri through Ollama) that finds a sign for words that would otherwise be
+# fingerspelled. off = not used. auto = used when Ollama answers. First run llm.command (Mac) / llm.bat.
+LLM=off
+# LLM_MODEL=hf.co/ilsp/Llama-Krikri-8B-Instruct-GGUF
+# LLM_URL=http://127.0.0.1:11434
+# Seconds to wait for an answer; past this the sentence is signed without the model.
+# LLM_TIMEOUT=2.5
+
+# GSL order rules (Phase 5). Empty = the published ones: wh-sign last, negation after the verb, explicit
+# pronoun. off = Greek word order. Or a list, e.g. wh_final,neg_post   (sov exists but made results worse)
+# GSL_RULES=
+
+# Privacy: 1 = keep a transcript of every live session in transcripts\ (off by default; the page has a
+# checkbox for one session at a time).
+# SAVE_LIVE=0
+
+# Largest file accepted for transcription, in MB.
+# MAX_UPLOAD_MB=1024

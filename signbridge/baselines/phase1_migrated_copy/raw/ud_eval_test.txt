@@ -1,0 +1,4 @@
+18062 annotated words
+  before Phase 2  correct   4573  wrong   416 (8.3%)  missed   837
+  current         correct   4916  wrong    96 (1.9%)  missed   578
+  most frequent remaining wrong: κανείς->ΚΑΝΩ x8, εξωτερικών->ΕΞΩΤΕΡΙΚΟ x6, ό,τι->ΤΙ x4, ερώτημα->ΡΩΤΑΩ x4, δεύτερη->ΔΕΥΤΕΡΑ x4, πλατύ->ΠΛΑΤΗ x3, ανησυχίες->ΑΝΗΣΥΧΩ x3, αποτελέσει->ΑΠΟΤΕΛΕΣΜΑ x2

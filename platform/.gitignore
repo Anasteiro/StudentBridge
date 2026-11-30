@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+server/.venv/
+server/data/
+server/settings.txt
+samples/
+*.key
+*.pem
+.env
+.DS_Store
+server/voices/

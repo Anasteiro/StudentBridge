@@ -1,0 +1,49 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-wilor/
+server/models/
+server/feeder_data/
+server/backups/
+server/certs/
+server/transcripts/
+transcripts/
+to_record/
+*.pyc
+server/settings.txt
+audit_out/
+eval_runs/
+server/.venv-eval/
+web/eval_avatar/
+
+# ---- data stays OUT of git (it travels as the private data zip, see docs/DATA.md) ----
+server/signs/library.json
+server/signs/lexicon*.json
+server/signs/clips/*
+!server/signs/clips/.keep
+server/signs/poses/*
+!server/signs/poses/.keep
+!server/signs/poses/letter-*.json
+server/signs/meta/dictasign_gsl.json
+SignBridge_data_*.zip
+*.zip
+# secrets, never
+*.key
+*.pem
+*.crt
+.env
+
+# signcheck.py output: made from the private recordings on each computer
+server/signs/meta/quarantine.json
+server/signs/meta/signcheck_report.md
+# private sign data from the release zip (never commit)
+server/signs/New folder/
+server/signs/avatars/*.vrm
+server/signs/lexicon.lock
+server/signs/library.before_llm.json
+server/signs/meta/runs/
+server/signs/poses_*/
+server/signs/sts_*/
+server/backups/
+server/signs/avatars/user/

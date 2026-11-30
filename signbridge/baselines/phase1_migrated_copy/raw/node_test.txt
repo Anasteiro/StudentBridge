@@ -1,0 +1,353 @@
+TAP version 13
+# (node:5024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://signbridge/avatar-src/keepalive.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to signbridge/avatar-src/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: without any browser APIs it still returns and stops cleanly
+ok 1 - without any browser APIs it still returns and stops cleanly
+  ---
+  duration_ms: 0.724886
+  type: 'test'
+  ...
+# Subtest: takes a Web Lock and releases it on stop
+ok 2 - takes a Web Lock and releases it on stop
+  ---
+  duration_ms: 6.009362
+  type: 'test'
+  ...
+#   peak joint speed: cross-fade 15.52 rad/s -> inertialized 6.33 rad/s
+# (node:5031) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://signbridge/avatar-src/motion.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to signbridge/avatar-src/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a bone that is not moving has no velocity
+ok 3 - a bone that is not moving has no velocity
+  ---
+  duration_ms: 0.934048
+  type: 'test'
+  ...
+# Subtest: velocity reads back the speed it was given
+ok 4 - velocity reads back the speed it was given
+  ---
+  duration_ms: 0.176489
+  type: 'test'
+  ...
+# Subtest: a wild tracking glitch cannot produce an unbounded velocity
+ok 5 - a wild tracking glitch cannot produce an unbounded velocity
+  ---
+  duration_ms: 0.07796
+  type: 'test'
+  ...
+# Subtest: extrapolation starts at the source pose and settles, never runs away
+ok 6 - extrapolation starts at the source pose and settles, never runs away
+  ---
+  duration_ms: 0.171177
+  type: 'test'
+  ...
+# Subtest: no velocity means the pose simply stays put
+ok 7 - no velocity means the pose simply stays put
+  ---
+  duration_ms: 0.073399
+  type: 'test'
+  ...
+# Subtest: the cross-fade curve is flat at both ends
+ok 8 - the cross-fade curve is flat at both ends
+  ---
+  duration_ms: 0.123406
+  type: 'test'
+  ...
+# Subtest: travel distance is the furthest either hand has to move
+ok 9 - travel distance is the furthest either hand has to move
+  ---
+  duration_ms: 0.103123
+  type: 'test'
+  ...
+# Subtest: travel distance is unknown when there is nothing to compare with
+ok 10 - travel distance is unknown when there is nothing to compare with
+  ---
+  duration_ms: 0.091286
+  type: 'test'
+  ...
+# Subtest: the hand leaves the previous sign exactly where it was, and still moving
+ok 11 - the hand leaves the previous sign exactly where it was, and still moving
+  ---
+  duration_ms: 0.681731
+  type: 'test'
+  ...
+# Subtest: the hand arrives fully at the next sign
+ok 12 - the hand arrives fully at the next sign
+  ---
+  duration_ms: 0.376014
+  type: 'test'
+  ...
+# Subtest: no frame in the transition jumps
+ok 13 - no frame in the transition jumps
+  ---
+  duration_ms: 0.265331
+  type: 'test'
+  ...
+# Subtest: inertialized transitions are gentler than the plain cross-fade they replace
+ok 14 - inertialized transitions are gentler than the plain cross-fade they replace
+  ---
+  duration_ms: 1.650972
+  type: 'test'
+  ...
+# Subtest: a transition with no history still works and does not jump
+ok 15 - a transition with no history still works and does not jump
+  ---
+  duration_ms: 0.265151
+  type: 'test'
+  ...
+# Subtest: the angle between two rotations
+ok 16 - the angle between two rotations
+  ---
+  duration_ms: 0.100068
+  type: 'test'
+  ...
+# Subtest: interpolating two rotations stays on the unit sphere and ends where asked
+ok 17 - interpolating two rotations stays on the unit sphere and ends where asked
+  ---
+  duration_ms: 0.099034
+  type: 'test'
+  ...
+# Subtest: interpolation takes the short way round
+ok 18 - interpolation takes the short way round
+  ---
+  duration_ms: 0.121723
+  type: 'test'
+  ...
+# Subtest: transition length is measured from wrist targets when a clip has them
+ok 19 - transition length is measured from wrist targets when a clip has them
+  ---
+  duration_ms: 0.081848
+  type: 'test'
+  ...
+# Subtest: ... and from the arm rotations when it does not
+ok 20 - ... and from the arm rotations when it does not
+  ---
+  duration_ms: 0.081608
+  type: 'test'
+  ...
+# Subtest: an unknown pose format asks for no particular transition length
+ok 21 - an unknown pose format asks for no particular transition length
+  ---
+  duration_ms: 0.038894
+  type: 'test'
+  ...
+# Subtest: a head marker never exceeds its ceiling, however long it is held
+ok 22 - a head marker never exceeds its ceiling, however long it is held
+  ---
+  duration_ms: 5.519383
+  type: 'test'
+  ...
+# Subtest: holding a steady marker does not build up over time
+ok 23 - holding a steady marker does not build up over time
+  ---
+  duration_ms: 0.077215
+  type: 'test'
+  ...
+# Subtest: a shake really oscillates and comes back through zero
+ok 24 - a shake really oscillates and comes back through zero
+  ---
+  duration_ms: 0.764187
+  type: 'test'
+  ...
+# Subtest: no marker means no offset at all
+ok 25 - no marker means no offset at all
+  ---
+  duration_ms: 0.069237
+  type: 'test'
+  ...
+# Subtest: the old accumulating approach really would have spun the head
+ok 26 - the old accumulating approach really would have spun the head
+  ---
+  duration_ms: 0.078202
+  type: 'test'
+  ...
+# Subtest: a normal finger curl passes through untouched
+ok 27 - a normal finger curl passes through untouched
+  ---
+  duration_ms: 0.697849
+  type: 'test'
+  ...
+# Subtest: a finger cannot bend far backwards
+ok 28 - a finger cannot bend far backwards
+  ---
+  duration_ms: 0.080677
+  type: 'test'
+  ...
+# Subtest: twist about the finger itself is mostly removed
+ok 29 - twist about the finger itself is mostly removed
+  ---
+  duration_ms: 0.056678
+  type: 'test'
+  ...
+# Subtest: sideways spread is limited, the curl is kept
+ok 30 - sideways spread is limited, the curl is kept
+  ---
+  duration_ms: 0.10853
+  type: 'test'
+  ...
+# Subtest: the thumb only has its total turn limited
+ok 31 - the thumb only has its total turn limited
+  ---
+  duration_ms: 0.046949
+  type: 'test'
+  ...
+# Subtest: a hand inside the chest is pushed to the surface, one outside is left alone
+ok 32 - a hand inside the chest is pushed to the surface, one outside is left alone
+  ---
+  duration_ms: 0.491878
+  type: 'test'
+  ...
+# Subtest: profile lookup interpolates between measured heights
+ok 33 - profile lookup interpolates between measured heights
+  ---
+  duration_ms: 0.088955
+  type: 'test'
+  ...
+# Subtest: a shrugged collar bone is brought back to a small turn, same direction
+ok 34 - a shrugged collar bone is brought back to a small turn, same direction
+  ---
+  duration_ms: 0.08354
+  type: 'test'
+  ...
+# Subtest: a hand inside the chest leaves forwards or sideways - never backwards
+ok 35 - a hand inside the chest leaves forwards or sideways - never backwards
+  ---
+  duration_ms: 0.145155
+  type: 'test'
+  ...
+# Subtest: shapeChange tells a big letter change from a small one
+ok 36 - shapeChange tells a big letter change from a small one
+  ---
+  duration_ms: 0.414155
+  type: 'test'
+  ...
+# Subtest: shapeChange counts the elbow, not only the wrist
+ok 37 - shapeChange counts the elbow, not only the wrist
+  ---
+  duration_ms: 0.190894
+  type: 'test'
+  ...
+# Subtest: closest point on a segment stays inside it
+ok 38 - closest point on a segment stays inside it
+  ---
+  duration_ms: 0.351991
+  type: 'test'
+  ...
+# Subtest: closest distance between two crossing segments
+ok 39 - closest distance between two crossing segments
+  ---
+  duration_ms: 0.187729
+  type: 'test'
+  ...
+# Subtest: a fingertip inside the other forearm is pushed out to its surface, not further
+ok 40 - a fingertip inside the other forearm is pushed out to its surface, not further
+  ---
+  duration_ms: 0.13175
+  type: 'test'
+  ...
+# Subtest: a hand that is already clear is never pushed apart
+ok 41 - a hand that is already clear is never pushed apart
+  ---
+  duration_ms: 0.037945
+  type: 'test'
+  ...
+# (node:5038) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://signbridge/avatar-src/rtmw_core.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to signbridge/avatar-src/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: crop keeps the model's 3:4 shape and the 1.25 padding (as rtmlib)
+ok 42 - crop keeps the model's 3:4 shape and the 1.25 padding (as rtmlib)
+  ---
+  duration_ms: 0.76292
+  type: 'test'
+  ...
+# Subtest: SimCC decoding lands each point where its peaks are, in image pixels
+ok 43 - SimCC decoding lands each point where its peaks are, in image pixels
+  ---
+  duration_ms: 0.748482
+  type: 'test'
+  ...
+# Subtest: person box falls back to the whole frame without a body
+ok 44 - person box falls back to the whole frame without a body
+  ---
+  duration_ms: 0.223864
+  type: 'test'
+  ...
+# Subtest: two hands are matched by their whole shape - crossed wrists do not fool it
+ok 45 - two hands are matched by their whole shape - crossed wrists do not fool it
+  ---
+  duration_ms: 0.329863
+  type: 'test'
+  ...
+# Subtest: a single hand goes to the RTMW hand it matches; nothing similar = no opinion
+ok 46 - a single hand goes to the RTMW hand it matches; nothing similar = no opinion
+  ---
+  duration_ms: 0.185307
+  type: 'test'
+  ...
+# Subtest: fusion pulls x/y towards RTMW and keeps MediaPipe's depth; far apart = untouched
+ok 47 - fusion pulls x/y towards RTMW and keeps MediaPipe's depth; far apart = untouched
+  ---
+  duration_ms: 0.191009
+  type: 'test'
+  ...
+# Subtest: a lost hand is rebuilt from RTMW's x/y with the depth profile it just had
+ok 48 - a lost hand is rebuilt from RTMW's x/y with the depth profile it just had
+  ---
+  duration_ms: 0.158511
+  type: 'test'
+  ...
+# Subtest: hand slices come from the right part of the 133 points
+ok 49 - hand slices come from the right part of the 133 points
+  ---
+  duration_ms: 0.1503
+  type: 'test'
+  ...
+# Subtest: crossed hands: the wrist rule gets them backwards, RTMW puts them right
+ok 50 - crossed hands: the wrist rule gets them backwards, RTMW puts them right
+  ---
+  duration_ms: 1.077705
+  type: 'test'
+  ...
+# Subtest: a hand MediaPipe drops for a few frames is bridged, then let go
+ok 51 - a hand MediaPipe drops for a few frames is bridged, then let go
+  ---
+  duration_ms: 0.698112
+  type: 'test'
+  ...
+# Subtest: RTMW hands become box hints with the side as it appears; unsure hands give no hint
+ok 52 - RTMW hands become box hints with the side as it appears; unsure hands give no hint
+  ---
+  duration_ms: 0.402947
+  type: 'test'
+  ...
+# Subtest: service JSON becomes tagged landmark arrays; broken hands are dropped
+ok 53 - service JSON becomes tagged landmark arrays; broken hands are dropped
+  ---
+  duration_ms: 0.221902
+  type: 'test'
+  ...
+# Subtest: a WiLoR hand is never bent by 2D fusion
+ok 54 - a WiLoR hand is never bent by 2D fusion
+  ---
+  duration_ms: 0.053237
+  type: 'test'
+  ...
+# Subtest: WiLoR's side labels decide the rig side (appears-left -> rig Right); unclear cases keep the fallback
+ok 55 - WiLoR's side labels decide the rig side (appears-left -> rig Right); unclear cases keep the fallback
+  ---
+  duration_ms: 0.132832
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.205743

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Τα μαθήματά μου · StudentBridge</title>
+</head>
+<body class="sb" data-page="library">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<main id="main" tabindex="-1" class="lib-wrap">
+  <div class="page-head">
+    <div>
+      <h1 id="courses-h">Τα μαθήματά μου</h1>
+      <p>Το υλικό και οι βιντεοδιαλέξεις σου από το eClass, το Uniflix ή τον υπολογιστή σου. Όλα αποθηκεύονται τοπικά.</p>
+    </div>
+    <label class="filter"><span class="sr-only">Αναζήτηση υλικού</span><input id="q" type="search" placeholder="Αναζήτηση υλικού…"></label>
+  </div>
+
+  <div class="lib">
+    <aside class="lib-side">
+      <section class="card" aria-labelledby="add-h">
+        <h2 id="add-h">Προσθήκη υλικού</h2>
+        <p id="connected-pill" class="conn-pill badge ok" hidden>Επέκταση συνδεδεμένη</p>
+
+        <details class="way" id="way-eclass" open>
+          <summary><span class="way-t">eClass &amp; Delos</span><span class="way-s">με την επέκταση StudentBridge Connector</span></summary>
+          <ol class="steps">
+            <li>Εγκατέστησε την επέκταση (μία φορά).</li>
+            <li>Πάτα <b>Κωδικός σύνδεσης</b> και γράψ' τον στην επέκταση.</li>
+            <li>Συνδέσου στο eClass όπως πάντα και πάτα <b>Βρες τα μαθήματά μου</b>.</li>
+          </ol>
+          <button type="button" class="btn small-btn" id="pair" data-sb-target>Κωδικός σύνδεσης</button>
+          <p id="paircode" class="paircode" hidden aria-live="polite"></p>
+          <p class="hint">Η επέκταση δεν βλέπει ούτε στέλνει κωδικούς ή cookies. Φέρνει μόνο όσα διαλέγεις, σε αυτόν τον υπολογιστή.</p>
+          <p class="hint" id="connected"></p>
+        </details>
+
+        <details class="way" id="way-upload">
+          <summary><span class="way-t">Ανέβασμα αρχείου</span><span class="way-s">από τον υπολογιστή σου</span></summary>
+          <form id="up">
+            <label for="up-course">Μάθημα</label>
+            <input id="up-course" list="course-names" value="Τα αρχεία μου" maxlength="200">
+            <datalist id="course-names"></datalist>
+            <label for="up-file">Αρχείο</label>
+            <input id="up-file" type="file" accept=".pdf,.pptx,.docx,.txt,.md,.vtt,.srt" required>
+            <button class="btn small-btn" type="submit">Ανέβασμα</button>
+            <p id="up-msg" class="hint" aria-live="polite"></p>
+          </form>
+        </details>
+
+        <details class="way">
+          <summary><span class="way-t">Δοκιμαστικά μαθήματα</span><span class="way-s">για δοκιμή χωρίς λογαριασμό</span></summary>
+          <button type="button" class="btn ghost small-btn" id="demo" data-sb-target>Φόρτωση δοκιμαστικών</button>
+        </details>
+
+        <details class="way">
+          <summary><span class="way-t">Επίσημη σύνδεση ιδρύματος</span><span class="way-s">LTI 1.3 · όταν την ενεργοποιήσει το ίδρυμα</span></summary>
+          <p class="hint">Το StudentBridge ανοίγει και απευθείας μέσα από το eClass (πρότυπο LTI 1.3), με μία καταχώριση από τους διαχειριστές του ιδρύματος.</p>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="ai-h">
+        <h2 id="ai-h">Πώς θα το διαβάζεις</h2>
+        <label for="profile" class="sr-only">Προφίλ ανάγνωσης</label>
+        <select id="profile" style="width:100%"></select>
+        <p class="hint">Ισχύει για κάθε «Άνοιγμα στο ClearNotes».</p>
+      </section>
+    </aside>
+
+    <section class="lib-main" aria-labelledby="courses-h">
+      <div id="lib-loading" class="state-box is-loading" role="status">
+        <p class="state-t">Φόρτωση μαθημάτων…</p>
+        <div class="skel-stack" aria-hidden="true">
+          <div class="skel w-60"></div>
+          <div class="skel w-80"></div>
+          <div class="skel w-40"></div>
+        </div>
+      </div>
+
+      <div id="lib-err" class="state-box is-error" role="alert" hidden>
+        <p class="state-t">Δεν φορτώθηκε η βιβλιοθήκη</p>
+        <p class="state-d" id="lib-err-msg">Δεν υπάρχει απάντηση από τον τοπικό διακομιστή του StudentBridge.</p>
+        <div class="state-acts"><button type="button" class="primary small-btn" id="lib-retry">Επανάληψη</button></div>
+      </div>
+
+      <div id="empty" class="empty" hidden>
+        <p><strong>Δεν υπάρχει ακόμα υλικό στη βιβλιοθήκη σου.</strong></p>
+        <p class="small">Δοκίμασε ένα έτοιμο μάθημα χωρίς λογαριασμό eClass, ανέβασε αρχείο από τον υπολογιστή σου ή σύνδεσε το eClass από τα αριστερά.</p>
+        <div class="state-acts">
+          <button type="button" class="primary small-btn" id="demo-empty" data-sb-target>Φόρτωση δοκιμαστικών μαθημάτων</button>
+          <button type="button" class="small-btn" id="upload-empty" data-sb-target>Ανέβασμα αρχείου</button>
+        </div>
+      </div>
+
+      <div id="courses" class="courses"></div>
+      <div id="course" class="course card" hidden></div>
+    </section>
+  </div>
+</main>
+<script src="/static/uniflix.js" defer></script>
+<script src="/static/library.js" defer></script>
+</body>
+</html>

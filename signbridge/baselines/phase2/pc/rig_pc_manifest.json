@@ -1,0 +1,39 @@
+{
+ "kind": "rig",
+ "config": {
+  "fps": 25,
+  "max_sec": 12,
+  "mirror": false,
+  "face": true,
+  "avatar": "/web/eval_avatar/default.vrm",
+  "avatar_file": "<local path removed>",
+  "library": "<local path removed>"
+ },
+ "items": 120,
+ "environment": {
+  "commit": "unknown",
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpus": 12,
+  "date": "2026-11-16T17:37:25",
+  "bundles": {
+   "eval.bundle.js": "93342fa431dd452f",
+   "feeder.bundle.js": "f4af7acbb85782c1",
+   "avatar.bundle.js": "452f4f76fa7ff0d7"
+  },
+  "models": {
+   "rtmpose_hand.onnx": "39e858936bca0f94",
+   "rtmw_x.onnx": "b2dd00cce207d3c1"
+  },
+  "js_packages": {
+   "@mediapipe/tasks-vision": "1.2.3",
+   "@pixiv/three-vrm": "3.5.5",
+   "kalidokit": "1.1.5",
+   "onnxruntime-web": "1.31.1",
+   "three": "0.187.0"
+  },
+  "mediapipe_python": "1.2.3",
+  "mediapipe_models": "storage.googleapis.com/mediapipe-models/*/float16/latest (hand_landmarker, pose_landmarker_heavy, face_landmarker)"
+ }
+}

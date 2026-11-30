@@ -1,0 +1,39 @@
+{
+ "date": "2026-11-16T09:54:22",
+ "code_commit": "e39a220",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+ "signs_folder": "/tmp/u1/20261115_225117",
+ "library_sha256": "f8e9b84ce049fff1",
+ "srt_files": [
+  {
+   "name": "lecture_A_193404.srt",
+   "sha256": "2942c73594fe18e6"
+  },
+  {
+   "name": "lecture_B_194734.srt",
+   "sha256": "33563704478d78e5"
+  }
+ ],
+ "llm": "off (LLM=off for every run: the language model is measured separately with tools/llm_test)",
+ "ran": {
+  "audit_library": "ok",
+  "benchmark lecture_A_193404": "exit 0, 0.6s",
+  "benchmark lecture_B_194734": "exit 0, 0.5s",
+  "catchup lecture_A_193404": "exit 0, 0.4s",
+  "catchup lecture_B_194734": "exit 0, 0.4s",
+  "eval_glossify dev matcher": "exit 0, 0.5s",
+  "ud_eval test": "exit 0, 1.4s",
+  "match timing": "ok",
+  "pytest": "exit 0, 6.4s",
+  "node tests": "exit 0, 0.3s"
+ },
+ "skipped": {},
+ "not_measured": {
+  "speech recognition WER": "no hand-corrected lecture transcript exists yet (Phase 1)",
+  "end-to-end latency (speech end -> sign start)": "needs live audio; only the server-side text->signs time and the simulated player lag are measured",
+  "translation accuracy / intelligibility": "needs Deaf reviewers (Phase 1); no number here measures it",
+  "glossify with the language model": "Ollama is not run by the baseline; see the 15 Nov test numbers in ROADMAP.md",
+  "recordings awaiting review": "the library has no review status yet (Phase 1)"
+ }
+}

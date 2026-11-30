@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sb-embed-origins" content="__SB_ORIGINS__">
+<title>SignFlow · Νοηματική</title>
+<style>
+  :root { --muted: #9aa5ad; --gloss: #f2c14e; --spell: #9fd3c1; --accent: #1e5b4b; }
+  html, body { margin: 0; height: 100%; background: #10191f; color: #eef2ef; font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: 1fr auto auto; }
+  .stage { position: relative; background: #10191f; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .sb-clip, .sb-letter-img { width: 100%; height: 100%; object-fit: contain; }
+  .sb-card { text-align: center; padding: 10px; }
+  .sb-big { font-size: 40px; font-weight: 700; word-break: break-word; }
+  .sb-small { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .sb-idle .sb-big { font-size: 48px; opacity: .45; }
+  .sb-gloss .sb-big { color: var(--gloss); }
+  .sb-letter .sb-big { font-size: 96px; color: var(--spell); }
+  .sb-has-avatar { position: relative; }
+  .sb-avatar, .sb-overlay { position: absolute; inset: 0; }
+  .sb-overlay { display: flex; align-items: flex-start; justify-content: center; pointer-events: none; padding: 10px; }
+  .sb-has-avatar .sb-card { background: #f3f5f2; color: #16232b; border-radius: 10px; padding: 4px 12px; }
+  .sb-has-avatar .sb-big { font-size: 20px; }
+  .now { min-height: 1.6em; padding: 4px 10px; font-size: 14px; color: #f3f5f2; background: #16232b; }
+  .honesty { padding: 4px 10px; font-size: 12px; line-height: 1.35; color: #cbd5dc; background: #0c1318; border-top: 1px solid #243440; text-align: center; }
+  .live-badge { position: absolute; top: 8px; left: 8px; z-index: 5; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: rgba(12, 19, 24, 0.88); border: 1px solid #ef4444; color: #f8fafc; font-size: 12px; font-weight: 600; pointer-events: none; }
+  .live-badge[hidden] { display: none; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35); }
+  .live-badge.is-busy { border-color: #f2c14e; }
+  .live-badge.is-busy .live-dot { background: #f2c14e; box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="stage-wrap" style="position:relative;min-height:0;display:flex;flex-direction:column;">
+  <div id="liveBadge" class="live-badge" role="status" aria-live="polite" hidden><span class="live-dot" aria-hidden="true"></span><span id="liveText">Ζωντανά · μικρόφωνο ενεργό</span></div>
+  <div id="stage" class="stage" style="flex:1;" role="img" aria-label="Χαρακτήρας που μεταφράζει στην Ελληνική Νοηματική Γλώσσα"></div>
+</div>
+<div id="now" class="now" aria-live="off"></div>
+<footer id="honesty" class="honesty" role="note">Αυτόματη νοηματική · πρωτότυπο · δεν αντικαθιστά διερμηνέα</footer>
+<script src="/web/avatar.bundle.js"></script>
+<script src="/web/signplayer.js"></script>
+<script src="/web/embed.js"></script>
+</body>
+</html>

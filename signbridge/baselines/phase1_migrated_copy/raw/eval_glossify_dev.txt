@@ -1,0 +1,7 @@
+
+== matcher alone (74 sentences) ==
+  ceiling   300/313 reference glosses exist in our library ( 95.8%)
+  found     123/300 of those performed ( 41.0%)
+  extra     64 of 187 signs performed are not in the reference ( 34.2%) - extra is not always wrong (the signer may have left it out), see the review file
+  spelled    66.9% of signing time
+  time      3.73x the time it takes to say it

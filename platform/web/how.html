@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Πώς δουλεύει · StudentBridge</title>
+</head>
+<body class="sb" data-page="how">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1" class="how-wrap">
+  <div class="page-head how-head">
+    <div>
+      <h1>Πώς δουλεύει</h1>
+      <p>Ένα μάθημα μπαίνει — κάθε φοιτητής το παίρνει στη μορφή που χρειάζεται. Όλοι οι αριθμοί είναι μετρημένοι στον ίδιο υπολογιστή.</p>
+    </div>
+    <div class="page-head-actions">
+      <a class="btn small-btn" href="/privacy" data-sb-target>Απόρρητο</a>
+      <a class="btn small-btn ghost" href="/" data-sb-target>Αρχική</a>
+    </div>
+  </div>
+
+  <section class="how-outside" aria-labelledby="how-ext-h">
+    <span class="how-tag" id="how-ext-h">Εκτός υπολογιστή (προαιρετική πηγή)</span>
+    <p><strong>eClass</strong> (μόνο ό,τι βλέπει ο φοιτητής στην καρτέλα του, χωρίς κωδικό) · <strong>Uniflix ΕΚΠΑ</strong> (δημόσιο βίντεο διάλεξης — π.χ. <em>Γραμμική Άλγεβρα K03</em>, 54:32).</p>
+  </section>
+
+  <div class="how-arrow" aria-hidden="true">↓</div>
+
+  <section class="how-boundary" aria-labelledby="how-local-h">
+    <div class="how-boundary-bar">
+      <h2 id="how-local-h">Όλα σε αυτόν τον υπολογιστή (127.0.0.1)</h2>
+      <span class="badge ok">Καμία αποστολή στο cloud</span>
+    </div>
+
+    <ol class="how-pipe" aria-label="Στάδια τοπικής επεξεργασίας">
+      <li class="how-step">
+        <div class="how-step-h"><span class="how-n" aria-hidden="true">1</span><h3>Υλικό &amp; σημειώσεις</h3></div>
+        <p class="how-desc">Καθαρισμός PDF, σύμπτυξη επαναλαμβανόμενων βημάτων διαφανειών και τοπική μνήμη.</p>
+        <dl class="how-stats">
+          <div><dt>Ενότητες σημειώσεων</dt><dd>7.469 → 2.572</dd></div>
+          <div><dt>Φόρτωση (20 αρχεία)</dt><dd>0,26–0,31 δ. <span class="muted xs">(από 17,2 δ.)</span></dd></div>
+        </dl>
+      </li>
+
+      <li class="how-step">
+        <div class="how-step-h"><span class="how-n" aria-hidden="true">2</span><h3>Τοπική αναγνώριση ομιλίας</h3></div>
+        <p class="how-desc">Whisper <code>large-v3</code> (int8, 2,1 GB GPU) οδηγεί τοπικά τη νοηματική και τις διαφάνειες — κείμενο ομιλίας δεν εμφανίζεται.</p>
+        <dl class="how-stats">
+          <div><dt>1 ώρα ομιλίας</dt><dd>15,3 λεπτά <span class="muted xs">(πριν το μάθημα)</span></dd></div>
+          <div><dt>Διάλεξη 54:32</dt><dd>789 τμήματα · 32% συγχρονισμός</dd></div>
+        </dl>
+      </li>
+
+      <li class="how-step">
+        <div class="how-step-h"><span class="how-n" aria-hidden="true">3</span><h3>Τοπικό ελληνικό LLM</h3></div>
+        <p class="how-desc">Krikri 8B (Ollama) προθερμαίνεται στην εκκίνηση, χωρίς εξωτερική κλήση.</p>
+        <dl class="how-stats">
+          <div><dt>Πρώτο αίτημα</dt><dd>~1 δ. <span class="muted xs">(από 67 δ.)</span></dd></div>
+          <div><dt>Δίκτυο</dt><dd>Μόνο 127.0.0.1</dd></div>
+        </dl>
+      </li>
+    </ol>
+
+    <div class="how-split-label" aria-hidden="true">↓ Ένα μάθημα → κάθε φοιτητής</div>
+
+    <div class="how-outputs" role="region" aria-label="Τέσσερις μορφές πρόσβασης για κάθε φοιτητή">
+      <article class="how-card" aria-labelledby="out-cn">
+        <div class="how-card-h">
+          <h3 id="out-cn">ClearNotes + έλεγχοι</h3>
+          <a href="/clearnotes" class="xs" data-sb-target>Δοκιμή</a>
+        </div>
+        <p class="how-desc">Δυσλεξία, ΔΕΠΥ, εύκολη ανάγνωση, χαμηλή όραση. Το πρωτότυπο μένει πάντα 1 κλικ μακριά.</p>
+        <dl class="how-stats">
+          <div><dt>Έλεγχοι ακρίβειας</dt><dd>88–89% λαθών <span class="muted xs">(0/35 &amp; 0/85 ψευδείς)</span></dd></div>
+          <div><dt>Πυκνά μαθηματικά</dt><dd>8–9/16 <span class="muted xs">(από 1–3/16) · τύποι αμετάβλητοι</span></dd></div>
+        </dl>
+        <p class="how-limit">Όριο: ελέγχει αριθμούς, σύμβολα, αρνήσεις και 28 ζεύγη αντιθέτων — όχι ελεύθερες παραφράσεις.</p>
+      </article>
+
+      <article class="how-card" aria-labelledby="out-sign">
+        <div class="how-card-h">
+          <h3 id="out-sign">SignFlow (ΕΝΓ)</h3>
+        </div>
+        <p class="how-desc">3D νοηματιστής (1.400 νοήματα) · ασαφείς λέξεις δείχνουν «?» αντί να συλλαβίζονται λάθη αναγνώρισης.</p>
+        <dl class="how-stats">
+          <div><dt>Πιστότητα καταγραφής βίντεο</dt><dd>78,7% <span class="muted xs">(από 40,2% · 239 νοήματα)</span></dd></div>
+          <div><dt>Σχέδιο / καθυστέρηση</dt><dd>0,14 δ. · 6,7 δ. <span class="muted xs">(0,0% χαμένες)</span></dd></div>
+        </dl>
+        <p class="how-limit">Όριο: πιστότητα στο βίντεο καταγραφής, όχι γλωσσική ακρίβεια · δεν έχει ελεγχθεί από Κωφό νοηματιστή και δεν αντικαθιστά διερμηνέα.</p>
+      </article>
+
+      <article class="how-card" aria-labelledby="out-ask">
+        <div class="how-card-h">
+          <h3 id="out-ask">Ρώτα τη διάλεξη</h3>
+          <a href="/library" class="xs" data-sb-target>Μαθήματα</a>
+        </div>
+        <p class="how-desc">Απαντά μόνο από τις διαφάνειες και τα αρχεία του μαθήματος, με άμεσες πηγές.</p>
+        <dl class="how-stats">
+          <div><dt>Ερώτηση εντός ύλης</dt><dd>2,1 δ. <span class="muted xs">(2 πηγές)</span></dd></div>
+          <div><dt>Εκτός θέματος</dt><dd>0,4 δ. <span class="muted xs">(άρνηση)</span></dd></div>
+        </dl>
+        <p class="how-limit">Όριο: αν ο κώδικας βρει αριθμό ή τύπο εκτός πηγής, απορρίπτει την απάντηση και δείχνει μόνο τα αποσπάσματα.</p>
+      </article>
+
+      <article class="how-card" aria-labelledby="out-fp">
+        <div class="how-card-h">
+          <h3 id="out-fp">FacePilot &amp; Διδάσκοντες</h3>
+          <a href="/settings#fp-h" class="xs" data-sb-target>Ρυθμίσεις</a>
+        </div>
+        <p class="how-desc">Χειρισμός χωρίς χέρια (σελίδα ή όλος ο υπολογιστής) και έλεγχος προσβασιμότητας διαφανειών.</p>
+        <dl class="how-stats">
+          <div><dt>Έλεγχος 87 σελίδων</dt><dd>1,2 δ. <span class="muted xs">(μόνο κώδικας)</span></dd></div>
+          <div><dt>Ανώνυμα στοιχεία</dt><dd>Μόνο k ≥ 5 φοιτητές</dd></div>
+        </dl>
+        <p class="how-limit">Όριο: η κάμερα ανοίγει μόνο με ρητή επιλογή, δείχνει πάντα «Κάμερα ενεργή» και σταματά με 1 πλήκτρο (Esc / F9).</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="foot how-foot">Πηγές μετρήσεων: <code>platform/docs/MEASUREMENTS.md</code> · <code>signbridge/docs/MEASUREMENTS.md</code> (Windows RTX 12 GB, Krikri 8B, Whisper large-v3) · <a href="/privacy">Απόρρητο</a></p>
+</main>
+</body>
+</html>

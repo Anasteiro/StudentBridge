@@ -1,0 +1,9 @@
+# Phase 2 evaluation tools only (installed into server\.venv-eval by eval.bat; the app's own .venv is not touched)
+fastapi
+uvicorn
+numpy
+opencv-python
+# Pinned to 0.10.21: mediapipe >= 0.10.35 embeds a Google Clearcut analytics logger in libmediapipe.dll (breaks local-first rule 2).
+mediapipe==0.10.21
+av
+requests

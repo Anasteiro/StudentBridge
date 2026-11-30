@@ -1,0 +1,9 @@
+{
+  "name": "facepilot",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Hands-free control with face expressions, in the browser (StudentBridge).",
+  "scripts": { "test": "node --test \"tests/**/*.test.mjs\"" },
+  "license": "UNLICENSED"
+}

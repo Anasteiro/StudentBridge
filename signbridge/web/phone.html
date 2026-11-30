@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>SignFlow · Κινητό ως κάμερα</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#161a20; --line:#262c35; --text:#e8ecf1; --muted:#8c97a6; --accent:#3fb68b; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+         min-height:100dvh; display:flex; flex-direction:column; padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
+  h1 { font-size:18px; margin:16px 0 4px; }
+  h1 span { color:var(--accent); }
+  p.sub { margin:0 0 12px; color:var(--muted); font-size:14px; }
+  .video { position:relative; background:#000; border-radius:14px; overflow:hidden; aspect-ratio:4/3; flex:0 0 auto; }
+  video { width:100%; height:100%; object-fit:contain; display:block; }
+  .badge { position:absolute; left:10px; top:10px; padding:4px 10px; border-radius:99px; font-size:13px; background:#000a; }
+  .badge.ok { color:var(--accent); } .badge.bad { color:var(--bad); }
+  #status { margin:12px 0; padding:10px 12px; background:var(--panel); border-radius:10px; font-size:15px; min-height:44px; }
+  #status.err { color:var(--bad); }
+  .buttons { display:flex; gap:10px; flex-wrap:wrap; }
+  button { flex:1 1 140px; padding:14px 12px; border:0; border-radius:12px; font:inherit; font-weight:600; color:var(--text); background:var(--line); }
+  button.main { background:var(--accent); color:#062016; }
+  button:disabled { opacity:.4; }
+  ul { color:var(--muted); font-size:14px; padding-left:20px; margin:14px 0 0; }
+  li { margin:4px 0; }
+</style>
+</head>
+<body>
+  <h1>SignFlow <span>· κινητό ως κάμερα</span></h1>
+  <p class="sub">Το βίντεο πηγαίνει μόνο στον υπολογιστή σου, στο ίδιο Wi-Fi. Δεν ανεβαίνει πουθενά.</p>
+
+  <div class="video"><video id="preview" playsinline muted autoplay></video><div id="badge" class="badge">Κάμερα κλειστή</div></div>
+  <div id="status">Φόρτωση…</div>
+
+  <div class="buttons">
+    <button id="start" class="main" disabled>Έναρξη κάμερας</button>
+    <button id="flip" disabled>Αλλαγή κάμερας</button>
+    <button id="stop" disabled>Σταμάτημα</button>
+  </div>
+
+  <ul>
+    <li>Στήριξε το κινητό σε κάτι σταθερό, <b>οριζόντια</b> (στο πλάι), ώστε να φαίνονται τα χέρια σου.</li>
+    <li>Κράτα την οθόνη ανοιχτή και μην αλλάξεις εφαρμογή όσο δουλεύει.</li>
+    <li>Η μπροστινή κάμερα είναι συνήθως αρκετή. Η πίσω έχει καλύτερη ποιότητα.</li>
+  </ul>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const room = new URLSearchParams(location.search).get("room");
+let stream = null, pc = null, gen = 0, since = 0, facing = "user", polling = false, wake = null, pendingIce = [], remoteSet = false;
+
+function setStatus(msg, err = false) { $("status").textContent = msg; $("status").className = err ? "err" : ""; }
+function badge(text, cls = "") { $("badge").textContent = text; $("badge").className = "badge " + cls; }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function send(msg) {
+  const r = await fetch(`/api/signal/${room}/pc`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) });
+  if (!r.ok) throw new Error(r.status === 404 ? "Ο κωδικός σύνδεσης έληξε. Σκάναρε ξανά το QR από τον υπολογιστή." : `Σφάλμα ${r.status}`);
+}
+
+// Messages from the PC page (answer, ICE candidates), fetched by polling.
+async function poll() {
+  if (polling) return;
+  polling = true;
+  while (polling) {
+    try {
+      const r = await fetch(`/api/signal/${room}/phone?since=${since}`);
+      if (r.status === 404) { setStatus("Ο κωδικός σύνδεσης έληξε. Σκάναρε ξανά το QR από τον υπολογιστή.", true); polling = false; return; }
+      const j = await r.json();
+      since = j.next;
+      for (const m of j.messages) await handle(m);
+    } catch (e) { /* network hiccup: try again */ }
+    await sleep(400);
+  }
+}
+
+async function handle(m) {
+  if (!pc || m.gen !== gen) return;
+  if (m.type === "answer") {
+    await pc.setRemoteDescription({ type: "answer", sdp: m.sdp });
+    remoteSet = true;
+    for (const c of pendingIce.splice(0)) await pc.addIceCandidate(c).catch(() => {});
+  } else if (m.type === "ice") {
+    if (remoteSet) await pc.addIceCandidate(m.candidate).catch(() => {});
+    else pendingIce.push(m.candidate);
+  }
+}
+
+async function getCamera() {
+  const video = { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
+  const s = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+  const t = s.getVideoTracks()[0];
+  try { t.contentHint = "detail"; } catch {}  // sharp fingers matter more than a few extra frames
+  return s;
+}
+
+async function connect() {
+  gen++;
+  remoteSet = false; pendingIce = [];
+  if (pc) pc.close();
+  const my = gen;
+  pc = new RTCPeerConnection({ iceServers: [] });  // same Wi-Fi: no internet servers needed
+  for (const t of stream.getTracks()) pc.addTrack(t, stream);
+  // Same Wi-Fi = plenty of bandwidth: ask for a sharp picture and never shrink it (blurry fingers = bad tracking).
+  for (const sn of pc.getSenders()) {
+    if (!sn.track || sn.track.kind !== "video") continue;
+    try {
+      const p = sn.getParameters();
+      if (!p.encodings || !p.encodings.length) p.encodings = [{}];
+      p.encodings[0].maxBitrate = 8000000;
+      p.encodings[0].scaleResolutionDownBy = 1;
+      p.degradationPreference = "maintain-resolution";
+      sn.setParameters(p).catch(() => {});
+    } catch {}
+  }
+  pc.onicecandidate = (e) => { if (e.candidate) send({ type: "ice", gen: my, candidate: e.candidate.toJSON() }).catch(() => {}); };
+  pc.onconnectionstatechange = () => {
+    if (my !== gen) return;
+    const s = pc.connectionState;
+    if (s === "connected") { badge("● Στέλνει στον υπολογιστή", "ok"); setStatus("Συνδέθηκε! Η εικόνα φαίνεται στον υπολογιστή."); }
+    else if (s === "connecting") { badge("Σύνδεση…"); setStatus("Σύνδεση με τον υπολογιστή…"); }
+    else if (s === "failed") { badge("Αποτυχία", "bad"); setStatus("Δεν έγινε σύνδεση με τον υπολογιστή. Βεβαιώσου ότι είναι στο ίδιο Wi-Fi και ότι το τείχος προστασίας των Windows επιτρέπει το python (Ιδιωτικά δίκτυα).", true); }
+    else if (s === "disconnected") { badge("Διακόπηκε", "bad"); setStatus("Η σύνδεση διακόπηκε. Περίμενε λίγο ή πάτα Έναρξη κάμερας ξανά."); }
+  };
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await send({ type: "offer", gen: my, sdp: offer.sdp });
+  poll();
+}
+
+async function start() {
+  $("start").disabled = true;
+  try {
+    stream = await getCamera();
+  } catch (e) {
+    setStatus(cameraHelp(e), true);
+    $("start").disabled = false;
+    return;
+  }
+  const v = $("preview");
+  v.srcObject = stream;
+  v.style.transform = facing === "user" ? "scaleX(-1)" : "none";
+  badge("Σύνδεση…");
+  $("flip").disabled = false; $("stop").disabled = false;
+  try { wake = await navigator.wakeLock?.request("screen"); } catch {}
+  try { await connect(); } catch (e) { setStatus(e.message, true); }
+}
+
+function cameraHelp(e) {
+  if (e && (e.name === "NotAllowedError" || e.name === "SecurityError"))
+    return "Η κάμερα δεν επιτράπηκε. Πάτα το εικονίδιο κλειδώματος/κάμερας δίπλα στη διεύθυνση, επίτρεψε την κάμερα και ξαναφόρτωσε τη σελίδα.";
+  if (e && e.name === "NotFoundError") return "Δεν βρέθηκε κάμερα σε αυτή τη συσκευή.";
+  if (e && e.name === "NotReadableError") return "Η κάμερα χρησιμοποιείται από άλλη εφαρμογή. Κλείσε την και ξαναδοκίμασε.";
+  return `Σφάλμα κάμερας: ${e && e.message ? e.message : e}`;
+}
+
+async function flip() {
+  facing = facing === "user" ? "environment" : "user";
+  try {
+    const s = await getCamera();
+    const t = s.getVideoTracks()[0];
+    const sender = pc && pc.getSenders().find((x) => x.track && x.track.kind === "video");
+    if (sender) await sender.replaceTrack(t);  // keeps the connection, no reconnect
+    stream.getTracks().forEach((x) => x.stop());
+    stream = s;
+    $("preview").srcObject = s;
+    $("preview").style.transform = facing === "user" ? "scaleX(-1)" : "none";
+  } catch (e) {
+    facing = facing === "user" ? "environment" : "user";
+    setStatus(cameraHelp(e), true);
+  }
+}
+
+function stop() {
+  gen++;
+  polling = false;
+  send({ type: "bye" }).catch(() => {});
+  if (pc) pc.close(); pc = null;
+  if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null;
+  $("preview").srcObject = null;
+  try { wake && wake.release(); } catch {}
+  badge("Κάμερα κλειστή");
+  setStatus("Σταμάτησε. Πάτα Έναρξη κάμερας για να συνεχίσεις.");
+  $("start").disabled = false; $("flip").disabled = true; $("stop").disabled = true;
+}
+
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && stream) { try { wake = await navigator.wakeLock?.request("screen"); } catch {} }
+});
+$("start").onclick = start;
+$("flip").onclick = flip;
+$("stop").onclick = stop;
+
+// ---- first checks
+if (!room) {
+  setStatus("Άνοιξε αυτή τη σελίδα σκανάροντας το QR από τη σελίδα του υπολογιστή (κουμπί «Κινητό ως κάμερα»).", true);
+} else if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  setStatus("Ο browser δεν επιτρέπει κάμερα σε αυτή τη σελίδα. Άνοιξέ την με https:// και, αν εμφανιστεί προειδοποίηση πιστοποιητικού, πάτα «Για προχωρημένους» → «Συνέχεια».", true);
+} else {
+  setStatus("Πάτα «Έναρξη κάμερας» και επίτρεψε την κάμερα.");
+  $("start").disabled = false;
+  send({ type: "hello", ua: navigator.userAgent.slice(0, 90) }).catch((e) => setStatus(e.message, true));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Για διδάσκοντες · StudentBridge</title>
+</head>
+<body class="sb" data-page="insights">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1" class="insights-wrap">
+  <div class="page-head">
+    <div>
+      <h1>Για διδάσκοντες</h1>
+      <p>Έλεγχος προσβασιμότητας των διαφανειών σου πριν τη διάλεξη και ανώνυμα συγκεντρωτικά στοιχεία τάξης. Κανένα ατομικό στοιχείο φοιτητή δεν εμφανίζεται εδώ.</p>
+    </div>
+  </div>
+
+  <section class="card lec-card" aria-labelledby="lec-check-h">
+    <div class="lec-head">
+      <div>
+        <h2 id="lec-check-h">Έλεγξε τις διαφάνειές μου</h2>
+        <p class="muted small">Ανεβάζεις PowerPoint (.pptx), PDF ή Word (.docx), ή διαλέγεις αρχείο μαθήματος. Έλεγχος με κώδικα σε αυτόν τον υπολογιστή — τίποτα δεν αποστέλλεται έξω.</p>
+      </div>
+    </div>
+
+    <div class="lec-inputs">
+      <div>
+        <label class="drop lec-drop" id="lec-drop">
+          <input type="file" id="lec-file" accept=".pptx,.pdf,.docx" data-sb-target>
+          <span class="drop-main">Σύρε ένα αρχείο εδώ ή <u>επιλογή αρχείου</u></span>
+          <span class="drop-sub">PowerPoint (.pptx) · PDF · Word (.docx)</span>
+          <span class="drop-file" id="lec-filename" aria-live="polite"></span>
+        </label>
+        <p id="lec-err" class="formmsg" role="alert"></p>
+      </div>
+      <div class="lec-lib">
+        <h3>Ή επιλογή αρχείου από τα μαθήματα</h3>
+        <div id="lec-lib-files"></div>
+      </div>
+    </div>
+
+    <div id="lec-result" class="lec-result" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="card lec-anon" aria-labelledby="lec-anon-h">
+    <h2 id="lec-anon-h">Ανάγκες τάξης (ανώνυμα στοιχεία)</h2>
+    <div class="lec-anon-grid">
+      <div class="state-box lec-real-box">
+        <span class="badge">Τρέχουσα κατάσταση</span>
+        <p class="state-t">Χρειάζονται τουλάχιστον 5 φοιτητές για ανώνυμα στοιχεία.</p>
+        <p class="state-d">Το StudentBridge τρέχει τοπικά σε έναν υπολογιστή, οπότε δεν υπάρχουν συγκεντρωτικά δεδομένα τάξης εδώ. Οι ατομικές ανάγκες κάθε φοιτητή μένουν πάντα στη συσκευή του και δεν αποκαλύπτονται ποτέ — συγκεντρωτικοί αριθμοί εμφανίζονται μόνο όταν υπάρχουν τουλάχιστον 5 φοιτητές ανά ομάδα (k ≥ 5).</p>
+      </div>
+
+      <div class="lec-sim-wrap" id="lec-sim-wrap" aria-labelledby="lec-sim-h">
+        <div class="lec-sim-bar">
+          <h3 id="lec-sim-h">Παράδειγμα με φανταστικά δεδομένα</h3>
+          <span class="badge warn">ΠΡΟΣΟΜΟΙΩΣΗ · όχι πραγματικοί φοιτητές</span>
+        </div>
+        <p class="muted small">Φανταστική τάξη 42 φοιτητών για επίδειξη του κανόνα <strong>k ≥ 5</strong> — δεν αφορά πραγματικούς φοιτητές. Ομάδες με λιγότερους από 5 φοιτητές κρύβονται αυτόματα.</p>
+        <div id="lec-sim-cohort"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/lecturer.js" defer></script>
+</body>
+</html>

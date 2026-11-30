@@ -1,0 +1,761 @@
+{
+ "version": "705becdf26e3",
+ "made_from": "eval_runs/inventory_sandbox",
+ "params": {
+  "inventory": "eval_runs/inventory_sandbox",
+  "n": 38,
+  "holdout": 0.3,
+  "seed": 7,
+  "min_per_bin": 2,
+  "root": "",
+  "out": "eval_runs/subset_sandbox.json"
+ },
+ "videos": [
+  {
+   "id": "certh_health/health1_signer3_rep2_sentences_sentences0001.mp4",
+   "kind": "video",
+   "label": "health1_signer3_rep2_sentences_sentences0001",
+   "label_norm": "health1 signer3 rep2 sentences sentences",
+   "category": "certh_health",
+   "split": "holdout",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "high",
+    "motion": "low",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "a1264205f95873bfc7e9c6680ef1ac5deb783511a254261181600f06ed5cf9c3",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "certh_health/health1_signer6_rep2_sentences_sentences0010.mp4",
+   "kind": "video",
+   "label": "health1_signer6_rep2_sentences_sentences0010",
+   "label_norm": "health1 signer6 rep2 sentences sentences",
+   "category": "certh_health",
+   "split": "dev",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "mid",
+    "motion": "low",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "4df4f1cf1c31c08cb87029e522bd97ce81b0535fc1f14ccd8cb26aca789c45b9",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "certh_health/health5_signer4_rep2_sentences_sentences0007.mp4",
+   "kind": "video",
+   "label": "health5_signer4_rep2_sentences_sentences0007",
+   "label_norm": "health5 signer4 rep2 sentences sentences",
+   "category": "certh_health",
+   "split": "dev",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "mid",
+    "motion": "low",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "41412ffa4d5ce4efb4f0bb64edcb5169fba0ff60ab5941b34e05f54815885c2b",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "certh_health/health5_signer7_rep3_sentences_sentences0000.mp4",
+   "kind": "video",
+   "label": "health5_signer7_rep3_sentences_sentences0000",
+   "label_norm": "health5 signer7 rep3 sentences sentences",
+   "category": "certh_health",
+   "split": "dev",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "high",
+    "motion": "mid",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "a89335c5d542f74e5fce22ba09f2819f13cdb70c3e8a37e41d0fcd95fe4f8614",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/Kanw.webm",
+   "kind": "video",
+   "label": "Kanw",
+   "label_norm": "kanw",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=720p",
+    "sharp": "low",
+    "bright": "high",
+    "motion": "low",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "cad7c88e1cf50b3cd20f81fec6bd76b0b24028fdb783fb2ad0e24dbef0461a09",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/Panepisthmio.webm",
+   "kind": "video",
+   "label": "Panepisthmio",
+   "label_norm": "panepisthmio",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "low",
+    "motion": "low",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "da5b652fe07b395e7b95a2f69c7c05b940519f3a731db621573704629941d3aa",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/Pinakas.webm",
+   "kind": "video",
+   "label": "Pinakas",
+   "label_norm": "pinakas",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "mid",
+    "motion": "high",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "9a6b4b69b22a3c334bafe39f0b1e74958eb352a6c1632578396d1e669f379aef",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/Telos.webm",
+   "kind": "video",
+   "label": "Telos",
+   "label_norm": "telos",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=720p",
+    "sharp": "low",
+    "bright": "high",
+    "motion": "mid",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "96134927250f735e5c6f11dec17ea490ee0e38281157d767f85a8ee88ee710eb",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/Ypologisths.webm",
+   "kind": "video",
+   "label": "Ypologisths",
+   "label_norm": "ypologisths",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "mid",
+    "bright": "mid",
+    "motion": "mid",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "07e002260c395f3ea3229062c5d474fe6955c685d4b44b86048d5cd0a868aae3",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/algorithmos.mp4",
+   "kind": "video",
+   "label": "algorithmos",
+   "label_norm": "algorithmos",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "high",
+    "motion": "high",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "ac9260a2f884495c7842ae199f0e38211a12f387e6da04375289434c992041e0",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/apopsi.mp4",
+   "kind": "video",
+   "label": "apopsi",
+   "label_norm": "apopsi",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "high",
+    "motion": "high",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "9cc08330b39b6cd1f5b51e59b99b3cfc9d1e4cf11e89285e55644f79cf6b1049",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/diaforetika.mp4",
+   "kind": "video",
+   "label": "diaforetika",
+   "label_norm": "diaforetika",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "low",
+    "motion": "mid",
+    "size": "mid",
+    "wrists": "inside"
+   },
+   "sha256": "ca6083b993b26a5ef8ec091b2507267710a6c26fdb77b4077e87cf022ff6953c",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/dialeksi.webm",
+   "kind": "video",
+   "label": "dialeksi",
+   "label_norm": "dialeksi",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "low",
+    "bright": "low",
+    "motion": "mid",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "d4e347bc845b808ebd144505d716cd09840372361e5c8e977d71444c8883c204",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/diskolia.mp4",
+   "kind": "video",
+   "label": "diskolia",
+   "label_norm": "diskolia",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "low",
+    "bright": "mid",
+    "motion": "mid",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "aebcd7ea4ee6994df9814908e6035f30fc6e5ad1bb3dd3d381954f65438e4574",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/efarmogi.mp4",
+   "kind": "video",
+   "label": "efarmogi",
+   "label_norm": "efarmogi",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "high",
+    "motion": "high",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "6feb27c87491b04b93117d812aa9c9e85f071d1730c37f6e0a544c0eeff9cca8",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/empeiria.mp4",
+   "kind": "video",
+   "label": "empeiria",
+   "label_norm": "empeiria",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "high",
+    "motion": "high",
+    "size": "low",
+    "wrists": "partly"
+   },
+   "sha256": "5b33387f392c3fd431d1460a94f17a7ae39909fb98d0641f0030ac5e60b03081",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/grigora.mp4",
+   "kind": "video",
+   "label": "grigora",
+   "label_norm": "grigora",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "low",
+    "motion": "low",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "afa0dff41adf57c0cc809dac8569648731c0fc1f381d69946d7a6350ab7663d7",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/kapoios.mp4",
+   "kind": "video",
+   "label": "kapoios",
+   "label_norm": "kapoios",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "low",
+    "bright": "high",
+    "motion": "mid",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "e13a08dc2f037319b385c92e4e4aa62ba4ed2d969bb5f52c4f948ce610c28514",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/kathe.webm",
+   "kind": "video",
+   "label": "kathe",
+   "label_norm": "kathe",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=480p",
+    "sharp": "mid",
+    "bright": "mid",
+    "motion": "high",
+    "size": "low",
+    "wrists": "inside"
+   },
+   "sha256": "b63151b40e56ec08a5b5a0d5078736fa52c58949b49cf183f83d8771c05b764e",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/metavliti.mp4",
+   "kind": "video",
+   "label": "metavliti",
+   "label_norm": "metavliti",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "high",
+    "motion": "high",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "37d838b07ed773b8d6ca351f54c524d1b579434ca258c0d3a4478a9f6ae2396d",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/moy_aresei.mp4",
+   "kind": "video",
+   "label": "moy_aresei",
+   "label_norm": "moy aresei",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "low",
+    "motion": "low",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "4960c5c4e9b3811c1fed8a7695011ff642aa06236d4aeb4d10e6fb992a4c0b8a",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/otanmp4.mp4",
+   "kind": "video",
+   "label": "otanmp4",
+   "label_norm": "otanmp",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "low",
+    "bright": "low",
+    "motion": "low",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "bd1bc36d789681d7ce4ba08b10c90c0fe97f0e2dbab5f20ba60326179760c3a9",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/pada.mp4",
+   "kind": "video",
+   "label": "pada",
+   "label_norm": "pada",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "low",
+    "bright": "low",
+    "motion": "low",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "2d8cfefbb8a7377d505994474a2fedb1477df8953689de2aa72ff5fa1d3d938c",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/periptosi.mp4",
+   "kind": "video",
+   "label": "periptosi",
+   "label_norm": "periptosi",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "mid",
+    "motion": "mid",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "130ef57fda39de4234c476c537e05aed9be33ac6fde0adc6c30e047b5480ae41",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/pio_poly.mp4",
+   "kind": "video",
+   "label": "pio_poly",
+   "label_norm": "pio poly",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "low",
+    "motion": "mid",
+    "size": "high",
+    "wrists": "inside"
+   },
+   "sha256": "90e84025a6544245ac76cdbde2d48b06e41462d85124163587bb8f54ba7ed068",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/poly_endiaferon.mp4",
+   "kind": "video",
+   "label": "poly_endiaferon",
+   "label_norm": "poly endiaferon",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "mid",
+    "motion": "high",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "9f218da971c74d168907fdacded0550d5807b887a298debb5d9363959e9c3d33",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/pragma.mp4",
+   "kind": "video",
+   "label": "pragma",
+   "label_norm": "pragma",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "low",
+    "motion": "low",
+    "size": "mid",
+    "wrists": "inside"
+   },
+   "sha256": "31ffec67dd5c3f707afe6875b88bab2db2571799f9527621e062a9ca6ea6b26e",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/programmatismos.mp4",
+   "kind": "video",
+   "label": "programmatismos",
+   "label_norm": "programmatismos",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "high",
+    "motion": "high",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "f89983adf7e4fa8d0f650571cdaa3cf932cb90d4393df4f02a32e61d2c0f308d",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/prospatho.mp4",
+   "kind": "video",
+   "label": "prospatho",
+   "label_norm": "prospatho",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "mid",
+    "bright": "low",
+    "motion": "high",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "7b93a2198a667e0cdbefed0a6ee80cabaa287e31c7389d4809faabada1a78715",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/protimo.mp4",
+   "kind": "video",
+   "label": "protimo",
+   "label_norm": "protimo",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "low",
+    "bright": "low",
+    "motion": "low",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "1322a3035e8c45949a8258553029cca642adf5ebc73e3dee65048c5d9af8ad97",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/simfono.mp4",
+   "kind": "video",
+   "label": "simfono",
+   "label_norm": "simfono",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "low",
+    "motion": "mid",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "dda95e44985ee69fcbc35ff36af8e69d9300f5bb12f6b28b76e2d9c7c64e8838",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/sinithos.mp4",
+   "kind": "video",
+   "label": "sinithos",
+   "label_norm": "sinithos",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "mid",
+    "motion": "low",
+    "size": "high",
+    "wrists": "partly"
+   },
+   "sha256": "2351301df5df0b78883976692241fa5423f88638a745dac431f1b4e54c68efbd",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/sizito.mp4",
+   "kind": "video",
+   "label": "sizito",
+   "label_norm": "sizito",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "mid",
+    "motion": "high",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "9fe45e9cd7c7342c03f7f2139af7ccdba568db4959b98dc9f85839000904389b",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/stoixeio.mp4",
+   "kind": "video",
+   "label": "stoixeio",
+   "label_norm": "stoixeio",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "high",
+    "motion": "high",
+    "size": "high",
+    "wrists": "inside"
+   },
+   "sha256": "63e12a4ade04478396b56f68f8ec57af267b5167824da3ca1f4e4a3dbe2f529b",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/varetos.mp4",
+   "kind": "video",
+   "label": "varetos",
+   "label_norm": "varetos",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "mid",
+    "motion": "mid",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "8bad120ac151d21f04bbf92b79370c167714cd645bc4a8b6d3d3c16068a14c5d",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/xeirokrotima.mp4",
+   "kind": "video",
+   "label": "xeirokrotima",
+   "label_norm": "xeirokrotima",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "high",
+    "motion": "high",
+    "size": "mid",
+    "wrists": "inside"
+   },
+   "sha256": "f1f11047dad1511cc2528203a07fec775f522ff1d8122b2e16cb58e5dc5aea82",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/xristis.mp4",
+   "kind": "video",
+   "label": "xristis",
+   "label_norm": "xristis",
+   "category": "found",
+   "split": "holdout",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "mid",
+    "motion": "mid",
+    "size": "mid",
+    "wrists": "partly"
+   },
+   "sha256": "f85937ff242942f3a95171c9ea91bfee290c6bf32e1ad05c795f311fc4fc373d",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  },
+  {
+   "id": "found/xronia.webm",
+   "kind": "video",
+   "label": "xronia",
+   "label_norm": "xronia",
+   "category": "found",
+   "split": "dev",
+   "bins": {
+    "res": "<=240p",
+    "sharp": "high",
+    "bright": "low",
+    "motion": "low",
+    "size": "low",
+    "wrists": "partly"
+   },
+   "sha256": "db6e31d7ee71db565c543dd87f7b1b7a060459798780045c79aec097f6e71697",
+   "licence": "unknown",
+   "source": "local test copies: 34 dictionary clips the user found (mostly Spread the Sign), 4 CERTH GSL health sentences"
+  }
+ ],
+ "coverage": {
+  "bright=high": 13,
+  "bright=low": 13,
+  "bright=mid": 12,
+  "motion=high": 13,
+  "motion=low": 13,
+  "motion=mid": 12,
+  "res=<=240p": 28,
+  "res=<=480p": 8,
+  "res=<=720p": 2,
+  "sharp=high": 13,
+  "sharp=low": 13,
+  "sharp=mid": 12,
+  "size=high": 13,
+  "size=low": 13,
+  "size=mid": 12,
+  "wrists=inside": 16,
+  "wrists=partly": 22
+ },
+ "splits": {
+  "holdout": 12,
+  "dev": 26
+ },
+ "note": "Do not edit by hand: make a new version with different parameters. Tune on dev only."
+}

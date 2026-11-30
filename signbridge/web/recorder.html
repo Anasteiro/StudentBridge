@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignFlow · Καταγραφή νοημάτων</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="7.4 7.4 49.2 49.2" role="img" aria-label="StudentBridge"%3E%3Crect x="7.4" y="7.4" width="49.2" height="49.2" rx="10.5" fill="%231264d8"/%3E%3Ccircle cx="32" cy="21.7" r="4.4" fill="%23fdc312"/%3E%3Cpath fill="%23fff" d="M10.5 37.5h4.8C19.6 31 25 27.5 32 27.5s12.4 3.5 16.7 10h4.8v4h-9.2v-2a5.3 5.3 0 0 0-10.6 0v2h-3.4v-2a5.3 5.3 0 0 0-10.6 0v2h-9.2z"/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/web/style.css">
+  <style>
+    .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 24px 24px; }
+    .rec-grid video { width: 100%; background: #000; border-radius: 12px; transform: scaleX(-1); aspect-ratio: 16/9; }
+    #avatar { width: 100%; aspect-ratio: 1; background: #0b0d10; border-radius: 12px; overflow: hidden; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+    .row input[type=text] { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 8px 10px; border-radius: 8px; }
+    .row button { background: var(--accent); color: #062016; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .row button:disabled { opacity: .4; }
+    #rec.on { background: #ff5d5d; color: #fff; }
+    #log { color: var(--muted); font-size: 13px; max-height: 200px; overflow: auto; }
+    .box { background: var(--panel); border-radius: 12px; padding: 14px; }
+    label { color: var(--muted); font-size: 13px; }
+    select { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SignFlow <span>καταγραφή νοημάτων για τον χαρακτήρα</span></div>
+    <a class="pill" href="/" style="text-decoration:none">← Πίσω στην εφαρμογή</a>
+  </header>
+  <div class="controls"><div id="status">Φόρτωση…</div></div>
+  <div class="rec-grid">
+    <div>
+      <video id="cam" playsinline muted></video>
+      <div class="row"><button id="camBtn">Άνοιγμα κάμερας</button><span id="phoneHost"></span><span id="seen" class="hint"></span></div>
+      <div class="box">
+        <div class="row">
+          <label>Νόημα:</label>
+          <input id="signId" type="text" list="signList" placeholder="π.χ. exercise ή letter-alpha">
+          <datalist id="signList"></datalist>
+        </div>
+        <div class="row">
+          <button id="rec" disabled>● Εγγραφή νοήματος</button>
+          <button id="replay" disabled>↻ Επανάληψη</button>
+          <button id="save" disabled>Αποθήκευση</button>
+        </div>
+        <p class="hint">Ο νοηματιστής στέκεται μπροστά στην κάμερα, με το πάνω μέρος του σώματος και τα χέρια να φαίνονται. Πάτα «Εγγραφή», κάνε το νόημα μία φορά, πάτα «Τέλος».</p>
+      </div>
+      <div class="box" style="margin-top:12px">
+        <div class="row"><label>Μαζική εισαγωγή βίντεο νοημάτων (όνομα αρχείου = αναγνωριστικό, π.χ. <code>exercise.mp4</code>):</label></div>
+        <input id="files" type="file" accept="video/*" multiple>
+        <ol id="log"></ol>
+      </div>
+    </div>
+    <div>
+      <div id="avatar"></div>
+      <div class="row">
+        <label>Χαρακτήρας:</label><select id="character"></select>
+        <label><input type="checkbox" id="mirror"> Καθρέφτης (αν ο χαρακτήρας κουνάει το αντίθετο χέρι)</label>
+      </div>
+    </div>
+  </div>
+  <script src="/web/recorder.bundle.js"></script>
+</body>
+</html>

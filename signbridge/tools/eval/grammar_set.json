@@ -1,0 +1,2640 @@
+{
+ "version": "sa8-1",
+ "note": "Greek -> GSL grammar test set (152 sentences, 8 categories). All NMMs and all non-corpus glosses are explicitly marked [RULE] unreviewed until checked by a Deaf ΕΝΓ signer (principle 3, docs/PRINCIPLES.md). Never contains any sentence from gsl_pairs.json test split.",
+ "count": 152,
+ "sentences": [
+  {
+   "id": "sa8_001",
+   "category": "topic_comment",
+   "text": "Αύριο, έχουμε μάθημα.",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΕΓΩ",
+    "ΕΧΩ",
+    "ΜΑΘΗΜΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_002",
+   "category": "topic_comment",
+   "text": "Σήμερα, διαβάζουμε το βιβλίο.",
+   "expected_gloss": [
+    "ΣΗΜΕΡΑ",
+    "ΕΓΩ",
+    "ΔΙΑΒΑΖΩ",
+    "ΒΙΒΛΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_003",
+   "category": "topic_comment",
+   "text": "Το βιβλίο, είναι στο τραπέζι.",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟ",
+    "ΤΡΑΠΕΖΙ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_004",
+   "category": "topic_comment",
+   "text": "Η άσκηση, είναι εύκολη.",
+   "expected_gloss": [
+    "ΑΣΚΗΣΗ",
+    "ΕΥΚΟΛΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_005",
+   "category": "topic_comment",
+   "text": "Ο πίνακας, έχει τρεις γραμμές.",
+   "expected_gloss": [
+    "ΠΙΝΑΚΑΣ",
+    "ΕΧΩ",
+    "ΤΡΙΑ",
+    "ΓΡΑΜΜΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_006",
+   "category": "topic_comment",
+   "text": "Αυτό το παράδειγμα, είναι σημαντικό.",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΠΑΡΑΔΕΙΓΜΑ",
+    "ΣΗΜΑΝΤΙΚΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_007",
+   "category": "topic_comment",
+   "text": "Η εξέταση, αρχίζει αύριο.",
+   "expected_gloss": [
+    "ΕΞΕΤΑΣΗ",
+    "ΑΡΧΙΖΩ",
+    "ΑΥΡΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_008",
+   "category": "topic_comment",
+   "text": "Στο πανεπιστήμιο, μαθαίνουμε μαθηματικά.",
+   "expected_gloss": [
+    "ΠΑΝΕΠΙΣΤΗΜΙΟ",
+    "ΜΑΘΑΙΝΩ",
+    "ΜΑΘΗΜΑΤΙΚΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_009",
+   "category": "topic_comment",
+   "text": "Η εργασία, τελειώνει την Παρασκευή.",
+   "expected_gloss": [
+    "ΕΡΓΑΣΙΑ",
+    "ΤΕΛΕΙΩΝΩ",
+    "ΠΑΡΑΣΚΕΥΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_010",
+   "category": "topic_comment",
+   "text": "Ο καθηγητής, εξηγεί τη λύση.",
+   "expected_gloss": [
+    "ΚΑΘΗΓΗΤΗΣ",
+    "ΕΞΗΓΩ",
+    "ΛΥΣΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_011",
+   "category": "topic_comment",
+   "text": "Το πρόβλημα, είναι δύσκολο.",
+   "expected_gloss": [
+    "ΠΡΟΒΛΗΜΑ",
+    "ΔΥΣΚΟΛΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_012",
+   "category": "topic_comment",
+   "text": "Η βιβλιοθήκη, είναι ανοιχτή.",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟΘΗΚΗ",
+    "ΑΝΟΙΧΤΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_013",
+   "category": "topic_comment",
+   "text": "Το πρώτο μέρος, είναι απλό.",
+   "expected_gloss": [
+    "ΠΡΩΤΟ",
+    "ΜΕΡΟΣ",
+    "ΑΠΛΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_014",
+   "category": "topic_comment",
+   "text": "Αυτός ο αριθμός, είναι μεγάλος.",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΑΡΙΘΜΟΣ",
+    "ΜΕΓΑΛΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_015",
+   "category": "topic_comment",
+   "text": "Στην τάξη, όλοι ακούνε.",
+   "expected_gloss": [
+    "ΤΑΞΗ",
+    "ΟΛΑ",
+    "ΑΚΟΥΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_016",
+   "category": "topic_comment",
+   "text": "Ο υπολογιστής, δουλεύει γρήγορα.",
+   "expected_gloss": [
+    "ΥΠΟΛΟΓΙΣΤΗΣ",
+    "ΔΟΥΛΕΥΩ",
+    "ΓΡΗΓΟΡΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_017",
+   "category": "topic_comment",
+   "text": "Η απάντηση, είναι σωστή.",
+   "expected_gloss": [
+    "ΑΠΑΝΤΗΣΗ",
+    "ΣΩΣΤΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_018",
+   "category": "topic_comment",
+   "text": "Το νέο μάθημα, αρχίζει τώρα.",
+   "expected_gloss": [
+    "ΝΕΟ",
+    "ΜΑΘΗΜΑ",
+    "ΑΡΧΙΖΩ",
+    "ΤΩΡΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_019",
+   "category": "topic_comment",
+   "text": "Χθες, έγραψα την εργασία.",
+   "expected_gloss": [
+    "ΧΘΕΣ",
+    "ΕΓΩ",
+    "ΓΡΑΦΩ",
+    "ΕΡΓΑΣΙΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_020",
+   "category": "question_polar",
+   "text": "Έχεις το βιβλίο;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΕΧΩ",
+    "ΒΙΒΛΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_021",
+   "category": "question_polar",
+   "text": "Καταλαβαίνεις το παράδειγμα;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΚΑΤΑΛΑΒΑΙΝΩ",
+    "ΠΑΡΑΔΕΙΓΜΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_022",
+   "category": "question_polar",
+   "text": "Μπορείς να βοηθήσεις;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΜΠΟΡΩ",
+    "ΒΟΗΘΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_023",
+   "category": "question_polar",
+   "text": "Έχουμε μάθημα αύριο;",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΕΜΕΙΣ",
+    "ΕΧΩ",
+    "ΜΑΘΗΜΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_024",
+   "category": "question_polar",
+   "text": "Είναι σωστή η απάντηση;",
+   "expected_gloss": [
+    "ΑΠΑΝΤΗΣΗ",
+    "ΣΩΣΤΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_025",
+   "category": "question_polar",
+   "text": "Θέλεις νερό;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΘΕΛΩ",
+    "ΝΕΡΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_026",
+   "category": "question_polar",
+   "text": "Βλέπεις τον πίνακα;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΒΛΕΠΩ",
+    "ΠΙΝΑΚΑΣ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_027",
+   "category": "question_polar",
+   "text": "Τελείωσες την εργασία;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΤΕΛΕΙΩΝΩ",
+    "ΕΡΓΑΣΙΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_028",
+   "category": "question_polar",
+   "text": "Πήγες στο πανεπιστήμιο;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΠΗΓΑΙΝΩ",
+    "ΠΑΝΕΠΙΣΤΗΜΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_029",
+   "category": "question_polar",
+   "text": "Έχετε ερωτήσεις;",
+   "expected_gloss": [
+    "ΕΣΕΙΣ",
+    "ΕΧΩ",
+    "ΕΡΩΤΗΣΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_030",
+   "category": "question_polar",
+   "text": "Είναι ανοιχτή η βιβλιοθήκη;",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟΘΗΚΗ",
+    "ΑΝΟΙΧΤΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_031",
+   "category": "question_polar",
+   "text": "Ξέρεις τη λύση;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΞΕΡΩ",
+    "ΛΥΣΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_032",
+   "category": "question_polar",
+   "text": "Χρειάζεσαι βοήθεια;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΧΡΕΙΑΖΟΜΑΙ",
+    "ΒΟΗΘΕΙΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_033",
+   "category": "question_polar",
+   "text": "Διάβασες τις σημειώσεις;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΔΙΑΒΑΖΩ",
+    "ΣΗΜΕΙΩΣΗ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_034",
+   "category": "question_polar",
+   "text": "Είσαι φοιτητής;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΦΟΙΤΗΤΗΣ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_035",
+   "category": "question_polar",
+   "text": "Μπορώ να ρωτήσω;",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΜΠΟΡΩ",
+    "ΡΩΤΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_036",
+   "category": "question_polar",
+   "text": "Ακούς καλά;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΑΚΟΥΩ",
+    "ΚΑΛΑ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_037",
+   "category": "question_polar",
+   "text": "Είναι δύσκολο το πρόβλημα;",
+   "expected_gloss": [
+    "ΠΡΟΒΛΗΜΑ",
+    "ΔΥΣΚΟΛΟ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_038",
+   "category": "question_polar",
+   "text": "Έρχεσαι αύριο;",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΕΣΥ",
+    "ΕΡΧΟΜΑΙ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_039",
+   "category": "question_content",
+   "text": "Πού είναι η βιβλιοθήκη;",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟΘΗΚΗ",
+    "ΠΟΥ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_040",
+   "category": "question_content",
+   "text": "Πώς λύνουμε το πρόβλημα;",
+   "expected_gloss": [
+    "ΠΡΟΒΛΗΜΑ",
+    "ΛΥΝΩ",
+    "ΠΩΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_041",
+   "category": "question_content",
+   "text": "Τι σημαίνει αυτό;",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΣΗΜΑΙΝΩ",
+    "ΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_042",
+   "category": "question_content",
+   "text": "Πότε αρχίζει το μάθημα;",
+   "expected_gloss": [
+    "ΜΑΘΗΜΑ",
+    "ΑΡΧΙΖΩ",
+    "ΠΟΤΕ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_043",
+   "category": "question_content",
+   "text": "Γιατί είναι λάθος;",
+   "expected_gloss": [
+    "ΛΑΘΟΣ",
+    "ΓΙΑΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_044",
+   "category": "question_content",
+   "text": "Ποιος έγραψε το βιβλίο;",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟ",
+    "ΓΡΑΦΩ",
+    "ΠΟΙΟΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_045",
+   "category": "question_content",
+   "text": "Πόσο κοστίζει;",
+   "expected_gloss": [
+    "ΚΟΣΤΙΖΩ",
+    "ΠΟΣΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_046",
+   "category": "question_content",
+   "text": "Πού πηγαίνεις αύριο;",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΕΣΥ",
+    "ΠΗΓΑΙΝΩ",
+    "ΠΟΥ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_047",
+   "category": "question_content",
+   "text": "Τι ώρα αρχίζουμε;",
+   "expected_gloss": [
+    "ΩΡΑ",
+    "ΑΡΧΙΖΩ",
+    "ΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_048",
+   "category": "question_content",
+   "text": "Πώς λέγεται ο καθηγητής;",
+   "expected_gloss": [
+    "ΚΑΘΗΓΗΤΗΣ",
+    "ΟΝΟΜΑ",
+    "ΠΩΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_049",
+   "category": "question_content",
+   "text": "Γιατί δεν ήρθες χθες;",
+   "expected_gloss": [
+    "ΧΘΕΣ",
+    "ΕΣΥ",
+    "ΕΡΧΟΜΑΙ",
+    "ΟΧΙ",
+    "ΓΙΑΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_050",
+   "category": "question_content",
+   "text": "Πότε τελειώνει η εξέταση;",
+   "expected_gloss": [
+    "ΕΞΕΤΑΣΗ",
+    "ΤΕΛΕΙΩΝΩ",
+    "ΠΟΤΕ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_051",
+   "category": "question_content",
+   "text": "Πόσες ασκήσεις έχουμε;",
+   "expected_gloss": [
+    "ΑΣΚΗΣΗ",
+    "ΕΧΩ",
+    "ΠΟΣΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_052",
+   "category": "question_content",
+   "text": "Τι χρειάζομαι ακόμα;",
+   "expected_gloss": [
+    "ΑΚΟΜΑ",
+    "ΕΓΩ",
+    "ΧΡΕΙΑΖΟΜΑΙ",
+    "ΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_053",
+   "category": "question_content",
+   "text": "Πού μένεις;",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΜΕΝΩ",
+    "ΠΟΥ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_054",
+   "category": "question_content",
+   "text": "Πώς μπορώ να βοηθήσω;",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΜΠΟΡΩ",
+    "ΒΟΗΘΩ",
+    "ΠΩΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_055",
+   "category": "question_content",
+   "text": "Ποιο είναι το αποτέλεσμα;",
+   "expected_gloss": [
+    "ΑΠΟΤΕΛΕΣΜΑ",
+    "ΠΟΙΟΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_056",
+   "category": "question_content",
+   "text": "Τι διαβάζετε σήμερα;",
+   "expected_gloss": [
+    "ΣΗΜΕΡΑ",
+    "ΕΣΕΙΣ",
+    "ΔΙΑΒΑΖΩ",
+    "ΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_057",
+   "category": "question_content",
+   "text": "Γιατί χρειάζεται αυτός ο αριθμός;",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΑΡΙΘΜΟΣ",
+    "ΧΡΕΙΑΖΟΜΑΙ",
+    "ΓΙΑΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "forward"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_058",
+   "category": "negation",
+   "text": "Δεν καταλαβαίνω.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΚΑΤΑΛΑΒΑΙΝΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_059",
+   "category": "negation",
+   "text": "Δεν ξέρω τη λύση.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΛΥΣΗ",
+    "ΞΕΡΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_060",
+   "category": "negation",
+   "text": "Δεν έχω χρόνο σήμερα.",
+   "expected_gloss": [
+    "ΣΗΜΕΡΑ",
+    "ΕΓΩ",
+    "ΧΡΟΝΟΣ",
+    "ΕΧΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_061",
+   "category": "negation",
+   "text": "Δεν έγινε τίποτα.",
+   "expected_gloss": [
+    "ΑΠΟΤΕΛΕΣΜΑ",
+    "ΤΙΠΟΤΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_062",
+   "category": "negation",
+   "text": "Δεν χρειάζομαι κάτι άλλο.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΧΡΕΙΑΖΟΜΑΙ",
+    "ΤΙΠΟΤΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_063",
+   "category": "negation",
+   "text": "Δεν μπορώ να έρθω αύριο.",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΕΓΩ",
+    "ΕΡΧΟΜΑΙ",
+    "ΜΠΟΡΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_064",
+   "category": "negation",
+   "text": "Αυτό δεν είναι σωστό.",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΣΩΣΤΟ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_065",
+   "category": "negation",
+   "text": "Μην ξεχάσεις το βιβλίο.",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟ",
+    "ΞΕΧΝΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_066",
+   "category": "negation",
+   "text": "Όχι, δεν συμφωνώ.",
+   "expected_gloss": [
+    "ΟΧΙ",
+    "ΕΓΩ",
+    "ΣΥΜΦΩΝΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_067",
+   "category": "negation",
+   "text": "Κανείς δεν ξέρει.",
+   "expected_gloss": [
+    "ΚΑΝΕΝΑΣ",
+    "ΞΕΡΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_068",
+   "category": "negation",
+   "text": "Δεν θέλω βοήθεια.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΒΟΗΘΕΙΑ",
+    "ΘΕΛΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_069",
+   "category": "negation",
+   "text": "Ο υπολογιστής δεν δουλεύει.",
+   "expected_gloss": [
+    "ΥΠΟΛΟΓΙΣΤΗΣ",
+    "ΔΟΥΛΕΥΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_070",
+   "category": "negation",
+   "text": "Δεν βλέπω τον πίνακα.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΠΙΝΑΚΑΣ",
+    "ΒΛΕΠΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_071",
+   "category": "negation",
+   "text": "Δεν έχουμε μάθημα σήμερα.",
+   "expected_gloss": [
+    "ΣΗΜΕΡΑ",
+    "ΕΜΕΙΣ",
+    "ΜΑΘΗΜΑ",
+    "ΕΧΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_072",
+   "category": "negation",
+   "text": "Ποτέ δεν έρχεται αργά.",
+   "expected_gloss": [
+    "ΠΟΤΕ",
+    "ΕΡΧΟΜΑΙ",
+    "ΑΡΓΑ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_073",
+   "category": "negation",
+   "text": "Δεν υπάρχει λύση.",
+   "expected_gloss": [
+    "ΛΥΣΗ",
+    "ΥΠΑΡΧΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_074",
+   "category": "negation",
+   "text": "Μην ανησυχείς.",
+   "expected_gloss": [
+    "ΑΝΗΣΥΧΩ",
+    "ΟΧΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_075",
+   "category": "negation",
+   "text": "Δεν ακούω τίποτα.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΑΚΟΥΩ",
+    "ΤΙΠΟΤΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_076",
+   "category": "negation",
+   "text": "Δεν θα πληρώσετε τίποτα.",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΠΛΗΡΩΝΩ",
+    "ΤΙΠΟΤΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "shake"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_077",
+   "category": "numbers_dates_time",
+   "text": "23",
+   "expected_gloss": [
+    "20",
+    "3"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_078",
+   "category": "numbers_dates_time",
+   "text": "1200",
+   "expected_gloss": [
+    "1000",
+    "200"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_079",
+   "category": "numbers_dates_time",
+   "text": "Έχουμε 25 φοιτητές.",
+   "expected_gloss": [
+    "20",
+    "5",
+    "ΦΟΙΤΗΤΗΣ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_080",
+   "category": "numbers_dates_time",
+   "text": "Το μάθημα αρχίζει στις 10.",
+   "expected_gloss": [
+    "10",
+    "ΩΡΑ",
+    "ΜΑΘΗΜΑ",
+    "ΑΡΧΙΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_081",
+   "category": "numbers_dates_time",
+   "text": "Ελάτε πάλι σε 3 μέρες.",
+   "expected_gloss": [
+    "3",
+    "ΜΕΡΑ",
+    "ΜΕΤΑ",
+    "ΕΣΥ",
+    "ΕΔΩ",
+    "ΠΑΛΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_082",
+   "category": "numbers_dates_time",
+   "text": "Η εξέταση κρατάει 2 ώρες.",
+   "expected_gloss": [
+    "ΕΞΕΤΑΣΗ",
+    "2",
+    "ΩΡΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_083",
+   "category": "numbers_dates_time",
+   "text": "Χρειαζόμαστε 15 λεπτά.",
+   "expected_gloss": [
+    "15",
+    "ΛΕΠΤΟ",
+    "ΧΡΕΙΑΖΟΜΑΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_084",
+   "category": "numbers_dates_time",
+   "text": "Διάβασα 40 σελίδες.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "40",
+    "ΣΕΛΙΔΑ",
+    "ΔΙΑΒΑΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_085",
+   "category": "numbers_dates_time",
+   "text": "Είναι 100 ευρώ.",
+   "expected_gloss": [
+    "100",
+    "ΕΥΡΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_086",
+   "category": "numbers_dates_time",
+   "text": "Έχω 3 βιβλία.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "3",
+    "ΒΙΒΛΙΟ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_087",
+   "category": "numbers_dates_time",
+   "text": "Η ημερομηνία είναι 19 Νοεμβρίου.",
+   "expected_gloss": [
+    "ΗΜΕΡΟΜΗΝΙΑ",
+    "19",
+    "ΝΟΕΜΒΡΙΟΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_088",
+   "category": "numbers_dates_time",
+   "text": "Το 2026 έχουμε συνέδριο.",
+   "expected_gloss": [
+    "2000",
+    "20",
+    "6",
+    "ΕΧΩ",
+    "ΣΥΝΕΔΡΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_089",
+   "category": "numbers_dates_time",
+   "text": "Λύσαμε 5 ασκήσεις.",
+   "expected_gloss": [
+    "5",
+    "ΑΣΚΗΣΗ",
+    "ΛΥΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_090",
+   "category": "numbers_dates_time",
+   "text": "Στις 12 τελειώνουμε.",
+   "expected_gloss": [
+    "12",
+    "ΩΡΑ",
+    "ΤΕΛΕΙΩΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_091",
+   "category": "numbers_dates_time",
+   "text": "Υπάρχουν 7 ημέρες στην εβδομάδα.",
+   "expected_gloss": [
+    "ΕΒΔΟΜΑΔΑ",
+    "7",
+    "ΜΕΡΑ",
+    "ΥΠΑΡΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_092",
+   "category": "numbers_dates_time",
+   "text": "Ο πίνακας έχει 4 στήλες.",
+   "expected_gloss": [
+    "ΠΙΝΑΚΑΣ",
+    "4",
+    "ΣΤΗΛΗ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_093",
+   "category": "numbers_dates_time",
+   "text": "Περίμενα 30 λεπτά.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "30",
+    "ΛΕΠΤΟ",
+    "ΠΕΡΙΜΕΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_094",
+   "category": "numbers_dates_time",
+   "text": "Γράψτε τη σημερινή ημερομηνία.",
+   "expected_gloss": [
+    "ΕΣΥ",
+    "ΗΜΕΡΑ",
+    "ΜΗΝΑΣ",
+    "ΣΗΜΕΡΑ",
+    "ΓΡΑΦΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_095",
+   "category": "numbers_dates_time",
+   "text": "Έχουμε 10 λεπτά διάλειμμα.",
+   "expected_gloss": [
+    "10",
+    "ΛΕΠΤΟ",
+    "ΔΙΑΛΕΙΜΜΑ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_096",
+   "category": "plurals_repetition",
+   "text": "Έχω πολλά βιβλία.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΒΙΒΛΙΟ",
+    "ΠΟΛΥ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_097",
+   "category": "plurals_repetition",
+   "text": "Όλοι οι φοιτητές ήρθαν.",
+   "expected_gloss": [
+    "ΦΟΙΤΗΤΗΣ",
+    "ΟΛΑ",
+    "ΕΡΧΟΜΑΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_098",
+   "category": "plurals_repetition",
+   "text": "Έχουμε πολλές ερωτήσεις.",
+   "expected_gloss": [
+    "ΕΡΩΤΗΣΗ",
+    "ΠΟΛΥ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_099",
+   "category": "plurals_repetition",
+   "text": "Υπάρχουν πολλά παραδείγματα.",
+   "expected_gloss": [
+    "ΠΑΡΑΔΕΙΓΜΑ",
+    "ΠΟΛΥ",
+    "ΥΠΑΡΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_100",
+   "category": "plurals_repetition",
+   "text": "Διαβάζουμε διάφορα άρθρα.",
+   "expected_gloss": [
+    "ΑΡΘΡΟ",
+    "ΔΙΑΦΟΡΕΤΙΚΟ",
+    "ΔΙΑΒΑΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_101",
+   "category": "plurals_repetition",
+   "text": "Πολλοί άνθρωποι μιλάνε.",
+   "expected_gloss": [
+    "ΑΝΘΡΩΠΟΣ",
+    "ΠΟΛΥ",
+    "ΜΙΛΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_102",
+   "category": "plurals_repetition",
+   "text": "Έγραψα λίγες σημειώσεις.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΣΗΜΕΙΩΣΗ",
+    "ΛΙΓΟ",
+    "ΓΡΑΦΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_103",
+   "category": "plurals_repetition",
+   "text": "Κάθε μέρα δουλεύουμε.",
+   "expected_gloss": [
+    "ΚΑΘΕ",
+    "ΜΕΡΑ",
+    "ΔΟΥΛΕΥΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_104",
+   "category": "plurals_repetition",
+   "text": "Οι καθηγητές εξηγούν.",
+   "expected_gloss": [
+    "ΚΑΘΗΓΗΤΗΣ",
+    "ΕΞΗΓΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_105",
+   "category": "plurals_repetition",
+   "text": "Όλα τα προβλήματα έχουν λύση.",
+   "expected_gloss": [
+    "ΠΡΟΒΛΗΜΑ",
+    "ΟΛΑ",
+    "ΛΥΣΗ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_106",
+   "category": "plurals_repetition",
+   "text": "Έχω δύο υπολογιστές.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΥΠΟΛΟΓΙΣΤΗΣ",
+    "2",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_107",
+   "category": "plurals_repetition",
+   "text": "Βλέπω πολλούς αριθμούς.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΑΡΙΘΜΟΣ",
+    "ΠΟΛΥ",
+    "ΒΛΕΠΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_108",
+   "category": "plurals_repetition",
+   "text": "Πολλές ομάδες δουλεύουν μαζί.",
+   "expected_gloss": [
+    "ΟΜΑΔΑ",
+    "ΠΟΛΥ",
+    "ΜΑΖΙ",
+    "ΔΟΥΛΕΥΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_109",
+   "category": "plurals_repetition",
+   "text": "Αυτές οι λέξεις είναι νέες.",
+   "expected_gloss": [
+    "ΑΥΤΟ",
+    "ΛΕΞΗ",
+    "ΝΕΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_110",
+   "category": "plurals_repetition",
+   "text": "Έκανε τρία λάθη.",
+   "expected_gloss": [
+    "ΛΑΘΟΣ",
+    "3",
+    "ΚΑΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_111",
+   "category": "plurals_repetition",
+   "text": "Κάποιοι φοιτητές ρωτάνε.",
+   "expected_gloss": [
+    "ΚΑΠΟΙΟΣ",
+    "ΦΟΙΤΗΤΗΣ",
+    "ΡΩΤΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_112",
+   "category": "plurals_repetition",
+   "text": "Έχουμε πολλές εργασίες φέτος.",
+   "expected_gloss": [
+    "ΦΕΤΟΣ",
+    "ΕΡΓΑΣΙΑ",
+    "ΠΟΛΥ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_113",
+   "category": "plurals_repetition",
+   "text": "Τα παιδιά παίζουν έξω.",
+   "expected_gloss": [
+    "ΠΑΙΔΙ",
+    "ΕΞΩ",
+    "ΠΑΙΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_114",
+   "category": "plurals_repetition",
+   "text": "Όλες οι απαντήσεις είναι σωστές.",
+   "expected_gloss": [
+    "ΑΠΑΝΤΗΣΗ",
+    "ΟΛΑ",
+    "ΣΩΣΤΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_115",
+   "category": "classifiers_locations",
+   "text": "Το βιβλίο είναι πάνω στο τραπέζι.",
+   "expected_gloss": [
+    "ΤΡΑΠΕΖΙ",
+    "ΠΑΝΩ",
+    "ΒΙΒΛΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_116",
+   "category": "classifiers_locations",
+   "text": "Ο φοιτητής κάθεται μέσα στην τάξη.",
+   "expected_gloss": [
+    "ΤΑΞΗ",
+    "ΜΕΣΑ",
+    "ΦΟΙΤΗΤΗΣ",
+    "ΚΑΘΟΜΑΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_117",
+   "category": "classifiers_locations",
+   "text": "Η βιβλιοθήκη είναι δεξιά.",
+   "expected_gloss": [
+    "ΒΙΒΛΙΟΘΗΚΗ",
+    "ΔΕΞΙΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_118",
+   "category": "classifiers_locations",
+   "text": "Η αίθουσα είναι αριστερά.",
+   "expected_gloss": [
+    "ΑΙΘΟΥΣΑ",
+    "ΑΡΙΣΤΕΡΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_119",
+   "category": "classifiers_locations",
+   "text": "Ο πίνακας είναι μπροστά μας.",
+   "expected_gloss": [
+    "ΠΙΝΑΚΑΣ",
+    "ΜΠΡΟΣΤΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_120",
+   "category": "classifiers_locations",
+   "text": "Κάθισε πίσω από μένα.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΠΙΣΩ",
+    "ΚΑΘΟΜΑΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_121",
+   "category": "classifiers_locations",
+   "text": "Ο αριθμός είναι κάτω από τη γραμμή.",
+   "expected_gloss": [
+    "ΓΡΑΜΜΗ",
+    "ΚΑΤΩ",
+    "ΑΡΙΘΜΟΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_122",
+   "category": "classifiers_locations",
+   "text": "Η στάση είναι κοντά στο πανεπιστήμιο.",
+   "expected_gloss": [
+    "ΠΑΝΕΠΙΣΤΗΜΙΟ",
+    "ΚΟΝΤΑ",
+    "ΣΤΑΣΗ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_123",
+   "category": "classifiers_locations",
+   "text": "Το σπίτι μου είναι μακριά.",
+   "expected_gloss": [
+    "ΣΠΙΤΙ",
+    "ΔΙΚΟ ΜΟΥ",
+    "ΜΑΚΡΙΑ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_124",
+   "category": "classifiers_locations",
+   "text": "Βάλε το χαρτί μέσα στον φάκελο.",
+   "expected_gloss": [
+    "ΦΑΚΕΛΟΣ",
+    "ΜΕΣΑ",
+    "ΧΑΡΤΙ",
+    "ΒΑΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_125",
+   "category": "classifiers_locations",
+   "text": "Είμαι εδώ στο γραφείο.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΕΔΩ",
+    "ΓΡΑΦΕΙΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_126",
+   "category": "classifiers_locations",
+   "text": "Ο καθηγητής στέκεται δίπλα στον πίνακα.",
+   "expected_gloss": [
+    "ΠΙΝΑΚΑΣ",
+    "ΔΙΠΛΑ",
+    "ΚΑΘΗΓΗΤΗΣ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_127",
+   "category": "classifiers_locations",
+   "text": "Κοίτα εκεί πάνω.",
+   "expected_gloss": [
+    "ΕΚΕΙ",
+    "ΠΑΝΩ",
+    "ΒΛΕΠΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_128",
+   "category": "classifiers_locations",
+   "text": "Περιμένω έξω από την πόρτα.",
+   "expected_gloss": [
+    "ΠΟΡΤΑ",
+    "ΕΞΩ",
+    "ΕΓΩ",
+    "ΠΕΡΙΜΕΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_129",
+   "category": "classifiers_locations",
+   "text": "Το τηλέφωνο είναι στην τσάντα.",
+   "expected_gloss": [
+    "ΤΣΑΝΤΑ",
+    "ΜΕΣΑ",
+    "ΤΗΛΕΦΩΝΟ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_130",
+   "category": "classifiers_locations",
+   "text": "Μένω στην Αθήνα.",
+   "expected_gloss": [
+    "ΕΓΩ",
+    "ΑΘΗΝΑ",
+    "ΜΕΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_131",
+   "category": "classifiers_locations",
+   "text": "Πάμε στο κέντρο.",
+   "expected_gloss": [
+    "ΚΕΝΤΡΟ",
+    "ΠΗΓΑΙΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_132",
+   "category": "classifiers_locations",
+   "text": "Το αυτοκίνητο είναι απέναντι.",
+   "expected_gloss": [
+    "ΑΥΤΟΚΙΝΗΤΟ",
+    "ΑΠΕΝΑΝΤΙ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_133",
+   "category": "classifiers_locations",
+   "text": "Γράφω πάνω στον πίνακα.",
+   "expected_gloss": [
+    "ΠΙΝΑΚΑΣ",
+    "ΠΑΝΩ",
+    "ΕΓΩ",
+    "ΓΡΑΦΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "none"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_134",
+   "category": "conditionals_time_first",
+   "text": "Αν έχεις ερώτηση, ρώτα με.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΕΣΥ",
+    "ΕΡΩΤΗΣΗ",
+    "ΕΧΩ",
+    "ΡΩΤΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_135",
+   "category": "conditionals_time_first",
+   "text": "Αν τελειώσουμε νωρίς, φεύγουμε.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΝΩΡΙΣ",
+    "ΤΕΛΕΙΩΝΩ",
+    "ΦΕΥΓΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_136",
+   "category": "conditionals_time_first",
+   "text": "Αν είναι λάθος, το διορθώνουμε.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΛΑΘΟΣ",
+    "ΔΙΟΡΘΩΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_137",
+   "category": "conditionals_time_first",
+   "text": "Αν θέλεις βοήθεια, πες μου.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΕΣΥ",
+    "ΒΟΗΘΕΙΑ",
+    "ΘΕΛΩ",
+    "ΛΕΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_138",
+   "category": "conditionals_time_first",
+   "text": "Αν διαβάσεις, θα περάσεις.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΕΣΥ",
+    "ΔΙΑΒΑΖΩ",
+    "ΠΕΡΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_139",
+   "category": "conditionals_time_first",
+   "text": "Αν δεν καταλαβαίνεις, σταμάτα με.",
+   "expected_gloss": [
+    "ΑΝ",
+    "ΕΣΥ",
+    "ΚΑΤΑΛΑΒΑΙΝΩ",
+    "ΟΧΙ",
+    "ΣΤΑΜΑΤΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "shake"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_140",
+   "category": "conditionals_time_first",
+   "text": "Αν βρέχει αύριο, μένουμε σπίτι.",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΑΝ",
+    "ΒΡΕΧΕΙ",
+    "ΣΠΙΤΙ",
+    "ΜΕΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_141",
+   "category": "conditionals_time_first",
+   "text": "Όταν αρχίσει το μάθημα, κλείνουμε τα τηλέφωνα.",
+   "expected_gloss": [
+    "ΟΤΑΝ",
+    "ΜΑΘΗΜΑ",
+    "ΑΡΧΙΖΩ",
+    "ΤΗΛΕΦΩΝΟ",
+    "ΚΛΕΙΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_142",
+   "category": "conditionals_time_first",
+   "text": "Όταν τελειώσεις, στείλε μου μήνυμα.",
+   "expected_gloss": [
+    "ΟΤΑΝ",
+    "ΕΣΥ",
+    "ΤΕΛΕΙΩΝΩ",
+    "ΜΗΝΥΜΑ",
+    "ΣΤΕΛΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_143",
+   "category": "conditionals_time_first",
+   "text": "Εντάξει, θα πληρώσω αύριο.",
+   "expected_gloss": [
+    "ΕΝΤΑΞΕΙ",
+    "ΑΥΡΙΟ",
+    "ΕΓΩ",
+    "ΠΛΗΡΩΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "nod"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_144",
+   "category": "conditionals_time_first",
+   "text": "Πήγα στο πανεπιστήμιο χθες.",
+   "expected_gloss": [
+    "ΧΘΕΣ",
+    "ΕΓΩ",
+    "ΠΑΝΕΠΙΣΤΗΜΙΟ",
+    "ΠΗΓΑΙΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_145",
+   "category": "conditionals_time_first",
+   "text": "Θα δούμε ένα παράδειγμα τώρα.",
+   "expected_gloss": [
+    "ΤΩΡΑ",
+    "ΠΑΡΑΔΕΙΓΜΑ",
+    "ΒΛΕΠΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_146",
+   "category": "conditionals_time_first",
+   "text": "Έχουμε συνάντηση αύριο το πρωί.",
+   "expected_gloss": [
+    "ΑΥΡΙΟ",
+    "ΠΡΩΙ",
+    "ΣΥΝΑΝΤΗΣΗ",
+    "ΕΧΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_147",
+   "category": "conditionals_time_first",
+   "text": "Θα συζητήσουμε τη λύση μετά.",
+   "expected_gloss": [
+    "ΜΕΤΑ",
+    "ΛΥΣΗ",
+    "ΣΥΖΗΤΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_148",
+   "category": "conditionals_time_first",
+   "text": "Διάβασα το κεφάλαιο χθες βράδυ.",
+   "expected_gloss": [
+    "ΧΘΕΣ",
+    "ΒΡΑΔΥ",
+    "ΕΓΩ",
+    "ΚΕΦΑΛΑΙΟ",
+    "ΔΙΑΒΑΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_149",
+   "category": "conditionals_time_first",
+   "text": "Αρχίζουμε το πρόγραμμα σήμερα.",
+   "expected_gloss": [
+    "ΣΗΜΕΡΑ",
+    "ΠΡΟΓΡΑΜΜΑ",
+    "ΑΡΧΙΖΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_150",
+   "category": "conditionals_time_first",
+   "text": "Η γυναίκα σας εργαζόταν πριν γεννήσει.",
+   "expected_gloss": [
+    "ΓΥΝΑΙΚΑ",
+    "ΔΙΚΟ ΣΟΥ",
+    "ΓΕΝΝΩ",
+    "ΠΡΙΝ",
+    "ΔΟΥΛΕΥΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "gsl_dataset_pairs",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_151",
+   "category": "conditionals_time_first",
+   "text": "Θα κάνουμε επανάληψη την άλλη εβδομάδα.",
+   "expected_gloss": [
+    "ΕΒΔΟΜΑΔΑ",
+    "ΑΛΛΟ",
+    "ΕΠΑΝΑΛΗΨΗ",
+    "ΚΑΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "neutral",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  },
+  {
+   "id": "sa8_152",
+   "category": "conditionals_time_first",
+   "text": "Πριν φύγεις, κλείσε την πόρτα.",
+   "expected_gloss": [
+    "ΠΡΙΝ",
+    "ΦΕΥΓΩ",
+    "ΠΟΡΤΑ",
+    "ΚΛΕΙΝΩ"
+   ],
+   "expected_nmm": {
+    "brow": "raised",
+    "head": "any"
+   },
+   "gloss_source": "[RULE] unreviewed",
+   "nmm_source": "[RULE] unreviewed",
+   "reviewed_by_deaf_signer": false
+  }
+ ]
+}

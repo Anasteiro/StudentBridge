@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignFlow · Ομιλία σε Νοηματική</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="7.4 7.4 49.2 49.2" role="img" aria-label="StudentBridge"%3E%3Crect x="7.4" y="7.4" width="49.2" height="49.2" rx="10.5" fill="%231264d8"/%3E%3Ccircle cx="32" cy="21.7" r="4.4" fill="%23fdc312"/%3E%3Cpath fill="%23fff" d="M10.5 37.5h4.8C19.6 31 25 27.5 32 27.5s12.4 3.5 16.7 10h4.8v4h-9.2v-2a5.3 5.3 0 0 0-10.6 0v2h-3.4v-2a5.3 5.3 0 0 0-10.6 0v2h-9.2z"/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">SignFlow <span>ομιλία → Ελληνική Νοηματική Γλώσσα</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="pill" href="/fingerspell" style="text-decoration:none">🤟 Νοηματική → Κείμενο</a>
+      <a class="pill" href="/recorder" style="text-decoration:none">✋ Καταγραφή νοημάτων</a>
+      <div id="libstat" class="pill"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-mode="file" class="active">Αρχείο βίντεο/ήχου</button>
+    <button data-mode="youtube">YouTube</button>
+    <button data-mode="mic">Ζωντανά (μικρόφωνο)</button>
+    <button data-mode="text">Κείμενο</button>
+  </nav>
+
+  <section class="controls">
+    <div data-panel="file"><input type="file" id="fileInput" accept="video/*,audio/*"></div>
+    <div data-panel="youtube" hidden>
+      <input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      <button id="ytGo">Φόρτωση</button>
+    </div>
+    <div data-panel="mic" hidden>
+      <button id="micStart">● Έναρξη</button>
+      <button id="micStop" disabled>■ Διακοπή</button>
+      <span class="hint">Καθυστέρηση ~3–5 δευτερόλεπτα</span>
+      <label class="hint"><input type="checkbox" id="saveLive"> Αποθήκευση απομαγνητοφώνησης</label>
+      <div id="savingNote" class="hint" aria-live="polite"></div>
+    </div>
+    <div data-panel="text" hidden>
+      <input id="textIn" placeholder="π.χ. Καλημέρα παιδιά, σήμερα θα λύσουμε μια άσκηση">
+      <button id="textGo">Μετάφραση</button>
+    </div>
+    <div id="status"></div>
+  </section>
+
+  <main>
+    <div class="left">
+      <div id="mediaBox" class="media"><div class="empty">Διάλεξε πηγή επάνω</div></div>
+      <div id="caption" class="caption"></div>
+      <ol id="transcript"></ol>
+    </div>
+    <aside class="right">
+      <div class="char-row">
+        <label for="character">Χαρακτήρας</label>
+        <select id="character"></select>
+        <input type="file" id="vrmFile" accept=".vrm" hidden>
+      </div>
+      <div id="stage" class="stage"></div>
+      <div id="nowWord" class="now-word"></div>
+      <div class="cov">Κάλυψη νοημάτων: <b id="coverage">–</b></div>
+      <div id="planNote" class="plan-note" aria-live="polite"></div>
+      <div class="unverified">Η σειρά και οι εκφράσεις ακολουθούν δημοσιευμένους κανόνες της ΕΝΓ, αλλά η μετάφραση
+        δεν έχει ελεγχθεί από κωφό νοηματιστή.</div>
+      <div class="legend">
+        <span><i class="dot pose"></i>χαρακτήρας</span>
+        <span><i class="dot clip"></i>βίντεο νοήματος</span>
+        <span><i class="dot gloss"></i>γνωστό νόημα</span>
+        <span><i class="dot spell"></i>δακτυλοσυλλαβισμός</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/web/avatar.bundle.js"></script>
+  <script src="/web/signplayer.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>
