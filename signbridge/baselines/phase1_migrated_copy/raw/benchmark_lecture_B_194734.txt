@@ -1,0 +1,39 @@
+
+=== lecture_B_194734.srt ===
+  words in              1513
+  sign tokens out       1024
+  signs available       62.0%   (tokens with a recording)
+  fingerspelled         22.6%   of tokens
+  fingerspelled         53.4%   of the character's TIME
+  word card only        15.1%   known sign, nothing recorded
+  speech lasts          689.2s
+  character needs       2209.2s
+  ->                    3.21x too slow
+
+  record these - the sign is already chosen, nothing is recorded:
+         60s saved    15x  ΑΡΑ              (οποτε)
+         22s saved     3x  ΕΞΑΡΤΑΤΑΙ        (εξαρταται)
+         15s saved     4x  ΦΟΡΑ             (φορεσ)
+         15s saved     2x  ΤΕΛΕΥΤΑΙΟ        (τελευταιοσ)
+         13s saved     2x  ΚΑΛΥΤΕΡΑ         (καλυτερα)
+         12s saved     2x  ΓΙΝΟΜΑΙ          (γινεται)
+         10s saved     2x  ΜΕΓΑΛΟ           (μεγαλο)
+         10s saved     2x  ΚΑΝΕΝΑΣ          (κανενα)
+
+  no sign at all - these have to be invented or imported:
+         47s saved    13x  ετσι
+         28s saved     4x  σκανεφιμη
+         23s saved    18x  username
+         22s saved     3x  ισοδυναμεσ
+         19s saved     4x  αλλιωσ
+         19s saved     6x  περα
+         19s saved     2x  κωνσταντινοσ
+         18s saved     2x  αρχικοποιηση
+         18s saved     3x  σπινακα
+         16s saved     2x  αναγκαστικα
+         15s saved     2x  αρχικοποιω
+         15s saved     2x  κατευθειαν
+
+  None of these numbers is a measure of translation quality.
+
+  numbers written to signbridge/baselines/phase1_migrated_copy/raw/benchmark_lecture_B_194734.json

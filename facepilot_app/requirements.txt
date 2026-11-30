@@ -1,0 +1,27 @@
+# Runtime dependencies used directly by FacePilot.
+# Platform-specific transitive dependencies are installed by these packages.
+# MediaPipe pinned to 0.10.21 (SPEC §10, measured): 0.10.35+ and 1.x carry a Google analytics uploader in the
+# native library (clearcut → play.googleapis.com). 0.10.21 needs numpy<2, hence OpenCV 4.x (OpenCV 5 needs numpy>=2).
+# scripts/scan_network_logger.py fails the build if a logger is found in the package.
+numpy<2
+mediapipe==0.10.21
+opencv-contrib-python>=4.10,<5
+PyAutoGUI==0.9.54
+python3-xlib; sys_platform == "linux"
+Pillow
+PySide6
+
+# Quartz is imported by src/main.py only on macOS. PyAutoGUI installs its
+# macOS-specific PyObjC dependencies through its own platform markers.
+pyobjc-framework-AVFoundation; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices; sys_platform == "darwin"
+
+# Optional eye tracking: text near the gaze with the system OCR (ocr_targets.py). Missing → the option is disabled.
+winrt-runtime; sys_platform == "win32"
+winrt-Windows.Media.Ocr; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging; sys_platform == "win32"
+winrt-Windows.Storage.Streams; sys_platform == "win32"
+winrt-Windows.Globalization; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
+winrt-Windows.Foundation.Collections; sys_platform == "win32"
+pyobjc-framework-Vision; sys_platform == "darwin"

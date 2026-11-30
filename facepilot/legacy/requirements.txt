@@ -1,0 +1,8 @@
+# Runtime dependencies used directly by FacePilot.
+# Platform-specific transitive dependencies are installed by these packages.
+mediapipe==1.2.3
+opencv-contrib-python==5.0.0.93
+PyAutoGUI==0.9.54
+
+# Quartz is imported by src/main.py only on macOS. PyAutoGUI installs its
+# macOS-specific PyObjC dependencies through its own platform markers.

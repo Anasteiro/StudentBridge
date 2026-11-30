@@ -1,0 +1,43 @@
+{
+ "kind": "track",
+ "config": {
+  "fps": 25,
+  "max_sec": 12,
+  "mirror": false,
+  "face": false,
+  "rtmw": false,
+  "wilor": false,
+  "subset": "705becdf26e3-flip",
+  "engine": "python-replica"
+ },
+ "items": 38,
+ "environment": {
+  "commit": "b9c2eb9",
+  "python": "3.13.18",
+  "os": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 2,
+  "date": "2026-11-16T12:03:58",
+  "bundles": {
+   "eval.bundle.js": "a0a36c16a8464c63",
+   "feeder.bundle.js": "f4af7acbb85782c1",
+   "avatar.bundle.js": "452f4f76fa7ff0d7"
+  },
+  "models": {},
+  "js_packages": {
+   "@mediapipe/tasks-vision": "1.2.3",
+   "@pixiv/three-vrm": "3.5.5",
+   "kalidokit": "1.1.5",
+   "onnxruntime-web": "1.31.1",
+   "three": "0.187.0"
+  },
+  "mediapipe_models": "storage.googleapis.com/mediapipe-models/*/float16/latest (hand_landmarker, pose_landmarker_heavy, face_landmarker)",
+  "mediapipe_python": "0.10.32",
+  "model_files": {
+   "hand_landmarker.task": "fbc2a30080c3c557",
+   "pose_landmarker.task": "64437af838a65d18",
+   "pose_landmarker_heavy.task": "64437af838a65d18"
+  },
+  "note": "mediapipe_python and model_files added after the run (same files, same machine)"
+ }
+}

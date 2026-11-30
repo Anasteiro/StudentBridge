@@ -1,0 +1,103 @@
+{
+ "audit": {
+  "counts": {
+   "library_json_entries": 1112,
+   "effective_entries": 1148,
+   "added_by_lecture_plan": 36,
+   "recording_files": 1159,
+   "letter_recordings": 24,
+   "clips_folder_present": true,
+   "clip_files": 1,
+   "playable_entries": 1106,
+   "entries_without_recording": 42,
+   "orphan_recordings": 29,
+   "orphans_already_recovered": 0,
+   "broken_recordings": 0,
+   "identical_recording_groups": 0,
+   "words_claimed_by_several_entries": 4,
+   "awaiting_review": null
+  },
+  "quality": {
+   "feeder_signs": 239,
+   "dataset_score": {
+    "min": 0.6994,
+    "max": 0.9947,
+    "deciles": [
+     0.946,
+     0.974,
+     0.979,
+     0.982,
+     0.984,
+     0.986,
+     0.988,
+     0.989,
+     0.992
+    ]
+   },
+   "takes": {
+    "6": 146,
+    "10": 39,
+    "1": 32,
+    "9": 9,
+    "14": 8,
+    "8": 4,
+    "5": 1
+   },
+   "single_take": 32,
+   "agreeing_below_two": 32,
+   "stored_doubtful_flag": 0
+  }
+ },
+ "benchmark": [
+  {
+   "file": "lecture_A_193404",
+   "words_in": 1558,
+   "tokens": 954,
+   "signs_available_pct": 71,
+   "spelled_pct": 26.0,
+   "spelled_time_pct": 59.9,
+   "signing_s": 2370.7,
+   "spoken_s": 702.0,
+   "behind_ratio": 3.38
+  },
+  {
+   "file": "lecture_B_194734",
+   "words_in": 1513,
+   "tokens": 1024,
+   "signs_available_pct": 62,
+   "spelled_pct": 22.6,
+   "spelled_time_pct": 53.4,
+   "signing_s": 2209.2,
+   "spoken_s": 689.2,
+   "behind_ratio": 3.21
+  }
+ ],
+ "catchup": [
+  {
+   "file": "lecture_A_193404",
+   "exit": 0
+  },
+  {
+   "file": "lecture_B_194734",
+   "exit": 0
+  }
+ ],
+ "match_timing": {
+  "lines": 229,
+  "median_ms": 0.36,
+  "p95_ms": 3.27,
+  "max_ms": 11.86
+ },
+ "pytest": {
+  "passed": 208,
+  "skipped": 2,
+  "exit": 0
+ },
+ "node_tests": {
+  "tests": 55,
+  "pass": 55,
+  "fail": 0,
+  "skipped": 0,
+  "exit": 0
+ }
+}

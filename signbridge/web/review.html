@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignFlow · Αξιολόγηση νοημάτων (ΕΝΓ)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="7.4 7.4 49.2 49.2" role="img" aria-label="StudentBridge"%3E%3Crect x="7.4" y="7.4" width="49.2" height="49.2" rx="10.5" fill="%231264d8"/%3E%3Ccircle cx="32" cy="21.7" r="4.4" fill="%23fdc312"/%3E%3Cpath fill="%23fff" d="M10.5 37.5h4.8C19.6 31 25 27.5 32 27.5s12.4 3.5 16.7 10h4.8v4h-9.2v-2a5.3 5.3 0 0 0-10.6 0v2h-3.4v-2a5.3 5.3 0 0 0-10.6 0v2h-9.2z"/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/web/style.css">
+  <style>
+    :root { --focus: #f2c14e; }
+    *:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .rv-grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; padding: 0 24px 24px; }
+    @media (max-width: 960px) { .rv-grid { grid-template-columns: 1fr; } .top { grid-template-columns: 1fr !important; } }
+    .box { background: var(--panel); border-radius: 12px; padding: 14px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .filters input, .filters select, textarea, .signer-bar input { background: var(--bg, #0b0d10); color: var(--text); border: 1px solid var(--line); padding: 6px 8px; border-radius: 6px; font: inherit; }
+    .filters input[type=search] { flex: 1; min-width: 140px; }
+    #list { max-height: 68vh; overflow: auto; display: flex; flex-direction: column; gap: 3px; }
+    .item { width: 100%; text-align: left; background: transparent; color: inherit; border: 1px solid transparent; font: inherit; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+    .item:hover, .item.sel { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+    .item small { color: var(--muted); }
+    .badges { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+    .st { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; color: #f5f7f8; }
+    .st.unreviewed { background: #2c3440; } .st.approved { background: #165c3a; } .st.pending { background: #6b5513; }
+    .st.rejected { background: #7a1f24; } .st.needs_correction { background: #733c12; } .st.no_recording { background: #222; color: #b9c2c9; }
+    .st.sr-good { background: #14633a; color: #ffffff; font-weight: 600; }
+    .st.sr-close { background: #1d4ed8; color: #ffffff; font-weight: 600; }
+    .st.sr-wrong { background: #992228; color: #ffffff; font-weight: 600; }
+    .st.sr-unclear { background: #8c5a00; color: #ffffff; font-weight: 600; }
+    .st.sr-repaired { background: #4a3366; color: #f3e8ff; font-weight: 600; }
+    .repaired-note { background: #261b36; border: 1px solid #6b4c9a; color: #f1e8ff; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin: 8px 0; }
+    #avatar { width: 100%; aspect-ratio: 1; max-height: 420px; background: #0b0d10; border-radius: 12px; overflow: hidden; }
+    .top { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 16px; }
+    .warn { background: #3a2a10; border: 1px solid #8a6d1f; color: #f7ebd2; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin: 8px 0; }
+    .signer-panel { background: #111821; border: 1px solid #2b3a4a; border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .signer-panel h3 { margin: 0 0 6px; font-size: 15px; }
+    .signer-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 8px 24px 0; font-size: 13px; }
+    .signer-bar .left, .signer-bar .right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .signer-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .signer-btns button, .signer-bar button { border: 2px solid transparent; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn-good { background: #166534; color: #ffffff; }
+    .btn-close { background: #1d4ed8; color: #ffffff; }
+    .btn-wrong { background: #991b1b; color: #ffffff; }
+    .btn-unclear { background: #92400e; color: #ffffff; }
+    .btn-export { background: #1e3a5f; color: #ffffff; }
+    .btn-clear { background: #2c3440; color: #e5e9ed; }
+    .signer-btns button[aria-pressed="true"] { border-color: #f2c14e; box-shadow: 0 0 0 2px rgba(242,193,78,.35); }
+    .kbd { display: inline-block; font-size: 11px; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.35); margin-right: 4px; font-family: ui-monospace, monospace; }
+    .ver { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 10px 0; }
+    .ver.active { border-color: var(--accent); }
+    .ver h4 { margin: 0 0 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .facts { font-size: 13px; display: grid; grid-template-columns: 150px 1fr; gap: 2px 10px; }
+    .facts .k { color: var(--muted); }
+    .b-recorded { color: #8fd19e; } .b-inferred { color: #e6c35c; } .b-unknown { color: #a0a8b0; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .actions button { border: 0; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .ok { background: var(--accent); color: #062016; } .no { background: #b91c1c; color: #fff; } .fix { background: #d97706; color: #160c00; } .play { background: #2c3440; color: var(--text); }
+    textarea { width: 100%; min-height: 54px; margin-top: 4px; box-sizing: border-box; }
+    label.field-lbl { display: block; font-size: 13px; color: #cfd8e3; margin-top: 6px; }
+    details.tech { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+    details.tech > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    #history { font-size: 12px; color: var(--muted); max-height: 160px; overflow: auto; }
+    .keys { font-size: 12px; color: #b5c0ca; }
+    #counts { font-size: 13px; color: #c7d1da; margin-bottom: 6px; }
+    .honesty-banner { background: #0c1318; color: #cbd5dc; border-bottom: 1px solid #243440; padding: 6px 24px; font-size: 12.5px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SignFlow <span>αξιολόγηση νοημάτων από Κωφό/ή νοηματιστή/τρια</span></div>
+    <a class="pill" href="/" style="text-decoration:none">← Πίσω στην εφαρμογή</a>
+  </header>
+  <div class="honesty-banner" role="note">
+    Αυτόματη νοηματική · πρωτότυπο · δεν αντικαθιστά διερμηνέα. Οι αξιολογήσεις αποθηκεύονται μόνο τοπικά στον υπολογιστή σας (χωρίς αυτόματη έγκριση).
+  </div>
+  <div class="signer-bar" role="region" aria-label="Συνεδρία αξιολόγησης">
+    <div class="left">
+      <strong id="signerCounts" aria-live="polite">Αξιολογήθηκαν: 0 (Καλό: 0 · Λάθος: 0 · Ασαφές: 0)</strong>
+      <label for="signerName">Νοηματιστής/τρια (προαιρετικά):</label>
+      <input id="signerName" type="text" size="16" placeholder="ανώνυμα">
+      <label><input type="checkbox" id="autoNext" checked> Αυτόματα στο επόμενο</label>
+    </div>
+    <div class="right">
+      <input type="file" id="topListFile" accept=".json" hidden>
+      <button type="button" id="btnLoadTopList" class="btn-export">Φόρτωση Top-100 JSON</button>
+      <button type="button" id="btnClearTopList" class="btn-clear" hidden>× Καθαρισμός λίστας</button>
+      <button type="button" id="btnExportCsv" class="btn-export"><span class="kbd">E</span> Εξαγωγή CSV</button>
+      <button type="button" id="btnClearReviews" class="btn-clear">Εκκαθάριση τοπικών</button>
+    </div>
+  </div>
+  <div class="controls"><div id="status" role="status" aria-live="polite">Φόρτωση…</div></div>
+  <main class="rv-grid">
+    <section class="box" aria-label="Λίστα νοημάτων">
+      <div id="counts"></div>
+      <div class="filters">
+        <select id="fSigner" aria-label="Φίλτρο αξιολόγησης νοηματιστή">
+          <option value="all">Όλα (επισκευασμένα πρώτα)</option>
+          <option value="repaired">Επισκευασμένα αυτόματα — θέλουν έλεγχο από κωφό νοηματιστή</option>
+          <option value="unrated">Μη αξιολογημένα</option>
+          <option value="rated">Αξιολογημένα</option>
+          <option value="flagged">Λάθος ή ασαφές</option>
+          <option value="good">Μόνο «✓ Καλό»</option>
+          <option value="close">Μόνο «~ Κατανοητό (σχήμα/κίνηση)»</option>
+          <option value="wrong">Μόνο «✗ Λάθος»</option>
+          <option value="unclear">Μόνο «? Ασαφές»</option>
+        </select>
+        <select id="fStatus" aria-label="Τεχνική κατάσταση">
+          <option value="">Όλες οι τεχνικές καταστάσεις</option>
+          <option value="unreviewed">Μη ελεγμένα (unreviewed)</option>
+          <option value="has_pending">Με εκκρεμή έκδοση</option>
+          <option value="pending">Εκκρεμή (pending)</option>
+          <option value="approved">Εγκεκριμένα</option>
+          <option value="needs_correction">Θέλουν διόρθωση</option>
+          <option value="rejected">Απορριφθέντα</option>
+          <option value="no_recording">Χωρίς εγγραφή</option>
+        </select>
+        <select id="fSource" aria-label="Πηγή εγγραφής">
+          <option value="">Κάθε πηγή</option>
+          <option value="dictasign-import">Dicta-Sign</option>
+          <option value="feeder">Feeder</option>
+          <option value="recorder-webcam">Κάμερα</option>
+          <option value="recorder-video-file">Βίντεο (recorder)</option>
+          <option value="recovered-copy">Ανάκτηση</option>
+          <option value="unknown">Άγνωστη</option>
+        </select>
+        <label class="keys"><input type="checkbox" id="fDoubt"> μόνο αμφίβολα</label>
+        <input type="search" id="fQ" aria-label="Αναζήτηση νοήματος" placeholder="Αναζήτηση: λέξη, gloss, id">
+      </div>
+      <div id="list" role="listbox" aria-label="Νοήματα"></div>
+      <p class="keys">
+        Πλήκτρα (μόνο πληκτρολόγιο): <b>J/↓</b> επόμενο · <b>K/↑</b> προηγούμενο · <b>Space</b> ▶ επανάληψη ·
+        <b>1</b> ✓ Καλό · <b>4</b> ~ Κατανοητό · <b>2</b> ✗ Λάθος · <b>3</b> ? Ασαφές · <b>N</b> σημείωση (<b>Esc</b> έξοδος) · <b>E</b> CSV
+      </p>
+    </section>
+    <section class="box" aria-label="Προβολή και αξιολόγηση νοήματος">
+      <div class="top">
+        <div id="avatar" role="img" aria-label="3D χαρακτήρας που εκτελεί το επιλεγμένο νόημα"></div>
+        <div id="head">Διάλεξε ένα νόημα από τη λίστα.</div>
+      </div>
+      <div id="detail"></div>
+    </section>
+  </main>
+  <script src="/web/review.bundle.js"></script>
+</body>
+</html>

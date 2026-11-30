@@ -1,0 +1,1110 @@
+{
+ "signs_dir": "/tmp/sb_baseline_dfkrsizi/proj/server/signs",
+ "library_file": "/tmp/sb_baseline_dfkrsizi/proj/server/signs/library.json",
+ "plan_file": "/tmp/sb_baseline_dfkrsizi/proj/server/signs/meta/lecture_plan.json",
+ "library_sha256": "f8e9b84ce049fff1",
+ "counts": {
+  "library_json_entries": 1112,
+  "effective_entries": 1148,
+  "added_by_lecture_plan": 36,
+  "recording_files": 1159,
+  "letter_recordings": 24,
+  "clips_folder_present": true,
+  "clip_files": 1,
+  "playable_entries": 1106,
+  "entries_without_recording": 42,
+  "orphan_recordings": 29,
+  "orphans_already_recovered": 0,
+  "broken_recordings": 0,
+  "identical_recording_groups": 0,
+  "words_claimed_by_several_entries": 4,
+  "awaiting_review": 0
+ },
+ "lexicon": {
+  "present": true,
+  "warning": null,
+  "summary": {
+   "unreviewed": 1106,
+   "pending": 0,
+   "approved": 0,
+   "rejected": 0,
+   "needs_correction": 0,
+   "no_recording": 42,
+   "signs": 1148,
+   "playable": 1106,
+   "versions": 1106,
+   "pending_versions": 0,
+   "linguistically_verified": 0
+  },
+  "issues": []
+ },
+ "packs": {
+  "dictasign": 804,
+  "dataset": 180,
+  "core": 96,
+  "lecture": 36,
+  "university": 32
+ },
+ "recording_kinds": {
+  "dictasign-import": 890,
+  "feeder-dataset": 239,
+  "letter": 24,
+  "recorder": 6
+ },
+ "orphans": [
+  {
+   "file": "poses/Kanw.json",
+   "id_in_file": "Kanw",
+   "gloss_in_file": null,
+   "source": "Kanw.webm",
+   "created": "2026-11-15T19:13:41.342Z",
+   "frames": 105,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "kano",
+   "candidates": [
+    {
+     "id": "do",
+     "gloss": "ΚΑΝΩ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: do (ΚΑΝΩ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  },
+  {
+   "file": "poses/Panepisthmio.json",
+   "id_in_file": "Panepisthmio",
+   "gloss_in_file": null,
+   "source": "Panepisthmio.webm",
+   "created": "2026-11-15T19:13:57.386Z",
+   "frames": 101,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "panepisthmio / panepistimio",
+   "candidates": [
+    {
+     "id": "university",
+     "gloss": "ΠΑΝΕΠΙΣΤΗΜΙΟ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: university (ΠΑΝΕΠΙΣΤΗΜΙΟ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  },
+  {
+   "file": "poses/Pinakas.json",
+   "id_in_file": "Pinakas",
+   "gloss_in_file": null,
+   "source": "Pinakas.webm",
+   "created": "2026-11-15T19:14:05.585Z",
+   "frames": 99,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "pinakas",
+   "candidates": [
+    {
+     "id": "board",
+     "gloss": "ΠΙΝΑΚΑΣ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: board (ΠΙΝΑΚΑΣ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  },
+  {
+   "file": "poses/dialeksi.json",
+   "id_in_file": "dialeksi",
+   "gloss_in_file": null,
+   "source": "dialeksi.webm",
+   "created": "2026-11-15T19:13:27.471Z",
+   "frames": 91,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "dialeksi",
+   "candidates": [
+    {
+     "id": "lecture",
+     "gloss": "ΔΙΑΛΕΞΗ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: lecture (ΔΙΑΛΕΞΗ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  },
+  {
+   "file": "poses/ds-1013.json",
+   "id_in_file": "ds-1013",
+   "gloss_in_file": "ΠΟΙΟΣ",
+   "source": "dictasign:gsl_1013",
+   "created": "smplx_import",
+   "frames": 31,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1013.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "ποιοσ",
+   "claimed_by": {
+    "id": "who",
+    "gloss": "ΠΟΙΟΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to who (ΠΟΙΟΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-1040.json",
+   "id_in_file": "ds-1040",
+   "gloss_in_file": "ΕΤΟΣ",
+   "source": "dictasign:gsl_1040",
+   "created": "smplx_import",
+   "frames": 32,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1040.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "ετοσ",
+   "claimed_by": {
+    "id": "year",
+    "gloss": "ΧΡΟΝΙΑ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to year (ΧΡΟΝΙΑ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-1042.json",
+   "id_in_file": "ds-1042",
+   "gloss_in_file": "ΝΑΙ",
+   "source": "dictasign:gsl_1042",
+   "created": "smplx_import",
+   "frames": 15,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1042.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "ναι",
+   "claimed_by": {
+    "id": "yes",
+    "gloss": "ΝΑΙ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to yes (ΝΑΙ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-1043.json",
+   "id_in_file": "ds-1043",
+   "gloss_in_file": "ΧΘΕΣ",
+   "source": "dictasign:gsl_1043",
+   "created": "smplx_import",
+   "frames": 30,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1043.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "χθεσ",
+   "claimed_by": {
+    "id": "yesterday",
+    "gloss": "ΧΘΕΣ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "yesterday (ΧΘΕΣ) lists the word 'χθεσ' and has NO recording; Dicta-Sign gloss ΧΘΕΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-1046.json",
+   "id_in_file": "ds-1046",
+   "gloss_in_file": "0",
+   "source": "dictasign:gsl_1046",
+   "created": "smplx_import",
+   "frames": 63,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/1046.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "0",
+   "claimed_by": {
+    "id": "zero",
+    "gloss": "ΜΗΔΕΝ",
+    "has_recording": true,
+    "recording_kind": "dictasign-import"
+   },
+   "finding": "the word already belongs to zero (ΜΗΔΕΝ), which has its own dictasign-import recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-216.json",
+   "id_in_file": "ds-216",
+   "gloss_in_file": "ΒΑΘΜΟΣ",
+   "source": "dictasign:gsl_216",
+   "created": "smplx_import",
+   "frames": 38,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/216.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "βαθμοσ",
+   "claimed_by": {
+    "id": "grade",
+    "gloss": "ΒΑΘΜΟΣ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "grade (ΒΑΘΜΟΣ) lists the word 'βαθμοσ' and has NO recording; Dicta-Sign gloss ΒΑΘΜΟΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-279.json",
+   "id_in_file": "ds-279",
+   "gloss_in_file": "ΤΕΛΟΣ",
+   "source": "dictasign:gsl_279",
+   "created": "smplx_import",
+   "frames": 25,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/279.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "τελοσ",
+   "claimed_by": {
+    "id": "finish",
+    "gloss": "ΤΕΛΕΙΩΝΩ",
+    "has_recording": true,
+    "recording_kind": "dictasign-import"
+   },
+   "finding": "the word already belongs to finish (ΤΕΛΕΙΩΝΩ), which has its own dictasign-import recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-29.json",
+   "id_in_file": "ds-29",
+   "gloss_in_file": "ΕΠΙΣΗΣ",
+   "source": "dictasign:gsl_29",
+   "created": "smplx_import",
+   "frames": 27,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/29.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "επισησ",
+   "claimed_by": {
+    "id": "also",
+    "gloss": "ΕΠΙΣΗΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to also (ΕΠΙΣΗΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-426.json",
+   "id_in_file": "ds-426",
+   "gloss_in_file": "ΠΩΣ",
+   "source": "dictasign:gsl_426",
+   "created": "smplx_import",
+   "frames": 18,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/426.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "πωσ",
+   "claimed_by": {
+    "id": "how",
+    "gloss": "ΠΩΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to how (ΠΩΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-571.json",
+   "id_in_file": "ds-571",
+   "gloss_in_file": "ΧΡΕΙΑΖΟΜΑΙ",
+   "source": "dictasign:gsl_571",
+   "created": "smplx_import",
+   "frames": 66,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/571.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "χρειαζομαι",
+   "claimed_by": {
+    "id": "need",
+    "gloss": "ΧΡΕΙΑΖΟΜΑΙ",
+    "has_recording": true,
+    "recording_kind": "dictasign-import"
+   },
+   "finding": "the word already belongs to need (ΧΡΕΙΑΖΟΜΑΙ), which has its own dictasign-import recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-579.json",
+   "id_in_file": "ds-579",
+   "gloss_in_file": "ΕΠΟΜΕΝΟΣ",
+   "source": "dictasign:gsl_579",
+   "created": "smplx_import",
+   "frames": 29,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/579.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "επομενοσ",
+   "claimed_by": {
+    "id": "next",
+    "gloss": "ΕΠΟΜΕΝΟ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "next (ΕΠΟΜΕΝΟ) lists the word 'επομενοσ' and has NO recording; Dicta-Sign gloss ΕΠΟΜΕΝΟΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-580.json",
+   "id_in_file": "ds-580",
+   "gloss_in_file": "ΚΑΛΟΣ",
+   "source": "dictasign:gsl_580",
+   "created": "smplx_import",
+   "frames": 25,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/580.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "καλοσ",
+   "claimed_by": {
+    "id": "good",
+    "gloss": "ΚΑΛΟΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to good (ΚΑΛΟΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-585.json",
+   "id_in_file": "ds-585",
+   "gloss_in_file": "ΟΧΙ",
+   "source": "dictasign:gsl_585",
+   "created": "smplx_import",
+   "frames": 24,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/585.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "οχι",
+   "claimed_by": {
+    "id": "no",
+    "gloss": "ΟΧΙ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to no (ΟΧΙ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-684.json",
+   "id_in_file": "ds-684",
+   "gloss_in_file": "ΚΑΘΗΓΗΤΗΣ",
+   "source": "dictasign:gsl_684",
+   "created": "smplx_import",
+   "frames": 34,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/684.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "καθηγητησ",
+   "claimed_by": {
+    "id": "professor",
+    "gloss": "ΚΑΘΗΓΗΤΗΣ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "professor (ΚΑΘΗΓΗΤΗΣ) lists the word 'καθηγητησ' and has NO recording; Dicta-Sign gloss ΚΑΘΗΓΗΤΗΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-749.json",
+   "id_in_file": "ds-749",
+   "gloss_in_file": "ΙΔΙΟΣ",
+   "source": "dictasign:gsl_749",
+   "created": "smplx_import",
+   "frames": 29,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/749.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "ιδιοσ",
+   "claimed_by": {
+    "id": "same",
+    "gloss": "ΙΔΙΟ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "same (ΙΔΙΟ) lists the word 'ιδιοσ' and has NO recording; Dicta-Sign gloss ΙΔΙΟΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-804.json",
+   "id_in_file": "ds-804",
+   "gloss_in_file": "ΜΙΚΡΟΣ",
+   "source": "dictasign:gsl_804",
+   "created": "smplx_import",
+   "frames": 39,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/804.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "μικροσ",
+   "claimed_by": {
+    "id": "small",
+    "gloss": "ΜΙΚΡΟ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "small (ΜΙΚΡΟ) lists the word 'μικροσ' and has NO recording; Dicta-Sign gloss ΜΙΚΡΟΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-84.json",
+   "id_in_file": "ds-84",
+   "gloss_in_file": "ΜΕΓΑΛΟΣ",
+   "source": "dictasign:gsl_84",
+   "created": "smplx_import",
+   "frames": 34,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/84.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "μεγαλοσ",
+   "claimed_by": {
+    "id": "big",
+    "gloss": "ΜΕΓΑΛΟ",
+    "has_recording": false,
+    "recording_kind": null
+   },
+   "finding": "big (ΜΕΓΑΛΟ) lists the word 'μεγαλοσ' and has NO recording; Dicta-Sign gloss ΜΕΓΑΛΟΣ",
+   "proposal": "review: candidate recording for that entry - watch the Dicta-Sign video and confirm it means what the entry means before attaching"
+  },
+  {
+   "file": "poses/ds-863.json",
+   "id_in_file": "ds-863",
+   "gloss_in_file": "ΦΟΙΤΗΤΗΣ",
+   "source": "dictasign:gsl_863",
+   "created": "smplx_import",
+   "frames": 30,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/863.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "φοιτητησ",
+   "claimed_by": {
+    "id": "student",
+    "gloss": "ΦΟΙΤΗΤΗΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to student (ΦΟΙΤΗΤΗΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-905.json",
+   "id_in_file": "ds-905",
+   "gloss_in_file": "ΕΥΧΑΡΙΣΤΩ",
+   "source": "dictasign:gsl_905",
+   "created": "smplx_import",
+   "frames": 29,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/905.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "ευχαριστω",
+   "claimed_by": {
+    "id": "thanks",
+    "gloss": "ΕΥΧΑΡΙΣΤΩ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to thanks (ΕΥΧΑΡΙΣΤΩ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-912.json",
+   "id_in_file": "ds-912",
+   "gloss_in_file": "ΣΚΕΦΤΟΜΑΙ",
+   "source": "dictasign:gsl_912",
+   "created": "smplx_import",
+   "frames": 89,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/912.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "σκεφτομαι",
+   "claimed_by": {
+    "id": "think",
+    "gloss": "ΣΚΕΦΤΟΜΑΙ",
+    "has_recording": true,
+    "recording_kind": "dictasign-import"
+   },
+   "finding": "the word already belongs to think (ΣΚΕΦΤΟΜΑΙ), which has its own dictasign-import recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-923.json",
+   "id_in_file": "ds-923",
+   "gloss_in_file": "ΧΡΟΝΟΣ",
+   "source": "dictasign:gsl_923",
+   "created": "smplx_import",
+   "frames": 32,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/923.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "χρονοσ",
+   "claimed_by": {
+    "id": "time",
+    "gloss": "ΧΡΟΝΟΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to time (ΧΡΟΝΟΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-963.json",
+   "id_in_file": "ds-963",
+   "gloss_in_file": "ΚΑΤΑΛΑΒΑΙΝΩ",
+   "source": "dictasign:gsl_963",
+   "created": "smplx_import",
+   "frames": 34,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/963.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "καταλαβαινω",
+   "claimed_by": {
+    "id": "understand",
+    "gloss": "ΚΑΤΑΛΑΒΑΙΝΩ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to understand (ΚΑΤΑΛΑΒΑΙΝΩ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/ds-995.json",
+   "id_in_file": "ds-995",
+   "gloss_in_file": "ΕΜΕΙΣ",
+   "source": "dictasign:gsl_995",
+   "created": "smplx_import",
+   "frames": 99,
+   "kind": "dictasign-import",
+   "hamnosys": true,
+   "video": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/gsl/995.mp4",
+   "identical_to": [],
+   "evidence": "gloss stored in the recording",
+   "matched_word": "εμεισ",
+   "claimed_by": {
+    "id": "we",
+    "gloss": "ΕΜΕΙΣ",
+    "has_recording": true,
+    "recording_kind": "feeder-dataset"
+   },
+   "finding": "the word already belongs to we (ΕΜΕΙΣ), which has its own feeder-dataset recording; this is a second version of it",
+   "proposal": "keep untouched as an alternate version; choose between them in the Phase 1 review"
+  },
+  {
+   "file": "poses/kathe.json",
+   "id_in_file": "kathe",
+   "gloss_in_file": null,
+   "source": "kathe.webm",
+   "created": "2026-11-15T19:13:48.700Z",
+   "frames": 89,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "kathe / katie",
+   "candidates": [
+    {
+     "id": "lec_every",
+     "gloss": "ΚΑΘΕ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: lec_every (ΚΑΘΕ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  },
+  {
+   "file": "poses/stoixeio.json",
+   "id_in_file": "stoixeio",
+   "gloss_in_file": null,
+   "source": "stoixeio.mp4",
+   "created": "2026-11-15T19:14:13.120Z",
+   "frames": 53,
+   "kind": "recorder",
+   "hamnosys": false,
+   "video": null,
+   "identical_to": [],
+   "evidence": "file name only (no gloss stored in the recording)",
+   "name_sounds_like": "stixio",
+   "candidates": [
+    {
+     "id": "lec_element",
+     "gloss": "ΣΤΟΙΧΕΙΟ",
+     "has_recording": true,
+     "recording_kind": "feeder-dataset"
+    }
+   ],
+   "finding": "the file name sounds like: lec_element (ΣΤΟΙΧΕΙΟ, already has a recording)",
+   "proposal": "review: a person must watch it and confirm before it is attached (never automatic)"
+  }
+ ],
+ "without_recording": [
+  {
+   "id": "teach",
+   "gloss": "ΔΙΔΑΣΚΩ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "help",
+   "gloss": "ΒΟΗΘΑΩ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "bad",
+   "gloss": "ΚΑΚΟΣ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "easy",
+   "gloss": "ΕΥΚΟΛΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "important",
+   "gloss": "ΣΗΜΑΝΤΙΚΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "same",
+   "gloss": "ΙΔΙΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-749.json"
+   ]
+  },
+  {
+   "id": "big",
+   "gloss": "ΜΕΓΑΛΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-84.json"
+   ]
+  },
+  {
+   "id": "small",
+   "gloss": "ΜΙΚΡΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-804.json"
+   ]
+  },
+  {
+   "id": "yesterday",
+   "gloss": "ΧΘΕΣ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-1043.json"
+   ]
+  },
+  {
+   "id": "next",
+   "gloss": "ΕΠΟΜΕΝΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-579.json"
+   ]
+  },
+  {
+   "id": "last",
+   "gloss": "ΤΕΛΕΥΤΑΙΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "correct",
+   "gloss": "ΣΩΣΤΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "wrong",
+   "gloss": "ΛΑΘΟΣ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "example",
+   "gloss": "ΠΑΡΑΔΕΙΓΜΑ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "so",
+   "gloss": "ΑΡΑ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "minute",
+   "gloss": "ΛΕΠΤΟ",
+   "pack": "core",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "professor",
+   "gloss": "ΚΑΘΗΓΗΤΗΣ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-684.json"
+   ]
+  },
+  {
+   "id": "notes",
+   "gloss": "ΣΗΜΕΙΩΣΕΙΣ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "homework",
+   "gloss": "ΕΡΓΑΣΙΑ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "grade",
+   "gloss": "ΒΑΘΜΟΣ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": [
+    "poses/ds-216.json"
+   ]
+  },
+  {
+   "id": "chapter",
+   "gloss": "ΚΕΦΑΛΑΙΟ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "solve",
+   "gloss": "ΛΥΝΩ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "theory",
+   "gloss": "ΘΕΩΡΙΑ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "definition",
+   "gloss": "ΟΡΙΣΜΟΣ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "theorem",
+   "gloss": "ΘΕΩΡΗΜΑ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "set",
+   "gloss": "ΣΥΝΟΛΟ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "function",
+   "gloss": "ΣΥΝΑΡΤΗΣΗ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "equation",
+   "gloss": "ΕΞΙΣΩΣΗ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "graph",
+   "gloss": "ΓΡΑΦΗΜΑ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "data",
+   "gloss": "ΔΕΔΟΜΕΝΑ",
+   "pack": "university",
+   "in_library_json": true,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_deal_with",
+   "gloss": "ΑΣΧΟΛΟΥΜΑΙ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_at_least",
+   "gloss": "ΤΟΥΛΑΧΙΣΤΟΝ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_something",
+   "gloss": "ΚΑΤΙ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_maybe",
+   "gloss": "ΙΣΩΣ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_time_occasion",
+   "gloss": "ΦΟΡΑ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_depends",
+   "gloss": "ΕΞΑΡΤΑΤΑΙ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_communicate",
+   "gloss": "ΕΠΙΚΟΙΝΩΝΩ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_become",
+   "gloss": "ΓΙΝΟΜΑΙ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [
+    "g-291df9d1"
+   ],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_none",
+   "gloss": "ΚΑΝΕΝΑΣ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_better",
+   "gloss": "ΚΑΛΥΤΕΡΑ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_then",
+   "gloss": "ΤΟΤΕ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  },
+  {
+   "id": "lec_welcome",
+   "gloss": "ΚΑΛΩΣΟΡΙΖΩ",
+   "pack": "lecture",
+   "in_library_json": false,
+   "words_taken_by_other_entries": [],
+   "orphan_candidates": []
+  }
+ ],
+ "duplicates": [],
+ "broken": [],
+ "shadowed_words": {
+  "εγινε": [
+   "g-291df9d1",
+   "lec_become"
+  ],
+  "προσπαθεια": [
+   "ds-949",
+   "lec_try"
+  ],
+  "στοιχεια": [
+   "g-311aa46e",
+   "lec_element"
+  ],
+  "συζητηση": [
+   "ds-238",
+   "lec_discuss"
+  ]
+ },
+ "quality": {
+  "feeder_signs": 239,
+  "dataset_score": {
+   "min": 0.6994,
+   "max": 0.9947,
+   "deciles": [
+    0.946,
+    0.974,
+    0.979,
+    0.982,
+    0.984,
+    0.986,
+    0.988,
+    0.989,
+    0.992
+   ]
+  },
+  "takes": {
+   "6": 146,
+   "10": 39,
+   "1": 32,
+   "9": 9,
+   "14": 8,
+   "8": 4,
+   "5": 1
+  },
+  "single_take": 32,
+  "agreeing_below_two": 32,
+  "stored_doubtful_flag": 0
+ }
+}

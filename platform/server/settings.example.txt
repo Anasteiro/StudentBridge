@@ -1,0 +1,27 @@
+# UniBridge settings. Lines starting with # are ignored. Restart start.bat / start.command after a change.
+
+# Local language model (Ollama). auto = used when Ollama answers; off = never (rule-based changes only).
+LLM=auto
+# Greek model by the Institute for Language and Speech Processing (Athena RC). Run llm.bat / llm.command once.
+LLM_MODEL=hf.co/ilsp/Llama-Krikri-8B-Instruct-GGUF
+LLM_URL=http://127.0.0.1:11434
+# Seconds to wait for one answer. Slow laptop without a GPU? Raise it.
+LLM_TIMEOUT=120
+
+# Optional picture descriptions (for the low-vision profile). Needs a vision model in Ollama, e.g.
+#   ollama pull qwen2.5vl:7b      then set   VISION_MODEL=qwen2.5vl:7b
+# Descriptions are always shown as DRAFTS for a person to check.
+VISION_MODEL=
+
+# PDF reading: auto = Docling if installed (setup_docling), otherwise the simple reader. off = simple only.
+PDF_READER=auto
+# OCR for scanned PDFs (needs Docling, slow). on / off
+DOCLING_OCR=off
+
+PORT=8100
+MAX_UPLOAD_MB=60
+
+# How many paragraphs to send to the model at once. 2 is good for laptops; raise on a strong GPU / Mac.
+LLM_PARALLEL=2
+# Offline Greek voice (setup_voice). Change only if you downloaded another Piper voice into server/voices.
+TTS_VOICE=el_GR-rapunzelina-medium

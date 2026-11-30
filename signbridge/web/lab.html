@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignFlow · Εργαστήριο ανίχνευσης</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="7.4 7.4 49.2 49.2" role="img" aria-label="StudentBridge"%3E%3Crect x="7.4" y="7.4" width="49.2" height="49.2" rx="10.5" fill="%231264d8"/%3E%3Ccircle cx="32" cy="21.7" r="4.4" fill="%23fdc312"/%3E%3Cpath fill="%23fff" d="M10.5 37.5h4.8C19.6 31 25 27.5 32 27.5s12.4 3.5 16.7 10h4.8v4h-9.2v-2a5.3 5.3 0 0 0-10.6 0v2h-3.4v-2a5.3 5.3 0 0 0-10.6 0v2h-9.2z"/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/web/style.css">
+  <style>
+    .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; padding: 0 24px 24px; }
+    .box { background: var(--panel); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+    .camwrap { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; }
+    .camwrap video, .camwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    button { background: var(--accent); color: #062016; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    select { background: #0b0d10; color: var(--text); border: 1px solid var(--line); padding: 7px; border-radius: 8px; }
+    label { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+    #verdict { font-weight: 600; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SignFlow <span>εργαστήριο ανίχνευσης χεριών</span></div>
+    <a class="pill" href="/" style="text-decoration:none">← Πίσω στην εφαρμογή</a>
+  </header>
+  <div class="controls"><div id="status">Διάλεξε ένα βίντεο ή άνοιξε κάμερα.</div></div>
+  <div class="wrap">
+    <div>
+      <div class="camwrap"><video id="cam" playsinline muted></video><canvas id="overlay"></canvas></div>
+      <div class="row">
+        <input id="file" type="file" accept="video/*">
+        <button id="camBtn">Κάμερα υπολογιστή</button><span id="phoneHost"></span>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="show_mp" checked> <span style="color:#ff5d5d">● MediaPipe</span></label>
+        <label><input type="checkbox" id="show_rtm" checked> <span style="color:#4da3ff">● RTMPose</span></label>
+        <label><input type="checkbox" id="show_fused" checked> <span style="color:#3fb68b">● Σύνθεση (αυτό που χρησιμοποιεί η εφαρμογή)</span></label>
+      </div>
+      <p class="hint">Η εικόνα δείχνει και τους τρεις ανιχνευτές πάνω στο ίδιο χέρι. Δες ποιο χρώμα πέφτει σωστά στις αρθρώσεις των δακτύλων, ειδικά όταν τα δάχτυλα κλείνουν ή το χέρι κρύβεται.</p>
+    </div>
+    <div>
+      <div class="box">
+        <div id="backend" class="hint"></div>
+        <table id="stats"></table>
+        <div id="extra" class="hint" style="margin-top:8px"></div>
+        <div id="verdict"></div>
+        <div class="row"><button id="reset">Μηδενισμός στατιστικών</button></div>
+      </div>
+      <div class="box">
+        <div class="row">
+          <label>Ανίχνευση σε όλη την εφαρμογή:</label>
+          <select id="mode">
+            <option value="fused">Σύνθεση MediaPipe + RTMPose (προτεινόμενο)</option>
+            <option value="mediapipe">Μόνο MediaPipe</option>
+            <option value="rtm">Μόνο RTMPose (x/y) + βάθος MediaPipe</option>
+          </select>
+        </div>
+        <p id="saved" class="hint"></p>
+      </div>
+    </div>
+  </div>
+  <script src="/web/lab.bundle.js"></script>
+</body>
+</html>

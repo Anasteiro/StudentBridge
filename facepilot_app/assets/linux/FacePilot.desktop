@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FacePilot
+Comment=Hands-free computer control with facial gestures
+Exec=AppRun
+TryExec=AppRun
+Icon=facepilot
+Terminal=false
+Categories=Accessibility;Utility;
+StartupWMClass=FacePilot

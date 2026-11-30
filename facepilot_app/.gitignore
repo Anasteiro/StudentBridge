@@ -1,0 +1,8 @@
+.venv
+.env
+venv/
+.build/
+build/
+dist/
+# face model (Apache-2.0, Google): run facepilot/setup.py, then copy facepilot/models/face_landmarker.task here
+src/face_landmarker.task

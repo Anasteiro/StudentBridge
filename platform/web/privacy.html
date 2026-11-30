@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Απόρρητο · StudentBridge</title>
+</head>
+<body class="sb" data-page="privacy">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1" class="privacy-wrap">
+  <div class="page-head">
+    <div>
+      <h1 id="priv-title">Απόρρητο</h1>
+      <p id="priv-sub">Τι μένει στον υπολογιστή σου, τι δεν κάνουμε ποτέ και τι χρησιμοποιεί το διαδίκτυο.</p>
+    </div>
+    <div class="page-head-actions">
+      <div class="tabs" role="tablist" aria-label="Γλώσσα πολιτικής απορρήτου">
+        <button type="button" role="tab" id="lang-el" aria-selected="true" aria-controls="priv-el" data-sb-target>Ελληνικά</button>
+        <button type="button" role="tab" id="lang-en" aria-selected="false" aria-controls="priv-en" tabindex="-1" data-sb-target>English</button>
+      </div>
+      <a class="btn small-btn" href="/settings" data-sb-target>Ρυθμίσεις</a>
+    </div>
+  </div>
+
+  <article id="priv-el" class="card priv-doc" role="tabpanel" aria-labelledby="lang-el">
+    <p class="priv-lead"><strong>Το StudentBridge τρέχει στον υπολογιστή σου.</strong> Οι σημειώσεις, τα βίντεο, οι υπότιτλοι, ο ήχος του μικροφώνου και η εικόνα της κάμερας δεν φεύγουν από αυτόν τον υπολογιστή.</p>
+
+    <section aria-labelledby="el-keep">
+      <h2 id="el-keep">Τι κρατάμε, και πού</h2>
+      <p>Μόνο σε έναν φάκελο αυτού του υπολογιστή:</p>
+      <ul>
+        <li>τα μαθήματα και τα αρχεία που έφερες (από το eClass, από ανέβασμα, αυτόματους υπότιτλους),</li>
+        <li>τους χώρους μελέτης (διαλέξεις),</li>
+        <li>το προφίλ σου: τι σε βοηθά (π.χ. δυσλεξία), θέμα, μέγεθος γραμμάτων,</li>
+        <li>προσωρινά αρχεία για να ανοίγουν γρήγορα οι σημειώσεις,</li>
+        <li>μετρήσεις του ClearNotes (ποιο προφίλ, πόσες αλλαγές έγιναν) και, όταν αξιολογείς μια προσαρμογή («χρήσιμο» / «όχι»), την αξιολόγηση μαζί με το απόσπασμα που αξιολόγησες.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="el-never">
+      <h2 id="el-never">Τι δεν κάνουμε ποτέ</h2>
+      <ul>
+        <li>Δεν ζητάμε, δεν αποθηκεύουμε και δεν βλέπουμε τον κωδικό σου ή τη σύνδεσή σου στο eClass. Ο σύνδεσμος διαβάζει μόνο ό,τι βλέπεις ήδη στη δική σου καρτέλα.</li>
+        <li>Δεν παρακάμπτουμε το «απαγόρευση λήψης» του eClass.</li>
+        <li>Οι ανάγκες σου δεν πάνε στον διδάσκοντα. Ο διδάσκων βλέπει μόνο ανώνυμους αριθμούς, και μόνο όταν υπάρχουν τουλάχιστον 5 φοιτητές.</li>
+        <li>Τα αρχεία καταγραφής του προγράμματος (logs) γράφουν τι έγινε, όχι τι λέει η διάλεξη. Κείμενο κρατιέται μόνο στις αξιολογήσεις που κάνεις εσύ (παραπάνω), στον ίδιο φάκελο.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="el-net">
+      <h2 id="el-net">Τα μόνα που χρησιμοποιούν το διαδίκτυο</h2>
+      <p>Μπορείς να τα κλείσεις στις <a href="/settings#conn-h">Ρυθμίσεις › Συνδέσεις</a>:</p>
+      <ul>
+        <li><strong>Uniflix:</strong> διαβάζουμε τις δημόσιες σελίδες του uniflix.uoa.gr για να βρούμε τις βιντεοσκοπημένες διαλέξεις του μαθήματός σου. Χωρίς σύνδεση, χωρίς cookies, χωρίς να στέλνουμε τίποτα για σένα. Το βίντεο παίζει από τον διακομιστή του πανεπιστημίου, όπως ακριβώς είναι.</li>
+        <li><strong>Υπότιτλοι από βίντεο:</strong> ο ήχος της διάλεξης διαβάζεται από τον διακομιστή του πανεπιστημίου (*.uoa.gr) και μετατρέπεται σε κείμενο <strong>σε αυτόν τον υπολογιστή</strong>.</li>
+        <li><strong>Πρώτη εγκατάσταση:</strong> κατεβαίνουν μία φορά τα μοντέλα (αναγνώριση ομιλίας, τοπικό γλωσσικό μοντέλο).</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="el-cam">
+      <h2 id="el-cam">Κάμερα και μικρόφωνο</h2>
+      <p>Η κάμερα ανοίγει μόνο όταν ενεργοποιήσεις το FacePilot, και όσο είναι ανοιχτή φαίνεται πάντα η ένδειξη «κάμερα ενεργή». Η εικόνα επεξεργάζεται μέσα στη σελίδα και δεν αποθηκεύεται. Το μικρόφωνο (Ζωντανή λειτουργία) στέλνει ήχο μόνο στη SignBridge σε αυτόν τον υπολογιστή (127.0.0.1).</p>
+    </section>
+
+    <section aria-labelledby="el-erase">
+      <h2 id="el-erase">Διαγραφή</h2>
+      <p><a href="/settings#erase-h">Ρυθμίσεις › «Διαγραφή όλων των δεδομένων μου»</a>: σβήνει μαθήματα, αρχεία, χώρους μελέτης, προφίλ, προσωρινά αρχεία, μετρήσεις και αξιολογήσεις από αυτόν τον υπολογιστή. Μένει μόνο το ίδιο το πρόγραμμα.</p>
+    </section>
+
+    <section aria-labelledby="el-sign">
+      <h2 id="el-sign">Η νοηματική είναι αυτόματη</h2>
+      <p>Ο ψηφιακός νοηματιστής είναι πρωτότυπο που δεν έχει ελεγχθεί από Κωφό νοηματιστή και δεν αντικαθιστά διερμηνέα.</p>
+    </section>
+  </article>
+
+  <article id="priv-en" class="card priv-doc" lang="en" role="tabpanel" aria-labelledby="lang-en" hidden>
+    <p class="priv-lead"><strong>StudentBridge runs on your computer.</strong> Notes, videos, captions, microphone audio and camera frames do not leave it.</p>
+
+    <section aria-labelledby="en-keep">
+      <h2 id="en-keep">What we keep, and where</h2>
+      <p>Only in one folder on this computer: your courses and files (from eClass, uploads, automatic captions), your study spaces, your profile (what helps you, e.g. dyslexia; theme; font size), caches that make notes open fast, ClearNotes counts (which profile, how many changes) and, when you rate an adaptation, the rating together with the passage you rated.</p>
+    </section>
+
+    <section aria-labelledby="en-never">
+      <h2 id="en-never">What we never do</h2>
+      <ul>
+        <li>We never ask for, store or see your eClass password or session; the connector only reads what you already see in your own tab.</li>
+        <li>We never bypass eClass "prevent download".</li>
+        <li>Your needs never reach the lecturer: lecturers see only anonymous counts, and only for groups of at least 5 students.</li>
+        <li>Program logs record events, not what the lecture says; text is kept only in the ratings you give (above), in the same folder.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="en-net">
+      <h2 id="en-net">The only things that use the internet</h2>
+      <p>Switch them off in <a href="/settings#conn-h">Settings › Connections</a>:</p>
+      <ul>
+        <li><strong>Uniflix:</strong> public pages of uniflix.uoa.gr, no login, no cookies, nothing about you is sent; the video plays unchanged from the university's server.</li>
+        <li><strong>Captions from a video:</strong> the lecture audio is read from the university server (*.uoa.gr) and transcribed <strong>on this computer</strong>.</li>
+        <li><strong>First setup:</strong> downloads the models once.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="en-cam">
+      <h2 id="en-cam">Camera and microphone</h2>
+      <p>The camera opens only when you turn FacePilot on, and a "camera on" indicator stays visible while it is. Frames are processed in the page and never stored. The microphone (Live mode) sends audio only to SignBridge on this computer (127.0.0.1).</p>
+    </section>
+
+    <section aria-labelledby="en-erase">
+      <h2 id="en-erase">Erase</h2>
+      <p><a href="/settings#erase-h">Settings › "Erase all my data"</a> removes courses, files, study spaces, profile, caches, counts and ratings from this computer. Only the program itself stays.</p>
+    </section>
+
+    <section aria-labelledby="en-sign">
+      <h2 id="en-sign">Sign language is automatic</h2>
+      <p>The signing avatar is a prototype, not reviewed by a Deaf signer, and does not replace an interpreter.</p>
+    </section>
+  </article>
+</main>
+<script>
+(function () {
+  "use strict";
+  var tabs = [document.getElementById("lang-el"), document.getElementById("lang-en")];
+  var title = document.getElementById("priv-title");
+  var sub = document.getElementById("priv-sub");
+  function select(t) {
+    var en = t === tabs[1];
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    title.textContent = en ? "Privacy" : "Απόρρητο";
+    title.lang = en ? "en" : "el";
+    sub.textContent = en
+      ? "What stays on your computer, what we never do, and what uses the internet."
+      : "Τι μένει στον υπολογιστή σου, τι δεν κάνουμε ποτέ και τι χρησιμοποιεί το διαδίκτυο.";
+    sub.lang = en ? "en" : "el";
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { select(b); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        var next = tabs[(i + 1) % 2];
+        select(next);
+        next.focus();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

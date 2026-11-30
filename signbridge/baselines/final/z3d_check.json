@@ -1,0 +1,49 @@
+{
+ "run": "loop_pc2_r3d_loop",
+ "clips": 60,
+ "Z3D_TOWARD_in_code": -1.0,
+ "elbow": {
+  "frames": 3548,
+  "frames_sign_matters": 2620,
+  "rtmw3d": {
+   "frames": 2615,
+   "sign_agrees": 0.842,
+   "sign_agrees_if_axis_flipped": 0.158,
+   "corr_with_true_dz": 0.173
+  },
+  "body_model": {
+   "frames": 2611,
+   "sign_agrees": 0.918,
+   "sign_agrees_if_axis_flipped": 0.082,
+   "corr_with_true_dz": 0.3
+  }
+ },
+ "wrist": {
+  "frames": 3548,
+  "frames_sign_matters": 2932,
+  "rtmw3d": {
+   "frames": 2922,
+   "sign_agrees": 0.67,
+   "sign_agrees_if_axis_flipped": 0.33,
+   "corr_with_true_dz": 0.435
+  },
+  "body_model": {
+   "frames": 2914,
+   "sign_agrees": 0.868,
+   "sign_agrees_if_axis_flipped": 0.132,
+   "corr_with_true_dz": 0.175
+  }
+ },
+ "lift_sign_correct_body": {
+  "elbow": 0.986,
+  "wrist": 0.992
+ },
+ "lift_sign_correct_rtmw3d": {
+  "elbow": 0.986,
+  "wrist": 0.992
+ },
+ "lift_sign_correct_both": {
+  "elbow": 0.986,
+  "wrist": 0.992
+ }
+}

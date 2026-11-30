@@ -1,0 +1,106 @@
+# FacePilot desktop builds on native runners (a macOS .app can only be built and checked on macOS).
+# Every push builds and self-tests all three apps. A manual run with a release tag (or pushing a facepilot-v* tag)
+# also publishes them as a GitHub Release.
+name: FacePilot build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish as a GitHub Release with this tag (e.g. facepilot-v1.0); empty = build only"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["facepilot_app/**", "facepilot/setup.py", ".github/workflows/facepilot-build.yml"]
+    tags: ["facepilot-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15          # Apple Silicon (arm64); macos-14 is retired on GitHub
+    defaults: { run: { working-directory: facepilot_app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Face Landmarker model (Apache-2.0, Google)
+        run: python ../facepilot/setup.py --model-only --out src/face_landmarker.task
+      - name: Unit tests (no camera)
+        run: |
+          python -m venv .build/test-venv
+          .build/test-venv/bin/python -m pip install -r requirements.txt pytest
+          QT_QPA_PLATFORM=offscreen .build/test-venv/bin/python -m pytest -q tests
+      - name: Build FacePilot.app
+        env: { PYTHON: python }
+        run: ./scripts/build_macos.sh
+      - name: Check the bundle (architecture, signature, starts and loads the model)
+        run: |
+          file dist/FacePilot.app/Contents/MacOS/FacePilot
+          codesign --verify --deep --strict --verbose=2 dist/FacePilot.app
+          .build/macos-arm64-venv/bin/python scripts/scan_network_logger.py dist/FacePilot.app
+          FACEPILOT_SELFTEST=1 FACEPILOT_SELFTEST_OUT=selftest.txt QT_QPA_PLATFORM=offscreen dist/FacePilot.app/Contents/MacOS/FacePilot || (cat selftest.txt; exit 1)
+          cat selftest.txt
+          shasum -a 256 dist/FacePilot.app/Contents/MacOS/FacePilot
+      - name: Zip (ditto keeps the bundle's signature and symlinks)
+        run: ditto -c -k --keepParent dist/FacePilot.app FacePilot-macOS-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: FacePilot-macOS-arm64, path: facepilot_app/FacePilot-macOS-arm64.zip, if-no-files-found: error }
+
+  windows:
+    runs-on: windows-2022
+    defaults: { run: { working-directory: facepilot_app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Face Landmarker model
+        run: python ../facepilot/setup.py --model-only --out src/face_landmarker.task
+      - name: Build FacePilot.exe
+        shell: pwsh
+        env: { PYTHON: python }
+        run: ./scripts/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with: { name: FacePilot-Windows-x64, path: facepilot_app/dist/windows-x86_64/FacePilot.exe, if-no-files-found: error }
+
+  linux:
+    runs-on: ubuntu-22.04      # glibc 2.35 baseline, so the AppImage runs on Ubuntu 22.04 and newer
+    defaults: { run: { working-directory: facepilot_app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Face Landmarker model
+        run: python ../facepilot/setup.py --model-only --out src/face_landmarker.task
+      - name: Build tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq binutils file
+          curl -fsSL -o /usr/local/bin/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /usr/local/bin/appimagetool
+      - name: Build FacePilot.AppImage
+        env: { PYTHON: python, APPIMAGE_EXTRACT_AND_RUN: "1" }
+        run: ./scripts/build_linux.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: FacePilot-Linux-x86_64, path: facepilot_app/dist/FacePilot-x86_64.AppImage, if-no-files-found: error }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/facepilot-v') || inputs.release != ''
+    needs: [macos, windows, linux]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist }
+      - name: Name the files and add checksums
+        run: |
+          mkdir out
+          cp dist/FacePilot-Windows-x64/FacePilot.exe out/FacePilot-Windows-x64.exe
+          cp dist/FacePilot-Linux-x86_64/FacePilot-x86_64.AppImage out/FacePilot-Linux-x86_64.AppImage
+          cp dist/FacePilot-macOS-arm64/FacePilot-macOS-arm64.zip out/FacePilot-macOS-arm64.zip
+          (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - name: Publish the release
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.release || github.ref_name }}" }
+        run: gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "FacePilot ${TAG#facepilot-}" --notes-file .github/facepilot-release.md --latest

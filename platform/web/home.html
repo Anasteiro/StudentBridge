@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Αρχική · StudentBridge</title>
+</head>
+<body class="sb" data-page="home">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1" class="home">
+  <div class="page-head">
+    <div>
+      <h1 id="hello">Καλώς ήρθες</h1>
+      <p>Το υλικό των μαθημάτων σου, στη μορφή που σε βοηθά. Όλα μένουν σε αυτόν τον υπολογιστή.</p>
+    </div>
+    <div class="page-head-actions">
+      <button type="button" class="small-btn" id="open-onb" data-sb-target>Τι σε βοηθά;</button>
+      <a class="btn small-btn ghost" href="/library" data-sb-target>Τα μαθήματά μου</a>
+    </div>
+  </div>
+
+  <section id="continue" class="continue" hidden aria-labelledby="cont-h">
+    <div>
+      <p class="course-eyebrow" id="cont-course"></p>
+      <h2 id="cont-h"></h2>
+      <blockquote id="cont-quote"></blockquote>
+      <p class="cont-meta" id="cont-meta" hidden></p>
+    </div>
+    <a class="btn primary" id="cont-go" data-sb-target>Συνέχεια μελέτης</a>
+  </section>
+
+  <section id="welcome-first" class="continue welcome-first" hidden aria-labelledby="wel-h">
+    <div>
+      <p class="course-eyebrow">Πρώτο βήμα</p>
+      <h2 id="wel-h">Δοκίμασε το StudentBridge σε 10 δευτερόλεπτα</h2>
+      <p class="cont-meta">Άνοιξε το έτοιμο δοκιμαστικό μάθημα με σημειώσεις και νοηματική — χωρίς λογαριασμό eClass — ή πρόσθεσε δικό σου αρχείο.</p>
+      <p id="demo-msg" class="formmsg" role="alert"></p>
+    </div>
+    <div class="welcome-acts">
+      <button type="button" class="primary" id="demo" data-sb-target>Άνοιγμα δοκιμαστικού μαθήματος</button>
+      <a class="btn small-btn" href="/library" data-sb-target>Προσθήκη υλικού</a>
+      <a class="btn small-btn quiet" href="/clearnotes" data-sb-target>Δοκιμή ClearNotes</a>
+    </div>
+  </section>
+
+  <div class="cols" id="home-cols">
+    <section class="card" id="lessons-card" aria-labelledby="ls-h">
+      <div class="sect-h"><h2 id="ls-h">Χώροι μελέτης</h2><a href="/library">Όλα τα μαθήματα</a></div>
+      <p class="muted small">Βίντεο, σημειώσεις και νοηματική σε μία οθόνη.</p>
+
+      <div id="lessons-loading" class="state-box is-loading" role="status">
+        <p class="state-t">Φόρτωση χώρων μελέτης…</p>
+        <div class="skel-stack" aria-hidden="true">
+          <div class="skel w-60"></div>
+          <div class="skel w-40"></div>
+        </div>
+      </div>
+
+      <div id="lessons-err" class="state-box is-error" role="alert" hidden>
+        <p class="state-t">Δεν φορτώθηκαν οι χώροι μελέτης</p>
+        <p class="state-d" id="lessons-err-msg">Δεν υπάρχει απάντηση από τον τοπικό διακομιστή του StudentBridge.</p>
+        <div class="state-acts"><button type="button" class="small-btn primary" id="lessons-retry">Επανάληψη</button></div>
+      </div>
+
+      <ul id="lessons" class="rows" hidden></ul>
+    </section>
+
+    <section class="card" aria-labelledby="tl-h">
+      <div class="sect-h"><h2 id="tl-h">Τα εργαλεία σου</h2><a href="/settings">Ρυθμίσεις</a></div>
+      <ul class="rows">
+        <li>
+          <a class="toolrow" href="/clearnotes" data-sb-target>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>
+            <span class="t">ClearNotes</span>
+            <span class="d">Προσαρμογή σημειώσεων για δυσλεξία, ΔΕΠΥ, εύκολη ανάγνωση ή χαμηλή όραση, με το πρωτότυπο πάντα διαθέσιμο.</span>
+            <span class="s badge" id="t-cn">…</span>
+          </a>
+        </li>
+        <li>
+          <a class="toolrow" href="/settings#sign-h" data-sb-target>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7S5 18.5 4 16l-1.5-3.5a1.5 1.5 0 0 1 2.6-1.4L8 14"/></svg>
+            <span class="t">SignFlow</span>
+            <span class="d">Νοηματική (ΕΝΓ) από 3D χαρακτήρα, για τη διάλεξη ή για κείμενο. Πρωτότυπο · δεν αντικαθιστά διερμηνέα.</span>
+            <span class="s badge" id="t-sign">…</span>
+          </a>
+        </li>
+        <li>
+          <a class="toolrow" href="/settings#fp-h" data-sb-target>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 15c1.8 1.6 5.2 1.6 7 0"/></svg>
+            <span class="t">FacePilot</span>
+            <span class="d">Χειρισμός χωρίς χέρια στον περιηγητή ή σε όλο τον υπολογιστή (εφαρμογή FacePilot). Η κάμερα δεν φεύγει από τη συσκευή.</span>
+            <span class="s badge" id="t-fp">…</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <p class="foot">Το StudentBridge δουλεύει τοπικά σε αυτόν τον υπολογιστή. Το AI μπορεί να κάνει λάθη· το πρωτότυπο υλικό είναι πάντα διαθέσιμο. · <a href="/how">Πώς δουλεύει</a> · <a href="/privacy">Απόρρητο</a></p>
+</main>
+<script src="/static/home.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+ "files": 38,
+ "bytes": 6869334,
+ "duration": {
+  "n": 38,
+  "min": 1.368,
+  "p10": 1.638,
+  "median": 2.441,
+  "p90": 4.654,
+  "max": 5.64
+ },
+ "fps": {
+  "n": 38,
+  "min": 25.0,
+  "p10": 25.0,
+  "median": 27.485,
+  "p90": 29.97,
+  "max": 29.97
+ },
+ "width": {
+  "n": 38,
+  "min": 320,
+  "p10": 320.0,
+  "median": 320.0,
+  "p90": 648.0,
+  "max": 1280
+ },
+ "height": {
+  "n": 38,
+  "min": 240,
+  "p10": 240.0,
+  "median": 240.0,
+  "p90": 480.0,
+  "max": 720
+ },
+ "bitrate": {
+  "n": 38,
+  "min": 117759,
+  "p10": 151349.2,
+  "median": 230053.5,
+  "p90": 1008946.8,
+  "max": 2014311
+ },
+ "brightness": {
+  "n": 38,
+  "min": 69.9,
+  "p10": 74.64,
+  "median": 95.95,
+  "p90": 139.57,
+  "max": 147.4
+ },
+ "contrast": {
+  "n": 38,
+  "min": 18.7,
+  "p10": 28.81,
+  "median": 45.05,
+  "p90": 66.34,
+  "max": 70.7
+ },
+ "sharpness": {
+  "n": 38,
+  "min": 17.5,
+  "p10": 40.47,
+  "median": 85.55,
+  "p90": 168.9,
+  "max": 201.7
+ },
+ "motion": {
+  "n": 38,
+  "min": 0.77,
+  "p10": 0.927,
+  "median": 1.845,
+  "p90": 4.56,
+  "max": 5.18
+ },
+ "bg_std": {
+  "n": 38,
+  "min": 1.8,
+  "p10": 6.71,
+  "median": 8.45,
+  "p90": 23.21,
+  "max": 51.3
+ },
+ "shoulder_frac": {
+  "n": 38,
+  "min": 0.218,
+  "p10": 0.232,
+  "median": 0.321,
+  "p90": 0.344,
+  "max": 0.354
+ },
+ "head_inside": {
+  "n": 38,
+  "min": 1.0,
+  "p10": 1.0,
+  "median": 1.0,
+  "p90": 1.0,
+  "max": 1.0
+ },
+ "wrists_inside": {
+  "n": 38,
+  "min": 0.1,
+  "p10": 0.3,
+  "median": 0.65,
+  "p90": 1.0,
+  "max": 1.0
+ },
+ "pose_found": {
+  "n": 38,
+  "min": 1.0,
+  "p10": 1.0,
+  "median": 1.0,
+  "p90": 1.0,
+  "max": 1.0
+ },
+ "centre_x": {
+  "n": 38,
+  "min": 0.461,
+  "p10": 0.479,
+  "median": 0.498,
+  "p90": 0.525,
+  "max": 0.566
+ },
+ "resolutions": [
+  [
+   "320x240",
+   28
+  ],
+  [
+   "648x480",
+   4
+  ],
+  [
+   "640x368",
+   4
+  ],
+  [
+   "1280x720",
+   2
+  ]
+ ],
+ "fps_values": [
+  [
+   "25.0",
+   19
+  ],
+  [
+   "29.97",
+   19
+  ]
+ ],
+ "codecs": [
+  [
+   "h264",
+   26
+  ],
+  [
+   "mpeg4",
+   4
+  ],
+  [
+   "vp8",
+   4
+  ],
+  [
+   "vp9",
+   4
+  ]
+ ],
+ "containers": [
+  [
+   ".mp4",
+   30
+  ],
+  [
+   ".webm",
+   8
+  ]
+ ],
+ "categories": 2,
+ "files_per_category": [
+  [
+   "found",
+   34
+  ],
+  [
+   "certh_health",
+   4
+  ]
+ ],
+ "errors": [],
+ "unreadable": 0,
+ "more_than_one_person": 0,
+ "no_body_found": 0,
+ "wrists_often_outside": 12,
+ "identical_files": [],
+ "identical_groups": 0,
+ "near_identical_pairs": [],
+ "near_identical_count": 0,
+ "labels": 38,
+ "labels_with_several_files": 0,
+ "several_files_examples": {},
+ "phrases": 7,
+ "licence": [
+  [
+   "unknown",
+   38
+  ]
+ ]
+}

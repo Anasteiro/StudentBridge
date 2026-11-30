@@ -1,0 +1,39 @@
+
+=== lecture_A_193404.srt ===
+  words in              1558
+  sign tokens out       954
+  signs available       71.0%   (tokens with a recording)
+  fingerspelled         26.0%   of tokens
+  fingerspelled         59.9%   of the character's TIME
+  word card only         2.6%   known sign, nothing recorded
+  speech lasts          702.0s
+  character needs       2370.7s
+  ->                    3.38x too slow
+
+  record these - the sign is already chosen, nothing is recorded:
+         42s saved     6x  ΑΣΧΟΛΟΥΜΑΙ       (ασχοληθουν)
+         34s saved     4x  ΤΟΥΛΑΧΙΣΤΟΝ      (τουλαχιστον)
+         26s saved     8x  ΙΣΩΣ             (ισωσ)
+         26s saved     8x  ΚΑΤΙ             (κατι)
+         20s saved     2x  ΕΠΙΚΟΙΝΩΝΩ       (επικοινωνησεισ)
+         13s saved     2x  ΒΟΗΘΑΩ           (βοηθανε)
+         12s saved     3x  ΑΡΑ              (οποτε)
+         10s saved     1x  ΚΑΛΩΣΟΡΙΖΩ       (καλωσορισουμε)
+
+  no sign at all - these have to be invented or imported:
+         33s saved     6x  περναει
+         27s saved     3x  καλλιεργεια
+         20s saved     2x  προγραμματακι
+         18s saved     2x  διαδικαστικα
+         17s saved     3x  αγγελε
+         16s saved     2x  πρωτοετοισ
+         14s saved     3x  τετοιο
+         13s saved     4x  ετσι
+         13s saved     2x  ακοζουμε
+         13s saved     3x  περαστε
+         12s saved     3x  κατσε
+         12s saved     3x  θωμασ
+
+  None of these numbers is a measure of translation quality.
+
+  numbers written to signbridge/baselines/phase1_migrated_copy/raw/benchmark_lecture_A_193404.json

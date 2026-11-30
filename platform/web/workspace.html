@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/favicon.ico" sizes="any"><link rel="icon" href="/static/brand/logo-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<script>try{var l=JSON.parse(localStorage.getItem("sb.look")||"{}"),t=l.theme||"auto",d=document.documentElement;d.setAttribute("data-theme",t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t);d.setAttribute("data-reading",l.reading_profile||"clean");d.style.setProperty("--scale",l.font_scale||1);d.setAttribute("data-motion",l.reduce_motion?"off":"on")}catch(e){}</script>
+<link rel="stylesheet" href="/static/sb.css">
+<script src="/static/sb-shell.js" defer></script>
+<title>Χώρος μελέτης · StudentBridge</title>
+</head>
+<body class="sb ws" data-page="workspace">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<main id="main" tabindex="-1">
+  <div class="ws-head">
+    <div class="ws-title-group">
+      <div class="ws-crumb">
+        <a href="/library">Τα μαθήματά μου</a>
+        <span aria-hidden="true">·</span>
+        <span id="course">Φόρτωση…</span>
+      </div>
+      <h1 id="title">Χώρος μελέτης</h1>
+      <p class="ws-byline" id="ws-byline" hidden></p>
+    </div>
+    <div class="tools-bar">
+      <label class="ws-profile-pick" for="ws-profile">
+        <span>Ανάγνωση</span>
+        <select id="ws-profile" aria-label="Προφίλ ανάγνωσης" data-sb-target>
+          <option value="clean">Καθαρή μορφή</option>
+          <option value="dyslexia">Δυσλεξία</option>
+          <option value="adhd">Συγκέντρωση / ΔΕΠΥ</option>
+          <option value="easy">Εύκολη ανάγνωση</option>
+          <option value="lowvision">Χαμηλή όραση</option>
+        </select>
+      </label>
+      <button type="button" class="toggle" id="t-adapted" aria-pressed="false" data-sb-target>Προσαρμοσμένες σημειώσεις <kbd aria-hidden="true">A</kbd></button>
+      <button type="button" class="toggle" id="t-ask" aria-pressed="false" data-sb-target>Ρώτα τη διάλεξη <kbd aria-hidden="true">Q</kbd></button>
+      <button type="button" class="toggle" id="t-sign" aria-pressed="false" data-sb-target>Νοηματική <kbd aria-hidden="true">S</kbd></button>
+    </div>
+  </div>
+
+  <div id="err-box" class="ws-err-wrap" hidden>
+    <div class="state-box is-error" role="alert">
+      <p class="state-t" id="err-title">Δεν φόρτωσε ο χώρος μελέτης</p>
+      <p class="state-d" id="err"></p>
+      <div class="state-acts">
+        <button type="button" class="primary small-btn" id="err-retry">Επανάληψη</button>
+        <a class="btn small-btn" href="/library">Πίσω στα μαθήματα</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ws-grid no-sign no-notes" id="grid">
+    <section class="pane pane-lec" aria-labelledby="lec-h">
+      <div class="pane-h">
+        <h2 id="lec-h">Διάλεξη</h2>
+        <span id="vid-src" class="pane-meta"></span>
+      </div>
+      <div class="player-wrap">
+        <div class="player" id="player">
+          <div class="clock" id="clock">
+            <div class="big" id="clock-t">0:00</div>
+            <p id="clock-p">Φόρτωση διάλεξης…</p>
+            <p id="clock-pick" hidden><label class="btn small-btn btn-stage">
+              <input type="file" id="vfile" accept="video/*" class="sr-only">Άνοιγμα τοπικού βίντεο</label></p>
+          </div>
+          <div class="cap" id="cap" hidden></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" id="play" class="primary" data-sb-target aria-label="Αναπαραγωγή διάλεξης">Αναπαραγωγή</button>
+        <input type="range" id="seek" class="seekbar" min="0" max="1" step="0.1" value="0" aria-label="Θέση στη διάλεξη">
+        <span class="time" id="time" aria-live="off">0:00 / 0:00</span>
+        <button type="button" id="t-notes" class="toggle small-btn" aria-pressed="false" aria-controls="notes-box" hidden data-sb-target>Σημειώσεις</button>
+      </div>
+      <div class="pane-b" id="cues-box" tabindex="0" role="region" aria-label="Νοηματική της διάλεξης· με J και K πας στην επόμενη ή την προηγούμενη πρόταση">
+        <div id="cues-loading" class="state-box is-loading" role="status">
+          <p class="state-t">Έλεγχος νοηματικής…</p>
+          <p class="state-d">Ελέγχουμε αν η νοηματική είναι έτοιμη για αυτή τη διάλεξη.</p>
+        </div>
+        <ol class="cues" id="cues" hidden></ol>
+      </div>
+    </section>
+
+    <section class="pane pane-notes" aria-labelledby="notes-h">
+      <div class="pane-h">
+        <h2 id="notes-h">Σημειώσεις</h2>
+        <label class="inline small" id="mat-pick" hidden>Αρχείο <select id="mat" data-sb-target></select></label>
+      </div>
+      <div class="pane-b" id="notes-box" tabindex="0" role="region" aria-label="Σημειώσεις">
+        <div id="notes-loading" class="state-box is-loading" role="status">
+          <p class="state-t">Φόρτωση σημειώσεων και διαφανειών…</p>
+          <p class="state-d">Όλα διαβάζονται τοπικά σε αυτόν τον υπολογιστή. Σε μαθήματα με πολλά αρχεία μπορεί να χρειαστούν λίγα δευτερόλεπτα.</p>
+          <div class="skel-stack" aria-hidden="true">
+            <div class="skel h-lg w-60"></div>
+            <div class="skel"></div>
+            <div class="skel w-80"></div>
+            <div class="skel w-40"></div>
+          </div>
+        </div>
+        <p class="privacy-note" id="privacy-note" hidden></p>
+        <p class="legend" id="legend"></p>
+        <div class="notes" id="notes"></div>
+        <div id="adapted" hidden>
+          <div class="ad-bar">
+            <p class="prog-label" id="ad-msg" role="status"></p>
+            <div class="state-acts">
+              <button type="button" class="small-btn" id="ad-retry" hidden data-sb-target>Επανάληψη</button>
+              <button type="button" class="small-btn quiet" id="ad-orig" data-sb-target>Πρωτότυπο κείμενο</button>
+            </div>
+          </div>
+          <iframe id="ad-frame" title="Προσαρμοσμένες σημειώσεις από το ClearNotes" hidden></iframe>
+        </div>
+      </div>
+    </section>
+
+    <div class="ws-right" id="ws-right" hidden>
+      <section class="pane pane-sign" aria-labelledby="sign-h" id="signpane" hidden>
+        <div class="pane-h">
+          <h2 id="sign-h">SignFlow · Νοηματική (ΕΝΓ)</h2>
+          <div class="pane-h-badges">
+            <span class="w unclear" role="img" title="Λέξη που δεν αναγνωρίστηκε καθαρά" aria-label="Λέξη που δεν αναγνωρίστηκε καθαρά">?</span>
+            <span class="badge warn" title="Αυτόματη νοηματική, πρωτότυπο: δεν αντικαθιστά διερμηνέα. Τα νοήματα δεν έχουν ελεγχθεί ακόμη από Κωφό νοηματιστή." aria-label="Αυτόματη νοηματική, πρωτότυπο: δεν αντικαθιστά διερμηνέα. Τα νοήματα δεν έχουν ελεγχθεί ακόμη από Κωφό νοηματιστή.">Πρωτότυπο</span>
+          </div>
+        </div>
+        <div class="signer" id="signer"></div>
+        <div class="signnote" id="signnote"></div>
+      </section>
+
+      <section class="pane pane-ask" aria-labelledby="ask-h" id="askpane" hidden>
+        <div class="pane-h">
+          <h2 id="ask-h">Ρώτα τη διάλεξη</h2>
+          <span class="badge ok">Μόνο τοπικά</span>
+        </div>
+        <p class="ask-honesty">Πρώτα από τις διαφάνειες και τα αρχεία της διάλεξης, με πηγή και έλεγχο με κώδικα. Αλλιώς γενική απάντηση, με σήμανση.</p>
+        <form id="ask-form" class="ask-form" novalidate>
+          <label for="ask-input" class="sr-only">Ερώτηση για τη διάλεξη</label>
+          <div class="ask-input-row">
+            <input type="text" id="ask-input" maxlength="500" placeholder="Ρώτα κάτι από τη διάλεξη…">
+            <button type="submit" id="ask-send" class="primary small-btn" data-sb-target>Αποστολή</button>
+          </div>
+          <p id="ask-err" class="formmsg" role="alert"></p>
+        </form>
+        <div class="pane-b ask-body" id="ask-body">
+          <div id="ask-working" class="state-box is-loading" role="status" hidden>
+            <p class="state-t">Ψάχνω στις διαφάνειες…</p>
+            <p class="state-d">Αναζήτηση στις διαφάνειες και σημειώσεις του μαθήματος τοπικά (συνήθως 2–10 δευτερόλεπτα).</p>
+            <div class="state-acts"><button type="button" id="ask-cancel" class="small-btn">Ακύρωση <kbd aria-hidden="true">Esc</kbd></button></div>
+          </div>
+          <div id="ask-out" aria-live="polite">
+            <p class="muted small">Κάθε παραπομπή <code>[1]</code> σε πάει ακριβώς στο αντίστοιχο σημείο των διαφανειών και σημειώσεων. Με <kbd>Q</kbd> εστιάζεις στην ερώτηση.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/static/ws-ask.js" defer></script>
+<script src="/static/workspace.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+faster-whisper
+av
+numpy
+requests
+yt-dlp[default]
+cryptography
+segno
+xlrd

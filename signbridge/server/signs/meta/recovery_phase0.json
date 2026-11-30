@@ -1,0 +1,13 @@
+{
+ "_help": "Phase 0 recovery list (16 Nov 2026), applied only by tools/recover_orphans.py --apply. Each mapping COPIES an orphaned recording to an entry that has no recording; the original file is never moved or deleted, and nothing is overwritten. 'approved' mappings carry evidence from the recording itself AND from the source dictionary; 'rejected' and 'review' mappings are never applied.",
+ "evidence_source": "Dicta-Sign concept list, https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/concepts/concepts_eng.html (read 16 Nov 2026)",
+ "mappings": [
+  {"from": "ds-84",   "to": "big",       "status": "approved", "evidence": "gloss ΜΕΓΑΛΟΣ in the file; Dicta-Sign concept 84 = 'big'; HamNoSys present"},
+  {"from": "ds-579",  "to": "next",      "status": "approved", "evidence": "gloss ΕΠΟΜΕΝΟΣ in the file; Dicta-Sign concept 579 = 'next'; HamNoSys present"},
+  {"from": "ds-684",  "to": "professor", "status": "approved", "evidence": "gloss ΚΑΘΗΓΗΤΗΣ in the file; Dicta-Sign concept 684 = 'professor'; HamNoSys present"},
+  {"from": "ds-749",  "to": "same",      "status": "approved", "evidence": "gloss ΙΔΙΟΣ in the file; Dicta-Sign concept 749 = 'same'; HamNoSys present"},
+  {"from": "ds-804",  "to": "small",     "status": "approved", "evidence": "gloss ΜΙΚΡΟΣ in the file; Dicta-Sign concept 804 = 'small'; HamNoSys present"},
+  {"from": "ds-1043", "to": "yesterday", "status": "approved", "evidence": "gloss ΧΘΕΣ in the file; Dicta-Sign concept 1043 = 'yesterday'; HamNoSys present"},
+  {"from": "ds-216",  "to": "grade",     "status": "rejected", "evidence": "gloss ΒΑΘΜΟΣ matches, but Dicta-Sign concept 216 = 'degree' (temperature/level), not a school grade"}
+ ]
+}
