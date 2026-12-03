@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="#see-it-work"><b>Demos</b></a> &nbsp;·&nbsp;
+  <a href="#the-interface"><b>Interface</b></a> &nbsp;·&nbsp;
   <a href="#how-it-fits-together"><b>Architecture</b></a> &nbsp;·&nbsp;
   <a href="#run-it"><b>Run it</b></a> &nbsp;·&nbsp;
   <a href="../../releases"><b>Download FacePilot</b></a> &nbsp;·&nbsp;
@@ -17,6 +18,8 @@
   <img alt="Three.js" src="https://img.shields.io/badge/Three.js-VRM_avatar-0a1629?style=flat-square&labelColor=050d1b">
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-face_%26_hands-0a1629?style=flat-square&labelColor=050d1b">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows_·_macOS_·_Linux-0a1629?style=flat-square&labelColor=050d1b">
+  <img alt="WCAG 2.1 AA, 0 violations" src="https://img.shields.io/badge/WCAG_2.1_AA-0_violations-0a1629?style=flat-square&labelColor=050d1b">
+  <img alt="English and Greek interface" src="https://img.shields.io/badge/Interface-English_·_Ελληνικά-0a1629?style=flat-square&labelColor=050d1b">
 </p>
 
 ---
@@ -69,6 +72,44 @@ The original is always one click away, and a "What changed" panel lists every ed
 Head movement drives the pointer; winks, eyebrows and mouth gestures click, scroll and open an on-screen keyboard.
 Every gesture is calibrated to the person using it, and there is optional eye tracking. It ships as a native desktop
 app for **Windows, macOS and Linux** ([download](../../releases)), and as a browser version built into StudentBridge.
+
+<br>
+
+## The interface
+
+<p align="center"><img src="docs/media/ui-home.webp" alt="The StudentBridge home screen in English: the headline “Every lecture, in the form that helps you”, a card to continue the last study space, a live reading sample with five reading formats, the list of study spaces and the three tools, each shown with a line drawing of what it does." width="100%"></p>
+
+One calm screen per task. The chrome stays quiet (tinted paper, one blue taken from the logo, hairlines instead of
+heavy boxes) so the colour and detail go to the content that matters: the lecture, the notes and the signer.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/ui-specimen-dyslexia.webp" alt="The reading sample set for dyslexia: Didact Gothic, wider line spacing and cream paper." width="100%"></td>
+<td width="50%" valign="top"><img src="docs/media/ui-specimen-lowvision.webp" alt="The same reading sample set for low vision: larger Fira Sans text, white on black." width="100%"></td>
+</tr>
+<tr>
+<td colspan="2"><sub><b>The same paragraph, the way each student reads it.</b> Home opens on a real lecture paragraph set in the
+student's own reading format; the other four are one keypress away. Every font here contains real Greek letters.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/ui-workspace.webp" alt="The study space: the lecture player on the left and the synchronised notes on the right, with the line being spoken highlighted." width="100%"><br><sub><b>The study space.</b> Video, notes and the signer on one timeline; the part being spoken is highlighted.</sub></td>
+<td width="50%" valign="top"><img src="docs/media/ui-facepilot.webp" alt="The FacePilot download page: the product name, three download choices and a real screen recording of FacePilot on macOS." width="100%"><br><sub><b>FacePilot.</b> A real recording of the app, then one download per system.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/ui-home-dark.webp" alt="The home screen in the dark theme." width="100%"><br><sub><b>Four themes</b> (light, cream, dark, high contrast), each above WCAG AA.</sub></td>
+<td width="50%" valign="top"><br>
+
+- **English or Greek.** The interface opens in English; one tap on **ΕΛ** switches every screen to Greek.
+  Lecture content is never translated: it stays exactly as the lecturer wrote it.
+- **Keyboard first.** Every shortcut is shown as a keycap: <kbd>J</kbd> <kbd>K</kbd> to move, <kbd>S</kbd> for sign
+  language, <kbd>A</kbd> for adapted notes, <kbd>Q</kbd> to ask the lecture.
+- **Motion that explains.** Short fades, nothing that loops; all of it stops with the system setting or
+  *Reduce motion*.
+- **Checked.** axe-core reports **0 WCAG 2.1 A/AA violations** on every screen in all four themes.
+
+</td>
+</tr>
+</table>
 
 <br>
 
@@ -143,7 +184,8 @@ We checked the font files of popular dyslexia fonts: they contain no Greek lette
 <td valign="top">
 
 **Accessible itself.** Every screen works by keyboard alone, with visible focus, four themes above WCAG AA, a shared
-profile for font and theme, and motion that can be turned off. Principles: [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
+profile for font and theme, motion that can be turned off, and an interface in English or Greek. Principles:
+[docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 
 </td>
 </tr>
@@ -254,3 +296,12 @@ the Sign, under their own non-commercial and research terms; it is therefore not
 Full list: [docs/LICENCES.md](docs/LICENCES.md).
 
 <p align="center"><sub>Built in Athens, November 2026.</sub></p>
+
+<br>
+
+<h6>Notice</h6>
+
+<sub>© 2026 The StudentBridge authors. All rights reserved. The original source code and materials in this repository
+are protected by copyright and may not be copied, redistributed, modified or used commercially without prior written
+permission from the respective copyright holders. Third-party components remain under their own licences, listed in
+<a href="docs/LICENCES.md">docs/LICENCES.md</a>.</sub>

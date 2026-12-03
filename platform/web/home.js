@@ -111,7 +111,7 @@
     var contBy = lessonByline(last);
     var contBits = lessonBits(last);
     var contMeta = [contBy, contBits].filter(Boolean).join(" · ");
-    $("cont-course").textContent = (last.course_title && last.course_title !== contTitle) ? last.course_title : "Συνέχεια μελέτης";
+    $("cont-course").textContent = (last.course_title && last.course_title !== contTitle) ? last.course_title : "";
     $("cont-h").textContent = contTitle;
     $("cont-go").href = "/workspace/" + last.id;
     $("cont-meta").textContent = contMeta;
