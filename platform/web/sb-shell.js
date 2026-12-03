@@ -41,6 +41,7 @@
     return '<a href="' + href + '"' + (page === key ? ' aria-current="page"' : "") + ">" + esc(label) + "</a>";
   }
 
+  var curLang = root.getAttribute("data-lang") === "el" ? "el" : "en";
   var ROUTES = Object.freeze({facepilotDownload: "/facepilot/download"});
   var isWs = doc.body.classList.contains("ws");
   var top = doc.createElement("header");
@@ -65,8 +66,20 @@
         '<li><span class="dot" id="st-sign"></span><span class="name">ΕΝΓ</span><span class="val" id="st-sign-v">…</span></li>' +
         '<li><span class="dot" id="st-fp"></span><span class="name">FacePilot</span><span class="val" id="st-fp-v">…</span></li>' +
       "</ul>" +
+    "</div>" +
+    // interface language: English by default, Greek on request (sb-i18n.js does the work)
+    '<div class="lang-switch" role="group" aria-label="Language / Γλώσσα" translate="no">' +
+      '<button type="button" lang="en" data-lang="en" aria-pressed="' + (curLang === "en") + '">EN<span class="sr-only">, English</span></button>' +
+      '<button type="button" lang="el" data-lang="el" aria-pressed="' + (curLang === "el") + '">ΕΛ<span class="sr-only">, Ελληνικά</span></button>' +
     "</div>";
 
+  top.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".lang-switch button");
+    if (!b || b.getAttribute("aria-pressed") === "true") return;
+    var next = b.getAttribute("data-lang");
+    if (window.StudentBridge && window.StudentBridge.setLang) window.StudentBridge.setLang(next);
+    else { try { localStorage.setItem("sb.lang", next); } catch (err) {} location.reload(); }
+  });
   var skip = doc.querySelector(".skip");
   doc.body.insertBefore(top, skip ? skip.nextSibling : doc.body.firstChild);
 
