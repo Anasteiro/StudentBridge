@@ -347,6 +347,8 @@ export class SignAvatar {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    // setSize clears the canvas; draw again now, or the page shows one empty frame (seen in renders on a resize)
+    if (this.scene && this.camera) this.renderer.render(this.scene, this.camera);
   }
 
   async load(url) {
@@ -396,6 +398,12 @@ export class SignAvatar {
     this.addArmColliders();
     this.buildFace(vrm);
     this.rest();
+    // Start AT rest: a model loads in its bind pose (arms straight out), and easing from there showed a T-pose
+    // swinging its arms down for a quarter of a second whenever the page opened (seen in renders).
+    for (const [bone, q] of Object.entries(this.target)) {
+      const node = vrm.humanoid.getNormalizedBoneNode(bone);
+      if (node) node.quaternion.copy(q);
+    }
     return vrm;
   }
 

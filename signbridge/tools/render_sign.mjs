@@ -1,6 +1,6 @@
 // Render a word or sentence on the avatar in a real (headless) browser and save a screenshot every N ms, so a sign
 // can be LOOKED AT before and after a change (owner: "it should not look possessed").
-//   node tools/render_sign.mjs "μπορώ" out_dir [--every 150] [--count 24] [--port 9333] [--size W,H] [--wall]
+//   node tools/render_sign.mjs "μπορώ" out_dir [--every 150] [--count 24] [--port 9333] [--size W,H] [--wall] [--probe "js expr"]
 // Frames are EXACTLY --every ms of the page's own clock apart: the browser runs on virtual time, advanced one step per
 // frame, so a slow software renderer cannot skip parts of a sign (it did: a 1 s sign used to fit into 2 of 30 shots
 // taken "every 45 ms"). --wall: the old behaviour, screenshots on the wall clock.
@@ -42,6 +42,8 @@ try {
   });
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; wait.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   await send("Page.enable");
+  const [vw, vh] = sizeArg.split(",").map(Number);                // a fixed viewport: headless Chrome shrank it mid-run
+  await send("Emulation.setDeviceMetricsOverride", { width: vw, height: vh, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: `http://127.0.0.1:8000/embed?play=${encodeURIComponent(text)}` });
   // wait until a sign is actually playing (the word card appears), then capture
   for (let i = 0; i < 80; i++) {
@@ -50,11 +52,16 @@ try {
     await sleep(150);
   }
   const wall = rest.includes("--wall");
+  const probe = rest.indexOf("--probe") >= 0 ? rest[rest.indexOf("--probe") + 1] : "";
   if (!wall) await send("Emulation.setVirtualTimePolicy", { policy: "pause" });
   for (let k = 0; k < COUNT; k++) {
     const t0 = Date.now();
     const s = await send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(path.join(outDir, `f${String(k).padStart(2, "0")}.png`), Buffer.from(s.result.data, "base64"));
+    if (probe) {                                                    // --probe "js expression": logged at every frame
+      const r = await send("Runtime.evaluate", { expression: `JSON.stringify(${probe})`, returnByValue: true });
+      console.log(`f${String(k).padStart(2, "0")}`, r.result?.result?.value ?? r.result?.exceptionDetails?.text);
+    }
     if (wall) { await sleep(Math.max(0, EVERY - (Date.now() - t0))); continue; }
     const done = new Promise((r) => { budgetDone = r; });
     await send("Emulation.setVirtualTimePolicy", { policy: "advance", budget: EVERY });
