@@ -645,3 +645,21 @@ off by 70-87°. The list, worst first, is `research/flagged_signs.csv` for a per
 Nothing was quarantined automatically: a swap may be the renderer's hand assignment rather than the recording.
 Not established: whether the STS error comes from the 2D-to-3D hand lifting (handprior) or the avatar's solver; the
 next step is a side-by-side render of the worst STS signs with their source video, then re-tracking with WiLoR.
+
+## Live speech: left context (negative result) and lecture-term correction
+
+`research/tools/live_sim.py` replays a recording through `LiveSession` exactly as the socket feeds it and compares the
+live text with an offline pass of the same model over the whole file (beam 5, voice detection, running context). This
+is disagreement, not word error: no human transcript of these recordings exists, and the offline pass has its own
+mistakes. Two K03 clips (65 and 343 reference words), with the lecture's terms as the platform sends them:
+
+| Live setting | Clip 10m00 | Clip 20m30 | Both |
+|---|---:|---:|---:|
+| as before | 24.6 % | 22.5 % | 22.8 % |
+| + 1 s left context (word-time cut at the middle) | 16.9 % | 26.0 % | 24.5 % |
+| + 1 s left context (word must end 0.15 s past the cut, overlap removed) | 16.9 % | 25.1 % | 23.8 % |
+
+Left context stays off (`SB_LEFT_CONTEXT`, default 0). Earlier "28 % live word error" figures were measured the same way
+(against the offline captions), so they are disagreement too.
+Lecture-term correction (`wordcheck.correct_terms`): of 97 non-word occurrences in six earlier live K03 runs, 26 are
+mapped to the term the lecturer said and none to a wrong one; tuned on the same words, not yet checked on another lecture.

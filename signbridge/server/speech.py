@@ -428,6 +428,26 @@ def transcribe_audio(audio, on_segment=None, on_progress=None):
 
 
 # ---------------------------------------------------------------- live
+KEEP_MARGIN = 0.15   # Whisper's word times run early at the join: a word of the phrase ends clearly after the cut
+
+
+def keep_after(segs, cut: float, previous: str = "") -> str:
+    """Text of the words that end clearly after `cut` seconds (the left context is cut back off). A first word that
+    only repeats the end of the previous phrase is dropped too."""
+    out = []
+    for s in segs:
+        if is_noise(s):
+            continue
+        for w in (s.words or []):
+            if w.end > cut + KEEP_MARGIN:
+                out.append(w.word)
+    fold = lambda x: re.sub(r"[^\w]", "", x.lower())
+    prev = [fold(x) for x in previous.split()[-2:]]
+    while out and prev and fold(out[0]) and fold(out[0]) in prev:
+        out.pop(0)
+    return "".join(out).strip()
+
+
 def agreed_prefix(a: str, b: str) -> str:
     """LocalAgreement-2 (Macháček et al. 2023, ufal/whisper_streaming, MIT): the words two consecutive
     hypotheses share from the start are unlikely to change. Only captions use this; signs wait for the final."""
@@ -453,6 +473,12 @@ class LiveSession:
     MIN_NEW = 0.8       # seconds of new audio before looking again
     PAUSE = 0.6         # silence after speech that ends a phrase
     MAX_PHRASE = 8.0    # commit even without a pause after this long
+    # Left context (experiment, OFF by default): when a phrase starts right after the previous one, the audio just
+    # before it is put in front of it and the context's words are cut back off (word timestamps). Measured on two K03
+    # clips against an offline beam-5 pass (research/tools/live_sim.py): disagreement 24.6 -> 16.9 % on one, but
+    # 22.5 -> 25.1 % on the other (Whisper's word times run early at the join and the phrase's own first word is lost);
+    # 22.8 -> 23.8 % overall. SB_LEFT_CONTEXT=1.0 turns it on for further tests. Local engine only.
+    LEFT_CONTEXT = float(os.environ.get("SB_LEFT_CONTEXT", "0"))
 
     @staticmethod
     def partials_need_model():
@@ -471,6 +497,8 @@ class LiveSession:
         self.stable = ""
         self.last_end_s = None  # stream time (s) where the last final phrase ended - for latency
         self.gate = NoiseGate()  # never sign what room noise made Whisper invent (see NoiseGate)
+        self.tail = np.zeros(0, dtype=np.float32)   # the last LEFT_CONTEXT seconds of audio already committed
+        self.tail_end = None                        # stream position (samples) where that audio ends
 
     def add(self, pcm16: bytes):
         x = np.frombuffer(pcm16, dtype=np.int16).astype(np.float32) / 32768.0
@@ -481,10 +509,18 @@ class LiveSession:
     def ready(self):
         return self.new >= self.MIN_NEW * SR
 
-    def _local(self, audio):
+    def _local(self, audio, ctx=None):
         if not run_lock.acquire(timeout=0.2):  # a file/YouTube job is using the model
             return None
         try:
+            if ctx is not None and len(ctx):
+                cut = len(ctx) / SR
+                segs, _ = get_model().transcribe(
+                    np.concatenate([ctx, audio]), language="el", beam_size=BEAM, temperature=0.0, vad_filter=False,
+                    condition_on_previous_text=False, word_timestamps=True,
+                    repetition_penalty=1.1, initial_prompt=prompt_text(self.previous, self.vocab),
+                )
+                return keep_after(segs, cut, self.previous)
             segs, _ = get_model().transcribe(
                 audio, language="el", beam_size=BEAM, temperature=0.0, vad_filter=False,
                 condition_on_previous_text=False, without_timestamps=True,
@@ -494,7 +530,19 @@ class LiveSession:
         finally:
             run_lock.release()
 
-    def _final(self, audio):
+    def _context(self, start):
+        """Audio to put before a phrase starting at buf[start], or None (no recent speech right before it)."""
+        L = int(self.LEFT_CONTEXT * SR)
+        if L <= 0 or self.tail_end is None or ENGINE == "groq":
+            return None
+        gap = self.offset + start - self.tail_end           # samples between the last committed audio and this phrase
+        if gap >= L:
+            return None
+        return np.concatenate([self.tail, self.buf[:start]])[-L:]
+
+    def _final(self, audio, ctx=None):
+        if ctx is not None:
+            return self._local(audio, ctx)
         if ENGINE == "groq":
             try:
                 segs = groq_transcribe(audio, prompt_text(self.previous, self.vocab))
@@ -525,13 +573,16 @@ class LiveSession:
             if not self.gate.is_speech(phrase):        # room noise: not even sent to Whisper
                 text = ""
             else:
-                text = self._final(phrase)
+                text = self._final(phrase, self._context(start))
                 if text and self.gate.drop_text(text, phrase):
                     log(f"live: dropped «{text}» (stock phrase from quiet audio)")
                     text = ""
             if text is None:
                 return [], "", True
             self.last_end_s = (self.offset + end) / SR
+            keep = int(max(self.LEFT_CONTEXT, 0) * SR)
+            self.tail = np.concatenate([self.tail, self.buf[:end]])[-keep:] if keep else self.tail[:0]
+            self.tail_end = self.offset + end
             self.offset += end
             self.buf = self.buf[end:]
             self.last_partial = self.stable = ""
