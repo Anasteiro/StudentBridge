@@ -145,9 +145,10 @@ def test_worklist_ranks_spelled_words_and_skips_names_numbers_and_english(tmp_pa
 def test_short_signs_get_a_minimum_visible_time():
     short = {"type": "sign", "word": "1000", "gloss": "1000", "pose": "/poses/1000.json", "ms": 480}
     longer = dict(short, ms=1600)
-    assert cu.token_ms(short, cu.STEPS[0]) == pytest.approx(800 + 150)        # 0.48 s -> 0.8 s + hold
-    assert cu.token_ms(longer, cu.STEPS[0]) == pytest.approx(1600)             # normal signs untouched
-    assert cu.token_ms(short, cu.STEPS[2]) == pytest.approx(480 / 1.6)         # catching up: no slowing
+    tr = cu.TRANSITION_MS
+    assert cu.token_ms(short, cu.STEPS[0]) == pytest.approx(500 + 150 + tr)   # 0.48 s -> 0.5 s + hold (+ travel)
+    assert cu.token_ms(longer, cu.STEPS[0]) == pytest.approx(1600 / 1.3 + tr)  # normal signs: in-sentence tempo
+    assert cu.token_ms(short, cu.STEPS[2]) == pytest.approx(480 / 1.8 + tr)   # catching up: no slowing, tempo capped
     js = """
 const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);
 vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';globalThis.X={sbTokenMs,SB_STEPS};',c);

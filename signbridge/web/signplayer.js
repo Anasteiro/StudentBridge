@@ -16,13 +16,24 @@ const sbSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 //             is never separated from its verb. Letters are never rushed past 1.2x (unreadable).
 const SB_LETTER_MS = 850, SB_FIRST_LETTER_MS = 450, SB_REPEAT_MS = 220, SB_SPELL_MAX = 1.2;
 const SB_SIGN_MS = 1200, SB_CARD_MS = 900;
+// Recorded signs are ISOLATED (citation) forms; the server already cuts their preparation and retraction
+// (server/clipprep.py). Inside a sentence signs are also shorter: 24.6-44.6 % shorter in ASL dialogue than the same
+// signs in isolation (motion capture; Neidle et al., research/PLAN.md). So a recorded sign plays at SB_CONTEXT_TEMPO
+// (23 % shorter, just under the smallest measured reduction) and catching up never takes it past SB_SIGN_SPEED_MAX
+// (the largest). Letters and captions keep their own pace.
+const SB_CONTEXT_TEMPO = 1.3, SB_SIGN_SPEED_MAX = 1.8;
 // A recorded sign shorter than this is slowed to it and its last pose held briefly, so it can be seen before the
-// hands travel on (e.g. "1000" from CERTH is 0.48 s and vanished into the next sign). Not at the catch-up level 2.
-const SB_MIN_SIGN_MS = 800, SB_SHORT_HOLD_MS = 150, SB_MIN_SPEED = 0.5;
+// hands travel on (was 800 ms before strokes were trimmed; the hands' travel is added by the avatar on top).
+// Not at the catch-up level 2.
+const SB_MIN_SIGN_MS = 500, SB_SHORT_HOLD_MS = 150, SB_MIN_SPEED = 0.5;
+// The avatar travels between two signs (motion.js transitionDuration: 0.12-0.68 s by distance); typical 0.3 s.
+// It is real time on screen, so it counts towards how far behind we are.
+const SB_TRANSITION_MS = 300;
 
 // Speed and extra hold for a recorded sign of `ms` at the ladder speed `speed`.
 function sbSignTiming(ms, speed, step) {
-  if (step.level >= 2 || !(ms > 0) || ms / speed >= SB_MIN_SIGN_MS) return { speed, hold: 0 };
+  const sp = Math.min(SB_SIGN_SPEED_MAX, speed * SB_CONTEXT_TEMPO);
+  if (step.level >= 2 || !(ms > 0) || ms / sp >= SB_MIN_SIGN_MS) return { speed: sp, hold: 0 };
   return { speed: Math.max(SB_MIN_SPEED, ms / SB_MIN_SIGN_MS), hold: SB_SHORT_HOLD_MS };
 }
 const SB_CATCHUP = {
@@ -80,7 +91,7 @@ function sbTokenMs(t, step = SB_STEPS[0]) {
     ms = sbCaptioned(t, step) ? SB_CATCHUP.captionMs / speed : sbSpellMs(t.letters, speed);
   } else if (t.type === "sign" && (t.pose || t.clip)) {
     const raw = t.ms || SB_SIGN_MS, tm = t.pose ? sbSignTiming(raw, speed, step) : { speed, hold: 0 };
-    ms = raw / tm.speed + tm.hold;
+    ms = raw / tm.speed + tm.hold + (t.pose ? SB_TRANSITION_MS : 0);
   }
   else ms = SB_CARD_MS / speed;
   return ms + ((t.hold || 0) + (t.pause || 0)) * step.prosody / speed;

@@ -553,3 +553,30 @@ SA10: wrist limited per direction (≤ ~60° bend, ≤ ~26° sideways; was 75° 
 | sts_batch16_singles_report_20261125-195244 (remaining single words, offset 3706, after tracking finished) | 130/797 passed (16.3 %), all new | signbridge\server\backups\promote_20261125_195305 |
 
 STS import complete: all 7,316 videos tracked; every single Greek word gated (signcheck + SA1 + SA2). Library 1,112 → see the final data release. Multi-word phrases (2,715) were not imported: they rarely pass and the avatar signs phrases word by word.
+
+## Strokes, not citation forms: clip conditioning + in-sentence tempo (`server/clipprep.py`)
+Isolated dictionary recordings include the hands rising from rest (preparation) and falling back (retraction):
+Spread the Sign clips spend a median 27 % of their frames with the hands hanging, and end at a median wrist height of
+-1.05 arm lengths (`research/tools/phases.py`). The server now serves every pose with its hand gaps filled and its
+preparation / retraction cut (file on disk untouched; `?raw=1` for the original; `SB_CLIPPREP=off` / `SB_STROKES=off`).
+Signs then play at an in-sentence tempo of 1.3x, capped at 1.8x when catching up: ASL dialogue signs are 24.6-44.6 %
+shorter than the same signs in isolation (motion capture, Neidle et al.); the bounds sit just inside that range.
+
+| Source | Clips | Median before → after | Total before → after | Clips with hand gaps filled |
+|---|---:|---|---|---:|
+| Spread the Sign | 1,138 | 2.04 s → 1.48 s | 40.6 → 29.5 min | 1,138 |
+| Dicta-Sign (SMPL-X) | 896 | 1.48 s → 1.20 s | 22.6 → 18.6 min | 0 |
+| CERTH dataset | 237 | 0.64 s → 0.64 s | 3.5 → 3.1 min | 67 |
+
+Fast-speech stress test (`tools/fast_speech_eval.py`, lecture `διάλεξη_7_γράφοι.vtt`), old vs new policy, BOTH counting
+the avatar's travel between signs (0.3 s, which the old simulation left out although the avatar always played it;
+`research/tools/fast_compare.py`):
+
+| WPM | Signed old → new | Backlog shown as captions old → new | Median delay | Worst delay |
+|---:|---|---|---|---|
+| 140 | 36.8 % → **43.3 %** | 19.0 % → **7.8 %** | 9.2 → **7.8 s** | 16.8 → **14.3 s** |
+| 180 | 31.6 % → **35.5 %** | 32.5 % → **22.1 %** | 7.9 → 7.7 s | 16.1 → 15.0 s |
+| 220 | 25.1 % → **29.9 %** | 45.5 % → **35.5 %** | 7.0 → 6.6 s | 14.1 → 13.8 s |
+| 260 | 23.4 % → **25.5 %** | 52.8 % → **43.3 %** | 6.1 → 6.1 s | 13.3 → 13.3 s |
+Content words silently dropped: 0.0 % before and after. Not measured yet: whether the trimmed strokes still read as the
+same signs to a Deaf signer (the cut is conservative: never below 0.4 s or 35 % of the active part of a clip).

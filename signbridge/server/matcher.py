@@ -11,6 +11,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+import clipprep
 import homonyms
 import lemma
 import wordcheck
@@ -367,7 +368,7 @@ class SignLibrary:
             ms = 1200
             try:
                 path = Path(self.path).parent / "poses" / os.path.basename(pose_url)
-                clip = json.loads(path.read_text(encoding="utf-8"))
+                clip = clipprep.load(path)                 # as it is served: preparation / retraction cut
                 n, fps = len(clip.get("frames") or []), clip.get("fps") or 25
                 if n:
                     ms = round(1000.0 * n / fps)

@@ -20,6 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+import clipprep
 import feeder
 import lexicon
 import models
@@ -92,7 +93,25 @@ models.MODELS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/models", StaticFiles(directory=models.MODELS_DIR), name="models")
 app.mount("/clips", StaticFiles(directory=CLIPS_DIR), name="clips")
 app.mount("/letters", StaticFiles(directory=LETTERS_DIR), name="letters")
-app.mount("/poses", StaticFiles(directory=POSES_DIR), name="poses")
+
+
+@app.get("/poses/{name}")
+def get_pose(name: str, raw: int = 0):
+    """A recorded sign, conditioned for playing inside a sentence (clipprep: hand gaps filled, preparation and
+    retraction cut). ?raw=1 gives the file exactly as recorded (review and repair tools)."""
+    if not re.fullmatch(r"[\w.\-]+\.json", name, flags=re.UNICODE) or ".." in name:
+        raise HTTPException(404, "No such pose")
+    path = POSES_DIR / name
+    if not path.is_file():
+        raise HTTPException(404, "No such pose")
+    if raw:
+        return FileResponse(path, media_type="application/json")
+    try:
+        return JSONResponse(clipprep.load(path))
+    except (OSError, ValueError):
+        return FileResponse(path, media_type="application/json")
+
+
 app.mount("/avatars", StaticFiles(directory=AVATARS_DIR), name="avatars")
 app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 

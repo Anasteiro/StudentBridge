@@ -1,0 +1,213 @@
+"""Clip conditioning: what a recorded sign looks like when it is played inside a sentence.
+
+A dictionary recording is an ISOLATED sign. The signer starts with the hands down, raises them into signing space
+(preparation), performs the sign (stroke), and drops them again (retraction): the three gesture phases of Kita, van
+Gijn & van der Hulst (1998). Inside a sentence a fluent signer performs only the strokes; the hands travel straight
+from one sign to the next (movement epenthesis), which the avatar already synthesises (motion.js: inertialized,
+distance-timed transitions). Playing the preparation and the retraction as well made every sign rise and fall, and
+made the signer far too slow to follow speech (MEASUREMENTS.md, task 13).
+
+Tracked video also loses a hand for a few frames (it leaves the 320x240 picture, or the tracker drops it). The avatar
+then froze that arm on a stale target and relaxed its fingers, then snapped back when the hand returned.
+
+    prepare(clip) -> new clip:   1. fill_gaps: interior gaps interpolated, edges held (per side, arm and hand)
+                                 2. stroke_window: preparation / retraction cut off (only when the clip has them)
+The file on disk is never changed: the server conditions a clip when it serves it (app.py /poses) and when it works
+out how long it plays (matcher._pose_ms), so playback, catch-up timing and every evaluation agree.
+SB_CLIPPREP=off turns all of it off; SB_STROKES=off keeps gap filling but plays whole clips.
+
+Units: arm targets a[side].t are wrist positions relative to the shoulder in arm lengths, y up. A hanging arm is at
+y ~ -1.0; the median signing height of the library is about -0.23 (research/tools/phases.py).
+"""
+from __future__ import annotations
+
+import math
+import os
+
+SIDES = ("Right", "Left")
+REST_Y = -0.80          # below this the hand is resting / hanging, not signing (library: signing p5 = -0.61)
+TRAVEL_MAX_S = 0.32     # at most this much rising/falling travel is cut beyond the rest band
+TRAVEL_MARGIN = 0.15    # travel is only cut while the hand is still this far below the sign's own level
+MIN_STROKE_S = 0.40     # never leave less than this ...
+MIN_STROKE_SHARE = 0.35  # ... or less than this share of the clip
+KEEP_FRAMES = 1         # keep one frame of approach / departure so the transition lands on a moving hand
+
+
+def enabled() -> bool:
+    return os.environ.get("SB_CLIPPREP", "on").lower() not in ("off", "0", "no")
+
+
+def strokes_enabled() -> bool:
+    return enabled() and os.environ.get("SB_STROKES", "on").lower() not in ("off", "0", "no")
+
+
+# ---------------------------------------------------------------- gap filling
+def _lerp(a, b, w):
+    return [x + (y - x) * w for x, y in zip(a, b)]
+
+
+def _blend_arm(a, b, w):
+    out = dict(a if w < 0.5 else b)
+    for k in ("t", "e"):
+        if isinstance(a.get(k), list) and isinstance(b.get(k), list) and len(a[k]) == len(b[k]):
+            out[k] = _lerp(a[k], b[k], w)
+    if isinstance(a.get("l"), (int, float)) and isinstance(b.get("l"), (int, float)):
+        out["l"] = a["l"] + (b["l"] - a["l"]) * w
+    return out
+
+
+def _valid(ch, v):
+    if ch == "h":
+        return isinstance(v, list) and len(v) == 63
+    return isinstance(v, dict) and isinstance(v.get("t"), list) and len(v["t"]) == 3
+
+
+def fill_gaps(frames: list) -> tuple[list, dict]:
+    """Per side and channel ("a" arm target, "h" hand points): interpolate every interior gap, hold the first / last
+    seen value over the leading / trailing gap. A gap between two hanging positions stays hanging (the avatar relaxes
+    a hand below the hips), so a hand that really left the picture is not lifted into view."""
+    frames = [dict(f) for f in frames]
+    stats = {"interior": 0, "edge": 0, "frames_filled": 0}
+    for ch in ("a", "h"):
+        for side in SIDES:
+            have = [i for i, f in enumerate(frames) if _valid(ch, (f.get(ch) or {}).get(side))]
+            if not have or len(have) == len(frames):
+                continue
+            def put(i, v):
+                d = dict(frames[i].get(ch) or {})
+                d[side] = v
+                frames[i][ch] = d
+                stats["frames_filled"] += 1
+            first, last = have[0], have[-1]
+            v0, v1 = frames[first][ch][side], frames[last][ch][side]
+            if first > 0:
+                stats["edge"] += 1
+            for i in range(first):
+                put(i, v0)
+            if last < len(frames) - 1:
+                stats["edge"] += 1
+            for i in range(last + 1, len(frames)):
+                put(i, v1)
+            for a, b in zip(have, have[1:]):
+                if b - a < 2:
+                    continue
+                stats["interior"] += 1
+                va, vb = frames[a][ch][side], frames[b][ch][side]
+                for i in range(a + 1, b):
+                    w = (i - a) / (b - a)
+                    put(i, _lerp(va, vb, w) if ch == "h" else _blend_arm(va, vb, w))
+    return frames, stats
+
+
+# ---------------------------------------------------------------- stroke window
+def _height(f):
+    ys = [a["t"][1] for a in (f.get("a") or {}).values() if _valid("a", a)]
+    return max(ys) if ys else None
+
+
+def _speed(frames, i, j, fps):
+    """Fastest wrist speed (arm lengths / s) between frames i and j (neighbours)."""
+    if not (0 <= i < len(frames) and 0 <= j < len(frames)) or i == j:
+        return 0.0
+    best = 0.0
+    for side in SIDES:
+        a, b = (frames[i].get("a") or {}).get(side), (frames[j].get("a") or {}).get(side)
+        if _valid("a", a) and _valid("a", b):
+            best = max(best, math.dist(a["t"], b["t"]) * fps)
+    return best
+
+
+def _percentile(xs, q):
+    s = sorted(xs)
+    k = (len(s) - 1) * q
+    lo = int(math.floor(k))
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (k - lo)
+
+
+def stroke_window(frames: list, fps: float = 25) -> tuple[int, int]:
+    """(first, last) frame index of the stroke: the clip without its preparation and retraction.
+    Returns the whole clip when it has none (already trimmed data, letters, a sign held low on purpose)."""
+    n = len(frames)
+    whole = (0, n - 1)
+    if n < 4:
+        return whole
+    y = [_height(f) for f in frames]
+    if any(v is None for v in y):
+        return whole
+    up = [v for v in y if v >= REST_Y]
+    if len(up) < 3:                                # a sign made low (or a clip that never rises): leave it alone
+        return whole
+    level = _percentile(up, 0.6)                   # where this sign is performed (rest frames don't count)
+    travel = max(1, round(TRAVEL_MAX_S * fps))
+
+    def edge(order):
+        """How many frames to cut from this end (order = frame indices walking inwards from the end)."""
+        sp = lambda k: _speed(frames, order[k], order[k + 1], fps) if k + 1 < n else 0.0  # motion leaving step k
+        k = 0                                      # 1. frames resting below the rest band
+        while k < n and y[order[k]] < REST_Y:
+            k += 1
+        if k >= n:
+            return 0
+        start = k                                  # 2. travel out of rest: fast, still well below the sign's level
+        while k < n - 1 and k - start < travel and y[order[k]] < level - TRAVEL_MARGIN and sp(k) > 0.6:
+            k += 1
+        if k == 0:
+            return 0
+        # the stroke starts where the approach settles: the slowest of the next few frames
+        look = range(k, min(n - 1, k + 3))
+        if look:
+            k = min(look, key=sp)
+        return max(0, k - KEEP_FRAMES)
+
+    fwd = list(range(n))
+    i0 = edge(fwd)
+    i1 = n - 1 - edge(fwd[::-1])
+    floor = max(round(MIN_STROKE_S * fps), math.ceil(MIN_STROKE_SHARE * len(up)))  # share of the ACTIVE part
+    if i1 - i0 + 1 < floor:
+        # too much would go: keep the rest-band cut only, then nothing
+        r0 = 0
+        while r0 < n and y[r0] < REST_Y:
+            r0 += 1
+        r1 = n - 1
+        while r1 > r0 and y[r1] < REST_Y:
+            r1 -= 1
+        r0, r1 = max(0, r0 - KEEP_FRAMES), min(n - 1, r1 + KEEP_FRAMES)
+        return (r0, r1) if r1 - r0 + 1 >= floor else whole
+    return i0, i1
+
+
+# ---------------------------------------------------------------- whole clip
+def prepare(clip: dict) -> dict:
+    """The clip as the avatar should play it inside a sentence (see module doc). Never mutates `clip`."""
+    frames = clip.get("frames") or []
+    if not enabled() or not frames or str(clip.get("id", "")).startswith("letter-"):
+        return clip
+    fps = clip.get("fps") or 25
+    filled, gaps = fill_gaps(frames)
+    i0, i1 = stroke_window(filled, fps) if strokes_enabled() else (0, len(filled) - 1)
+    out = dict(clip)
+    out["frames"] = filled[i0:i1 + 1]
+    out["prep"] = {"from": i0, "to": i1, "of": len(frames), "gaps_filled": gaps["frames_filled"]}
+    return out
+
+
+# ---------------------------------------------------------------- serving
+_cache: dict = {}
+
+
+def load(path) -> dict:
+    """The prepared clip for a pose file, cached until the file changes (it is re-recorded or repaired)."""
+    import json
+    from pathlib import Path
+    p = Path(path)
+    st = p.stat()
+    key = (str(p), st.st_mtime_ns, st.st_size, enabled(), strokes_enabled())
+    hit = _cache.get(str(p))
+    if hit and hit[0] == key:
+        return hit[1]
+    clip = prepare(json.loads(p.read_text(encoding="utf-8")))
+    if len(_cache) > 4096:
+        _cache.clear()
+    _cache[str(p)] = (key, clip)
+    return clip
