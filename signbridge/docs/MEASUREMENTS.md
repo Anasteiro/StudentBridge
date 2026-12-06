@@ -605,3 +605,22 @@ Above 180 WPM, half the backlog still ends up as captions: the next step is to c
 
 Checked by rendering: `ασθενοφόρο` opens to A, then rounds to O, as the signer mouths it. Not measured: whether
 the mouthing reads naturally to a Deaf viewer on this cartoon character.
+
+## Condensing like an interpreter (T5)
+
+Under time pressure interpreters omit what the audience can do without and keep what changes the meaning (Napier 2004;
+Heyerick 2021). `server/salience.py` marks the signs that must stay signed (`key`: negation, question word, number,
+lecture term); the player (`sbCondense`, `sbCondensable`) shows the others as captions when far behind: repeats of a
+sign just signed first. Bulk condensing happens only if it alone brings the delay back under the keep mark.
+Same lecture, same fixed library, condensing off → on:
+
+| WPM | Key signs signed | Worst delay | p90 delay | Backlog dumped as captions | All words signed |
+|---:|---|---|---|---|---|
+| 140 | 89.3 % → **92.9 %** | 14.7 → **13.5 s** | 11.0 → 10.7 s | 10.4 % → **3.9 %** | 46.3 % → 41.6 % |
+| 180 | 66.1 % → **80.4 %** | 15.4 → **13.3 s** | 10.0 → 9.5 s | 27.7 % → **20.8 %** | 35.9 % → 36.8 % |
+| 220 | 53.6 % → **60.7 %** | 13.1 → **11.9 s** | 8.7 → 8.2 s | 44.2 % → **37.2 %** | 29.0 % → 27.3 % |
+| 260 | 44.6 % → **51.8 %** | 12.5 → **11.5 s** | 8.3 → 8.1 s | 51.1 % → **46.3 %** | 25.5 % → 23.4 % |
+
+The trade is deliberate: fewer signs in total at 140, 220 and 260 WPM (repeats become captions), more of the signs that
+carry the meaning. Content words silently dropped: still 0 %. Not measured: whether Deaf viewers prefer this; the
+"key" list is a rule, not a learned model of importance.

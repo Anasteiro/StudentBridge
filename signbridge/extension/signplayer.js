@@ -109,11 +109,42 @@ function sbCatchUpStep(lagMs) {
 // oldest first, until at most SB_CATCHUP.keep is left. Returns trimmed tokens so the player shows
 // every trimmed content word as a visible caption (zero silent drops). Never touched: the rest of
 // the segment being signed right now ("δεν" must keep its verb) and the newest segment.
-function sbTrim(queue, playingSeg = null) {
+// Condensing: what a human interpreter does under time pressure (omission of redundant material; Napier 2004,
+// Heyerick 2021 - research/PLAN.md). A sign the server marked "key" (negation, question word, number, lecture term)
+// is never condensed. Two places:
+//  - continuously, at the top step of the ladder: a sign that repeats one signed a moment ago (given information,
+//    the last 12 signs) is shown as a caption instead (sbCondensable);
+//  - in bulk, before whole pieces of speech are dropped: the signs that carry least become captions - repeats first,
+//    then the others, oldest first - but ONLY if that alone brings the delay back under the "keep" mark; otherwise
+//    nothing is condensed and pieces are dropped as before (condensing a piece that is then dropped helps no one).
+//    A sign nobody said (a pronoun the grammar rules added, word "") is left out instead of captioned.
+function sbSigned(t) { return t.type === "sign" && !!(t.pose || t.clip); }
+function sbCondensable(t, step, recent = []) {
+  return step.level >= 2 && sbSigned(t) && !t.key && !!t.word && recent.includes(t.id);
+}
+function sbAsCaption(t) { return { ...t, type: "caption", reason: "catchup", condensed: true, pose: null, clip: null }; }
+function sbCondense(kept, q, recent = []) {
+  if (sbLag(kept.concat(q)) <= SB_CATCHUP.drop) return { q, condensed: 0 };
+  const seen = new Set(recent), given = [];
+  for (const t of kept) if (sbSigned(t)) seen.add(t.id);
+  q.forEach((t, i) => { given[i] = seen.has(t.id); if (sbSigned(t)) seen.add(t.id); });
+  const order = q.map((t, i) => i).filter((i) => sbSigned(q[i]) && !q[i].key)
+    .sort((a, b) => (given[b] - given[a]) || a - b);
+  const out = q.slice();
+  let condensed = 0;
+  for (const i of order) {
+    out[i] = out[i].word ? sbAsCaption(out[i]) : null;
+    condensed++;
+    if (sbLag(kept.concat(out.filter(Boolean))) <= SB_CATCHUP.keep) return { q: out.filter(Boolean), condensed };
+  }
+  return { q, condensed: 0 };                           // not enough on its own: leave the signs, drop pieces instead
+}
+
+function sbTrim(queue, playingSeg = null, recent = []) {
   const front = queue.findIndex((t) => t.seg !== playingSeg);
-  if (front < 0) return { queue, dropped: 0, droppedTokens: [] };
+  if (front < 0) return { queue, dropped: 0, droppedTokens: [], condensed: 0 };
   const kept = queue.slice(0, front);
-  let q = queue.slice(front), dropped = 0;
+  let { q, condensed } = sbCondense(kept, queue.slice(front), recent), dropped = 0;
   const droppedTokens = [];
   while (sbLag(kept.concat(q)) > SB_CATCHUP.drop) {
     const seg = q[0].seg;
@@ -124,7 +155,7 @@ function sbTrim(queue, playingSeg = null) {
     q = q.slice(n);
     if (sbLag(kept.concat(q)) <= SB_CATCHUP.keep) break;
   }
-  return { queue: kept.concat(q), dropped, droppedTokens };
+  return { queue: kept.concat(q), dropped, droppedTokens, condensed };
 }
 
 // What the label under the character says: the word, and the English the speaker actually used, if any.
@@ -202,7 +233,7 @@ class SignPlayer {
     if (!tokens || !tokens.length) return;
     const seg = ++this.segments;
     this.queue.push(...tokens.map((t) => ({ ...t, seg })));
-    const { queue, dropped, droppedTokens } = sbTrim(this.queue, this.playingSeg);
+    const { queue, dropped, droppedTokens } = sbTrim(this.queue, this.playingSeg, this.recentSigns || []);
     this.queue = queue;
     if (dropped) {
       this.skipped += dropped;
@@ -235,13 +266,18 @@ class SignPlayer {
     const gen = this.generation;
     while (this.queue.length && gen === this.generation) {
       const step = sbCatchUpStep(sbLag(this.queue));  // how far behind, with this token included
-      const token = this.queue.shift();
+      let token = this.queue.shift();
       this.step = step;
       this.playingSeg = token.seg;
+      const recent = (this.recentSigns = this.recentSigns || []);
+      if (sbCondensable(token, step, recent)) token = sbAsCaption(token);
+      if (sbSigned(token) && !sbIsCaption(token, step)) { recent.push(token.id); if (recent.length > 12) recent.shift(); }
       if (sbIsCaption(token, step)) {
         const group = [token];
-        while (this.queue.length && this.queue[0].seg === token.seg && sbIsCaption(this.queue[0], step)) {
-          group.push(this.queue.shift());
+        while (this.queue.length && this.queue[0].seg === token.seg &&
+               (sbIsCaption(this.queue[0], step) || sbCondensable(this.queue[0], step, recent))) {
+          const n = this.queue.shift();
+          group.push(sbCondensable(n, step, recent) ? sbAsCaption(n) : n);
         }
         if (group.length > 1) {
           await this.playCaptionGroup(group, step, gen);

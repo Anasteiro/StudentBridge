@@ -181,3 +181,63 @@ console.log(JSON.stringify({
                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     assert sum(res["grp"], []) == pytest.approx([cu.caption_group_ms(n, s) for n in (1, 2, 3, 6) for s in cu.STEPS])
     assert res["droppedWords"] == ["αααααααααα", "ββββββββββ"]
+
+
+
+def _signs(seg, ids, key=(), ms=6000):
+    return [dict(SIGN, id=i, word=i, seg=seg, ms=ms, **({"key": "number"} if i in key else {})) for i in ids]
+
+
+def test_bulk_condensing_takes_repeats_first_and_only_when_it_is_enough():
+    q = _signs(1, ["a", "b", "a"])                               # 18.9 s: past the drop mark
+    assert cu.lag(q) > cu.CATCHUP["drop"]
+    out, n = cu.condense([], q)
+    assert n == 2 and cu.lag(out) <= cu.CATCHUP["keep"]
+    assert [t["id"] for t in out if t.get("condensed")] == ["a", "a"]   # the repeat first, then the oldest
+    out, _ = cu.condense([], q, recent=["b"])                   # b was signed a moment ago: it goes first
+    assert [t["id"] for t in out if t.get("condensed")] == ["b", "a"]
+    assert all(t["type"] == "caption" and t["word"] for t in out if t.get("condensed"))
+    assert cu.trim(q) == (cu.condense([], q)[0], 0)              # enough: nothing dropped
+
+
+def test_key_signs_are_never_condensed_and_not_enough_means_no_condensing():
+    q = _signs(1, ["five", "six", "a"], key={"five", "six"})
+    assert cu.condense([], q) == (q, 0)                          # one plain sign cannot bring it back: untouched
+
+
+def test_a_sign_nobody_said_is_left_out_not_captioned():
+    q = [dict(SIGN, id="me", word="", seg=1, ms=6000)] + _signs(1, ["a", "b"])
+    out, n = cu.condense([], q)
+    assert n and all(t.get("word") for t in out) and len(out) == len(q) - 1
+
+
+def test_condensing_is_not_needed_when_on_time():
+    q = _signs(1, ["a", "b"], ms=1000)
+    assert cu.condense([], q) == (q, 0)
+
+
+def test_far_behind_a_repeat_plays_as_a_caption_but_a_key_sign_does_not():
+    far = cu.STEPS[2]
+    assert cu.condensable(dict(SIGN, id="a", word="a"), far, ["a"])
+    assert not cu.condensable(dict(SIGN, id="a", word="a"), cu.STEPS[1], ["a"])     # only at the top step
+    assert not cu.condensable(dict(SIGN, id="a", word="a", key="number"), far, ["a"])
+    assert not cu.condensable(dict(SIGN, id="a", word="a"), far, ["b"])             # new information: signed
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node to run the player's own code")
+def test_condensing_agrees_with_the_player():
+    cases = [(_signs(1, ["a", "b", "a"]), ["b"]), (_signs(1, ["a", "b", "a"]), []),
+             ([dict(SIGN, id="me", word="", seg=1, ms=6000)] + _signs(1, ["a", "b"]), []),
+             (_signs(1, ["five", "six", "a"], key={"five", "six"}) + _signs(2, ["c"]), [])]
+    js = """
+const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);
+vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';globalThis.X={sbTrim,sbCondensable,SB_STEPS};',c);
+const X=c.X, cases=JSON.parse(process.argv[2]);
+console.log(JSON.stringify({trim:cases.map(([q,r])=>{const o=X.sbTrim(q,null,r);return [o.queue.map(t=>[t.id,!!t.condensed]),o.dropped];}),
+  cond:X.SB_STEPS.map(s=>X.sbCondensable({type:'sign',pose:'/p',id:'a',word:'a'},s,['a']))}));"""
+    res = json.loads(subprocess.run(["node", "-e", js, os.path.join(ROOT, "web", "signplayer.js"), json.dumps(cases)],
+                                    capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    for (q, r), (ids, dropped) in zip(cases, res["trim"]):
+        out, d = cu.trim(q, None, r)
+        assert ids == [[t["id"], bool(t.get("condensed"))] for t in out] and dropped == d
+    assert res["cond"] == [cu.condensable(dict(SIGN, id="a", word="a"), s, ["a"]) for s in cu.STEPS]

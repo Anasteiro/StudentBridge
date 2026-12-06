@@ -410,7 +410,9 @@ class SignLibrary:
         Built per call (no shared state): the live socket and /api/match run in different threads."""
         import glossify
         import gslplan
-        return gslplan.build(self, text, improve=glossify.improve)
+        import salience
+        plan, tokens = gslplan.build(self, text, improve=glossify.improve)
+        return plan, salience.mark(self, tokens)          # "key": what the player keeps signed when behind
 
     def _number(self, r):
         """Digits -> number signs (composed when needed), else each digit's sign, else spelled."""

@@ -118,21 +118,60 @@ def step_for(lag_ms):
     return STEPS[2] if lag_ms > CATCHUP["hurry"] else STEPS[1] if lag_ms > CATCHUP["relaxed"] else STEPS[0]
 
 
-def trim(queue, playing=None):
+def is_signed(t):
+    return t.get("type") == "sign" and bool(t.get("pose") or t.get("clip"))
+
+
+def condense(kept, q, recent=()):
+    """web/signplayer.js sbCondense: least informative signs become captions before anything is dropped."""
+    if lag(kept + q) <= CATCHUP["drop"]:
+        return q, 0
+    seen = set(recent) | {t.get("id") for t in kept if is_signed(t)}
+    given = []
+    for t in q:
+        given.append(t.get("id") in seen)
+        if is_signed(t):
+            seen.add(t.get("id"))
+    order = sorted((i for i, t in enumerate(q) if is_signed(t) and not t.get("key")), key=lambda i: (not given[i], i))
+    out, n = list(q), 0
+    for i in order:
+        out[i] = as_caption(out[i]) if out[i].get("word") else None
+        n += 1
+        if lag(kept + [x for x in out if x]) <= CATCHUP["keep"]:
+            return [x for x in out if x], n
+    return q, 0                              # not enough on its own: leave the signs, drop pieces instead
+
+
+def condensable(t, step, recent=()):
+    """web/signplayer.js sbCondensable: at the top step, a repeat of a recently signed sign is shown as a caption."""
+    return step["level"] >= 2 and is_signed(t) and not t.get("key") and bool(t.get("word")) and t.get("id") in recent
+
+
+def as_caption(t):
+    return dict(t, type="caption", reason="catchup", condensed=True, pose=None, clip=None)
+
+
+CONDENSE = True                            # tools/fast_speech_eval.py can switch it off to measure the difference
+
+
+def trim(queue, playing=None, recent=(), tokens=False):
+    """(new queue, how many dropped), or with tokens=True (new queue, the dropped tokens) like sbTrim's droppedTokens."""
     front = next((i for i, t in enumerate(queue) if t.get("seg") != playing), -1)
     if front < 0:
-        return list(queue), 0
-    kept, q, dropped = list(queue[:front]), list(queue[front:]), 0
+        return (list(queue), []) if tokens else (list(queue), 0)
+    kept, q, gone = list(queue[:front]), list(queue[front:]), []
+    if CONDENSE:
+        q, _ = condense(kept, q, recent)
     while lag(kept + q) > CATCHUP["drop"]:
         seg = q[0]["seg"]
         n = next((i for i, t in enumerate(q) if t["seg"] != seg), -1)
         if n < 0:
             break
-        dropped += n
+        gone += q[:n]
         q = q[n:]
         if lag(kept + q) <= CATCHUP["keep"]:
             break
-    return kept + q, dropped
+    return (kept + q, gone) if tokens else (kept + q, len(gone))
 # ---- end of copy -----------------------------------------------------------------------------
 
 
@@ -144,21 +183,25 @@ class NewRule:
     caption_trimmed = True
 
     def push(self, queue, tokens):
-        q, dropped = trim(queue + tokens, self.playing)
-        allq = queue + tokens
-        front = next((i for i, t in enumerate(allq) if t.get("seg") != self.playing), len(allq))
-        return q, allq[front:front + dropped]     # trimmed right after the protected run
+        return trim(queue + tokens, self.playing, getattr(self, "recent", ()), tokens=True)
 
     def next(self, queue):
         step = step_for(lag(queue))
         t = queue[0]
         self.playing = t["seg"]
+        recent = list(getattr(self, "recent", ()))
+        if CONDENSE and condensable(t, step, recent):
+            t = as_caption(t)
+        if is_signed(t) and not is_caption(t, step):
+            self.recent = (recent + [t.get("id")])[-12:]
         if self.group_captions and is_caption(t, step):
-            n = 1
-            while n < len(queue) and queue[n].get("seg") == t.get("seg") and is_caption(queue[n], step):
-                n += 1
-            if n > 1:
-                return queue[:n], caption_group_ms(n, step), "caption"
+            group = [t]
+            while len(group) < len(queue) and queue[len(group)].get("seg") == t.get("seg") and (
+                    is_caption(queue[len(group)], step) or (CONDENSE and condensable(queue[len(group)], step, recent))):
+                n = queue[len(group)]
+                group.append(n if is_caption(n, step) else as_caption(n))
+            if len(group) > 1:
+                return group, caption_group_ms(len(group), step), "caption"
         return t, token_ms(t, step), ("caption" if is_caption(t, step) else None)
 
 
@@ -212,12 +255,13 @@ def simulate(segments, rule):
         if isinstance(item, list):
             queue = queue[len(item):]
             for t in item:
-                out.append((how or "caption", t, clock - t["said"]))
+                out.append(("condensed" if t.get("condensed") else how or "caption", t, clock - t["said"]))
             clock += ms
             continue
         t = item
         queue = queue[1:]
-        kind = how or ("caption" if t.get("type") == "caption" else "spelled" if spelled(t) else "signed")
+        kind = ("condensed" if t.get("condensed") else how) or ("caption" if t.get("type") == "caption"
+                                                                else "spelled" if spelled(t) else "signed")
         out.append((kind, t, clock - t["said"]))
         clock += ms
     return out

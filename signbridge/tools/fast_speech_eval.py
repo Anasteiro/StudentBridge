@@ -50,6 +50,7 @@ def trace_fast_speech(segments: list) -> dict:
             "signed": 0,
             "spelled": 0,
             "caption": 0,
+            "condensed": 0,
             "trim_caption": 0,
             "dropped": 0,
             "max_lag_s": 0.0,
@@ -80,17 +81,19 @@ def trace_fast_speech(segments: list) -> dict:
             queue = queue[len(item):]
             for t in item:
                 w = len(t["word"].split())
-                out.append((how or "caption", t, clock - t["said"]))
+                kind = "condensed" if t.get("condensed") else how or "caption"
+                out.append((kind, t, clock - t["said"]))
                 level_counts[lvl] += w
                 tr = seg_trace[t["seg"]]
-                tr["caption"] += w
+                tr["condensed" if kind == "condensed" else "caption"] += w
                 tr["levels"].add(f"L{lvl}")
                 tr["max_lag_s"] = max(tr["max_lag_s"], round(cur_lag / 1000.0, 1))
             clock += ms
             continue
         t = item
         queue = queue[1:]
-        kind = how or ("caption" if t.get("type") == "caption" else "spelled" if cu.spelled(t) else "signed")
+        kind = ("condensed" if t.get("condensed") else how) or (
+            "caption" if t.get("type") == "caption" else "spelled" if cu.spelled(t) else "signed")
         w = len(t["word"].split())
         out.append((kind, t, clock - t["said"]))
         level_counts[lvl] += w
@@ -108,7 +111,7 @@ def trace_fast_speech(segments: list) -> dict:
     for idx in sorted(seg_trace):
         tr = dict(seg_trace[idx])
         tr["levels"] = "+".join(sorted(tr["levels"])) or "—"
-        visible = tr["signed"] + tr["spelled"] + tr["caption"] + tr["trim_caption"]
+        visible = tr["signed"] + tr["spelled"] + tr["caption"] + tr["condensed"] + tr["trim_caption"]
         tr["visible_pct"] = round(100.0 * visible / max(1, tr["words_in"]), 1)
         trace_rows.append(tr)
 
@@ -121,6 +124,11 @@ def trace_fast_speech(segments: list) -> dict:
         "spelled_pct": round(100.0 * words("spelled") / total, 1),
         "caption_pct": round(100.0 * words("caption") / total, 1),
         "trim_caption_pct": round(100.0 * words("catchup_caption") / total, 1),
+        "condensed_pct": round(100.0 * words("condensed") / total, 1),
+        # of the signs the server marked key (negation, question word, number, lecture term) that have a recording:
+        # how many were actually signed
+        "key_signed_pct": round(100.0 * sum(1 for k, t, _ in out if t.get("key") and k == "signed")
+                                / max(1, sum(1 for _, t, _ in out if t.get("key") and cu.is_signed(t))), 1),
         "dropped_content_pct": round(100.0 * words("dropped") / total, 1),
         "levels_pct": {k: round(100.0 * v / total, 1) for k, v in level_counts.items()},
         "segments": trace_rows,
@@ -149,12 +157,13 @@ def main():
     lib = matcher.SignLibrary()
     results = evaluate_rates(lib, text)
     print(f"Fast-speech ladder sweep on {os.path.basename(a.srt)} ({len(text.split())} words)\n")
-    print("| WPM | Speech | Median | p90 | Worst | Signed | Spelled | Inline cap | Trim cap | Dropped content | L0 | L1 | L2 | Trim→cap |")
-    print("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    print("| WPM | Speech | Median | p90 | Worst | Signed | Key signed | Spelled | Inline cap | Condensed | Trim cap | Dropped content | L0 | L1 | L2 | Trim→cap |")
+    print("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for r in results:
         lv = r["levels_pct"]
         print(f"| {r['wpm']} | {r['speech_s']} s | {r['median_s']} s | {r['p90_s']} s | {r['worst_s']} s | "
-              f"{r['signed_pct']}% | {r['spelled_pct']}% | {r['caption_pct']}% | {r['trim_caption_pct']}% | "
+              f"{r['signed_pct']}% | {r['key_signed_pct']}% | {r['spelled_pct']}% | {r['caption_pct']}% | "
+              f"{r['condensed_pct']}% | {r['trim_caption_pct']}% | "
               f"**{r['dropped_content_pct']}%** | {lv[0]}% | {lv[1]}% | {lv[2]}% | {lv['trim_caption']}% |")
     fast = next(r for r in results if r["wpm"] == 220)
     print("\nPer-segment trace at 220 WPM (first 15 segments):")

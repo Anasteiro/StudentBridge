@@ -6,6 +6,8 @@ sys.path.insert(0, os.path.join(root, "tools")); sys.path.insert(0, os.path.join
 if mode == "old":
     os.environ["SB_CLIPPREP"] = "off"
 import catchup as cu
+if mode == "nocondense":
+    cu.CONDENSE = False
 if mode == "old":
     cu.SIGN_SPEED_MAX, cu.MIN_SIGN_MS = 99.0, 800
     _st = cu.sign_timing
