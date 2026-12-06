@@ -68,7 +68,7 @@ No AI attribution anywhere. Lecture transcripts and term lists stay out of git (
 1. Owner's private repo: run, dry run first, `tools/register_unlisted.py` then
    `tools/reconcile_repairs.py --backup server/backups/promote-20261124-152836` (both have --apply).
 2. Remaining 6 changed_file + lec_* signs with no active version: inspect by hand.
-3. STS general-word import prepared, NOT run: research/sts_plan_general.json (185 frequent words, forced to the
+3. STS general-word import prepared, NOT run: research/sts_plan_general.json (local only: STS data stays out of git) (185 frequent words, forced to the
    general «Γλώσσα» video). Run tools/sts_pipeline.py --plan research/sts_plan_general.json, then promote_overlay.
    Excluded on purpose (wrong sense): ακμή (acne), πλευρό (rib), συνεκτικός, βάση (needs a Deaf teacher's choice).
 4. STS hand error (~19 deg): not limits; try WiLoR re-tracking of the worst clips (research/flagged_signs.csv).
