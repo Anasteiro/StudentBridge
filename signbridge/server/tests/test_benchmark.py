@@ -71,7 +71,7 @@ def test_a_measurement_adds_up():
     assert r["spoken_s"] == 20.0
     assert 0 <= r["signs_available_pct"] <= 100
     assert abs(r["signs_available_pct"] + r["spelled_pct"] + r["card_pct"] - 100) < 0.4
-    assert r["behind_ratio"] == round(r["signing_s"] / r["spoken_s"], 2)
+    assert abs(r["behind_ratio"] - r["signing_s"] / r["spoken_s"]) <= 0.01   # signing_s is itself rounded to 0.1 s
 
 
 def test_text_with_no_timing_is_estimated_not_invented():

@@ -28,6 +28,11 @@ LICENCES = {
         "commercial": False, "redistribute_derived": "ask the dataset owners",
         "see": "https://github.com/ZhengdiYu/SignAvatars",
     },
+    "spread-the-sign": {
+        "name": "Spread the Sign (Greek videos)", "terms": "no reuse licence: team-internal only",
+        "basis": "recorded in the recordings' 'source' field ('Spread the Sign (team-internal)')",
+        "commercial": False, "redistribute_derived": False, "see": "https://www.spreadthesign.com",
+    },
     "certh-gsl": {
         "name": "CERTH GSL dataset", "terms": None,
         "basis": "inferred from the take folder names; the terms were not checked",
@@ -56,6 +61,8 @@ def provenance_of(pose: dict, file_name: str) -> dict:
         kind = L.fact("recovered-copy", "recorded", "pose file field 'recovered_from'")
     elif src.startswith("dictasign:"):
         kind = L.fact("dictasign-import", "inferred", "source starts with 'dictasign:'")
+    elif src.startswith("Spread the Sign"):
+        kind = L.fact("sts-import", "recorded", "pose file field 'source' = Spread the Sign (team-internal)")
     elif src.startswith("dataset:"):
         kind = L.fact("feeder", "inferred", "source starts with 'dataset:' (written by the feeder)")
     elif src == "webcam":
@@ -70,6 +77,9 @@ def provenance_of(pose: dict, file_name: str) -> dict:
     if "dataset" in pose and "dicta" in str(pose["dataset"]).lower():
         prov["dataset"] = L.fact("SignAvatars / Dicta-Sign", "inferred", "pose file field 'dataset'")
         prov["licence"] = L.fact("signavatars-dictasign", "inferred", "pose file field 'dataset' says non-commercial research")
+    elif src.startswith("Spread the Sign"):
+        prov["dataset"] = L.fact("Spread the Sign", "recorded", "pose file field 'source'")
+        prov["licence"] = L.fact("spread-the-sign", "recorded", "pose file field 'source' says team-internal")
     elif src.startswith("dataset:") and CERTH.search(src):
         prov["dataset"] = L.fact("CERTH GSL dataset", "inferred", "take folder name pattern <domain>_signer<n>_rep<n>")
         prov["licence"] = L.fact("certh-gsl", "inferred", "dataset inferred from folder names; terms not checked")
@@ -101,6 +111,28 @@ def quality_of(pose: dict, typical_spread) -> dict:
         q["doubtful"] = L.fact(bool(doubts), "inferred", "the Phase 1 feeder rule, applied at migration")
         q["doubts"] = doubts
     return q
+
+
+def version_one(signs_dir: Path, file_rel: str, pose: dict, typical, stamp, added_by: str, note: str) -> dict:
+    """Version 1 of a sign = an existing recording, status "unreviewed" (plays; not yet checked by a person)."""
+    frames = pose.get("frames") if isinstance(pose.get("frames"), list) else None
+    v = {"version": 1, "file": file_rel, "sha256": L.sha256_file(Path(signs_dir) / file_rel),
+         "motion_sha256": L.motion_hash(frames) if frames else None,
+         "frames": len(frames) if frames else None, "fps": pose.get("fps"),
+         "status": "unreviewed", "linguistic": "unverified",
+         "provenance": provenance_of(pose, Path(file_rel).name) if file_rel.startswith("poses/")
+         else {"source_kind": L.fact("video-clip", "inferred", "file in clips/")},
+         "quality": quality_of(pose, typical), "added_at": stamp, "added_by": added_by}
+    ev = []
+    if pose.get("hamnosys"):
+        ev.append({"kind": "hamnosys", "note": "form description from the source dictionary; evidence, not proof of meaning"})
+    if pose.get("video"):
+        ev.append({"kind": "source_video", "url": pose["video"]})
+    if pose.get("original_file"):
+        ev.append({"kind": "source_video", "file": pose["original_file"]})
+    if ev:
+        v["evidence"] = ev
+    return v
 
 
 def build(signs_dir, entries, recovery=None) -> dict:
