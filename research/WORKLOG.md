@@ -31,3 +31,9 @@ Environment notes for resuming:
 - T9: already existed (adapter before/after readability + rare_pct); plan overstated the gap.
 - Grammar eval unchanged vs private repo (F1 0.785, tau 0.61); low-tau categories have unreviewed [RULE] references only.
 - No Claude/AI attribution in any changed file or commit (checked).
+- 8764c39 T6a measured worse overall -> SB_LEFT_CONTEXT default 0 (kept as an opt-in experiment, documented).
+- 0b59691 T8 SA1 library-wide: 91.4 % pass; hand shape dominates; research/flagged_signs.csv (197) for human review.
+- Pushed branch `research` to the PRIVATE repo github.com/Anasteiro/StudentBridge-research (public repo untouched).
+- Open next: side-by-side render of worst STS signs vs source video; WiLoR re-tracking of STS hands; finger easing
+  (~4 deg of the STS hand error); run research/avatar (Blender) by hand; Deaf-signer review of flagged signs and of
+  the [RULE] grammar references.
