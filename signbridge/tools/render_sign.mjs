@@ -1,6 +1,9 @@
 // Render a word or sentence on the avatar in a real (headless) browser and save a screenshot every N ms, so a sign
 // can be LOOKED AT before and after a change (owner: "it should not look possessed").
-//   node tools/render_sign.mjs "μπορώ" out_dir [--every 150] [--count 24] [--port 9333]
+//   node tools/render_sign.mjs "μπορώ" out_dir [--every 150] [--count 24] [--port 9333] [--size W,H] [--wall]
+// Frames are EXACTLY --every ms of the page's own clock apart: the browser runs on virtual time, advanced one step per
+// frame, so a slow software renderer cannot skip parts of a sign (it did: a 1 s sign used to fit into 2 of 30 shots
+// taken "every 45 ms"). --wall: the old behaviour, screenshots on the wall clock.
 // Needs SignBridge on 127.0.0.1:8000 and Microsoft Edge or Chrome. Talks to the browser over CDP on 127.0.0.1 only.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -31,8 +34,12 @@ try {
   const page = targets.find((t) => t.type === "page");
   ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r));
-  let id = 0; const wait = new Map();
-  ws.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); } });
+  let id = 0; const wait = new Map(); let budgetDone = null;
+  ws.addEventListener("message", (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); }
+    if (m.method === "Emulation.virtualTimeBudgetExpired" && budgetDone) { budgetDone(); budgetDone = null; }
+  });
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; wait.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   await send("Page.enable");
   await send("Page.navigate", { url: `http://127.0.0.1:8000/embed?play=${encodeURIComponent(text)}` });
@@ -42,11 +49,16 @@ try {
     if (r.result && r.result.result && r.result.result.value) break;
     await sleep(150);
   }
+  const wall = rest.includes("--wall");
+  if (!wall) await send("Emulation.setVirtualTimePolicy", { policy: "pause" });
   for (let k = 0; k < COUNT; k++) {
     const t0 = Date.now();
     const s = await send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(path.join(outDir, `f${String(k).padStart(2, "0")}.png`), Buffer.from(s.result.data, "base64"));
-    await sleep(Math.max(0, EVERY - (Date.now() - t0)));
+    if (wall) { await sleep(Math.max(0, EVERY - (Date.now() - t0))); continue; }
+    const done = new Promise((r) => { budgetDone = r; });
+    await send("Emulation.setVirtualTimePolicy", { policy: "advance", budget: EVERY });
+    await done;                                                     // the page's clock moved exactly EVERY ms
   }
   console.log(`saved ${COUNT} frames every ${EVERY} ms in ${outDir}`);
 } finally {
