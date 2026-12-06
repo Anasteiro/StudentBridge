@@ -7,7 +7,9 @@ if mode == "old":
     os.environ["SB_CLIPPREP"] = "off"
 import catchup as cu
 if mode == "old":
-    cu.CONTEXT_TEMPO, cu.SIGN_SPEED_MAX, cu.MIN_SIGN_MS = 1.0, 99.0, 800
+    cu.SIGN_SPEED_MAX, cu.MIN_SIGN_MS = 99.0, 800
+    _st = cu.sign_timing
+    cu.sign_timing = lambda ms, speed, step, tempo=1.0: _st(ms, speed, step, 1.0)   # old policy: no in-sentence tempo
 sys.argv = ["fast_speech_eval.py", "--srt", vtt]
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):

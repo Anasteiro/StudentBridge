@@ -580,3 +580,28 @@ the avatar's travel between signs (0.3 s, which the old simulation left out alth
 | 260 | 23.4 % → **25.5 %** | 52.8 % → **43.3 %** | 6.1 → 6.1 s | 13.3 → 13.3 s |
 Content words silently dropped: 0.0 % before and after. Not measured yet: whether the trimmed strokes still read as the
 same signs to a Deaf signer (the cut is conservative: never below 0.4 s or 35 % of the active part of a clip).
+
+**Re-measured after the lexicon fix (6 Dec).** The table above ran while 1,131 Spread the Sign signs were not in the
+lexicon and so were never played (fixed by `tools/register_unlisted.py`). With them playing, the same lecture has more
+to sign, so more backlog; the old-vs-new comparison still holds:
+
+| WPM | Signed old → new | Backlog shown as captions old → new | Median delay | Worst delay |
+|---:|---|---|---|---|
+| 140 | 41.1 % → **46.3 %** | 22.5 % → **10.4 %** | 9.5 → **8.4 s** | 15.8 → **14.7 s** |
+| 180 | 30.3 % → **35.9 %** | 40.7 % → **27.7 %** | 7.6 → 7.8 s | 15.1 → 15.4 s |
+| 220 | 25.5 % → **29.0 %** | 47.6 % → **44.2 %** | 6.7 → 6.8 s | 14.2 → 13.1 s |
+| 260 | 23.4 % → **25.5 %** | 57.1 % → **51.1 %** | 6.3 → 6.2 s | 12.0 → 12.5 s |
+
+Above 180 WPM, half the backlog still ends up as captions: the next step is to choose WHICH signs to drop (T5).
+
+## Faces
+
+`research/tools/face_extract.py` (MediaPipe Face Landmarker, 44 ARKit blendshapes per pose frame, `signs/faces/`):
+
+| Source | Signs | Alignment | Face found | Max jawOpen per sign (median / p95) |
+|---|---:|---|---:|---|
+| Spread the Sign | 1,138 | wrist-height correlation, median r 0.94 (p5 0.81); 6 below 0.6 are not used | 100 % | 0.14 / 0.48 |
+| Dicta-Sign | 896 | exact (SignAvatars `total_valid_index`) | 100 % | 0.17 / 0.44 |
+
+Checked by rendering: `ασθενοφόρο` opens to A, then rounds to O, as the signer mouths it. Not measured: whether
+the mouthing reads naturally to a Deaf viewer on this cartoon character.
