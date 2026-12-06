@@ -663,3 +663,8 @@ Left context stays off (`SB_LEFT_CONTEXT`, default 0). Earlier "28 % live word e
 (against the offline captions), so they are disagreement too.
 Lecture-term correction (`wordcheck.correct_terms`): of 97 non-word occurrences in six earlier live K03 runs, 26 are
 mapped to the term the lecturer said and none to a wrong one; tuned on the same words, not yet checked on another lecture.
+Held-out check of the term correction (6 Dec): the same lecture segment degraded four ways (noise at 10 and 5 dB SNR,
+far microphone, echo), replayed live. 15 non-word occurrences (14 distinct), none of them a lecture term
+(«μπράξεις», «αλγόρθι», «δικότερο»…); the correction changed none of them, and the closest wrong candidate scored
+0.43 against the 0.38 threshold. So no false corrections on text it was not tuned on; recall on new terms is still
+unmeasured (it needs another lecture with its own term list).
