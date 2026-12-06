@@ -89,13 +89,44 @@ def syllables(word: str) -> int:
     return max(1, count)
 
 
+# Easy-to-Read features. Easy-to-Read guidelines (Inclusion Europe, "Information for all", 2009; Greek edition by
+# ΕΣΑμεΑ) ask for active verbs instead of passives, verbs instead of abstract nouns, and one idea per sentence without
+# chains of subordinate clauses. Reading research with Deaf readers of a spoken language, for whom it is often a second
+# language, points at the same three structures as the hardest (e.g. passives and relative clauses: Quigley et al.
+# 1977; Berent 1996). Counted by word form, so they are approximate: «γίνεται» counts as mediopassive, «θέση» as an
+# abstract noun. Used only to compare a text with its own adapted version, never as a grade.
+_PASSIVE_END = ("ται", "νται", "θηκε", "θηκαν", "θηκα", "θηκαμε", "θηκατε", "μενος", "μενη", "μενο", "μενοι",
+                "μενες", "μενα", "μενου", "μενης", "μενων", "μενους")
+_NOMINAL_END = ("ση", "σης", "σεις", "σεων", "ξη", "ξης", "ξεις", "ξεων", "ψη", "ψης", "ψεις", "ψεων", "σμος", "σμου",
+                "σμο", "σμοι", "σμων", "σμους", "τητα", "τητας", "τητες", "τητων")
+_SUBORDINATORS = {"οτι", "που", "επειδη", "ενω", "οταν", "αν", "εαν", "ωστε", "καθως", "αφου", "μολονοτι", "παροτι",
+                  "διοτι", "εφοσον", "μολις", "προκειμενου", "οποιος", "οποια", "οποιο", "οποιοι", "οποιες", "οποιου",
+                  "οποιας", "οποιων", "οποιους"}
+_NOMINAL_END = _NOMINAL_END + ("γη", "γης")                          # εφαρμογή, παραγωγή, εισαγωγή
+# compared with norm()ed words, where the final ς is σ
+_PASSIVE_END = tuple(w.replace("ς", "σ") for w in _PASSIVE_END)
+_NOMINAL_END = tuple(w.replace("ς", "σ") for w in _NOMINAL_END)
+_SUBORDINATORS = {w.replace("ς", "σ") for w in _SUBORDINATORS}
+
+
+def easy_read_features(ws: list[str], n_sentences: int) -> dict:
+    f = [norm(w) for w in ws]
+    long_enough = [w for w in f if len(w) >= 5]
+    passive = sum(1 for w in long_enough if w.endswith(_PASSIVE_END))
+    nominal = sum(1 for w in long_enough if w.endswith(_NOMINAL_END))
+    sub = sum(1 for w in f if w in _SUBORDINATORS)
+    n = max(1, len(ws))
+    return {"passive_pct": round(100 * passive / n, 1), "nominal_pct": round(100 * nominal / n, 1),
+            "clauses_per_sentence": round(1 + sub / max(1, n_sentences), 2)}
+
+
 def readability(text: str) -> dict:
-    """Plain, descriptive numbers. Lower = easier for all three."""
+    """Plain, descriptive numbers. Lower = easier for all of them."""
     sents = split_sentences(text)
     ws = words(text)
     if not ws:
         return {"sentences": 0, "words": 0, "words_per_sentence": 0.0, "syllables_per_word": 0.0,
-                "long_words_pct": 0.0}
+                "long_words_pct": 0.0, "passive_pct": 0.0, "nominal_pct": 0.0, "clauses_per_sentence": 0.0}
     syl = [syllables(w) for w in ws]
     return {
         "sentences": len(sents),
@@ -103,6 +134,7 @@ def readability(text: str) -> dict:
         "words_per_sentence": round(len(ws) / max(1, len(sents)), 1),
         "syllables_per_word": round(sum(syl) / len(ws), 2),
         "long_words_pct": round(100 * sum(1 for s in syl if s >= 4) / len(ws), 1),
+        **easy_read_features(ws, len(sents)),
     }
 
 

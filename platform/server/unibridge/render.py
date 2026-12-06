@@ -133,6 +133,9 @@ def _notice(profile: Profile, rep: Report | None) -> str:
     if b.get("words") and a.get("words"):
         numbers = (f"<li>Λέξεις ανά πρόταση: {b['words_per_sentence']} → {a['words_per_sentence']}</li>"
                    f"<li>Σπάνιες λέξεις: {b.get('rare_pct', 0)}% → {a.get('rare_pct', 0)}%</li>")
+        if "passive_pct" in b and "passive_pct" in a:
+            numbers += (f"<li>Παθητικά ρήματα: {b['passive_pct']}% → {a['passive_pct']}%</li>"
+                        f"<li>Προτάσεις μέσα σε κάθε περίοδο: {b['clauses_per_sentence']} → {a['clauses_per_sentence']}</li>")
     kept = f"<li>Κρατήθηκε το πρωτότυπο σε {rep.kept_original} σημεία, επειδή ο έλεγχος ακρίβειας δεν πέρασε</li>" \
         if rep.kept_original else ""
     return f"""<details class="notice">

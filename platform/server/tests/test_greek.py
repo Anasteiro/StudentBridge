@@ -51,3 +51,20 @@ def test_readability_drops_when_sentences_are_shorter():
 def test_greek_ratio():
     assert greek.greek_ratio("Γεια σου κόσμε") == 1.0
     assert greek.greek_ratio("Hello world") == 0.0
+
+
+def test_easy_read_features_passive_nominal_clauses():
+    passive = greek.readability("Η άσκηση λύθηκε από τους φοιτητές. Τα αποτελέσματα παρουσιάζονται στον πίνακα.")
+    active = greek.readability("Οι φοιτητές έλυσαν την άσκηση. Ο πίνακας δείχνει τα αποτελέσματα.")
+    assert passive["passive_pct"] > active["passive_pct"] == 0
+    nominal = greek.readability("Η εφαρμογή της μεθόδου απαιτεί την κατανόηση της διαδικασίας ανάλυσης.")
+    verbal = greek.readability("Για να εφαρμόσεις τη μέθοδο, πρέπει να καταλάβεις πώς αναλύουμε.")
+    assert nominal["nominal_pct"] > verbal["nominal_pct"]
+    nested = greek.readability("Ο αλγόριθμος που είδαμε, ο οποίος τερματίζει όταν η λίστα αδειάσει, είναι γρήγορος.")
+    flat = greek.readability("Είδαμε τον αλγόριθμο. Τερματίζει με άδεια λίστα. Είναι γρήγορος.")
+    assert nested["clauses_per_sentence"] >= 4 and flat["clauses_per_sentence"] == 1
+
+
+def test_easy_read_features_not_fooled_by_short_or_active_words():
+    r = greek.readability("Το παιδί βοηθεί τη μητέρα του και τρώει.")
+    assert r["passive_pct"] == 0 and r["nominal_pct"] == 0

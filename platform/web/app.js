@@ -414,6 +414,11 @@
     if (b.words && a.words) {
       rows.push(["Λέξεις / πρόταση", b.words_per_sentence + " → " + a.words_per_sentence]);
       rows.push(["Σπάνιες λέξεις", (b.rare_pct || 0) + "% → " + (a.rare_pct || 0) + "%"]);
+      if (b.passive_pct != null && a.passive_pct != null) {
+        rows.push(["Παθητικά ρήματα", b.passive_pct + "% → " + a.passive_pct + "%"]);
+        rows.push(["Αφηρημένα ουσιαστικά (-ση, -σμός…)", b.nominal_pct + "% → " + a.nominal_pct + "%"]);
+        rows.push(["Προτάσεις μέσα σε κάθε περίοδο", b.clauses_per_sentence + " → " + a.clauses_per_sentence]);
+      }
     }
     if (r.images_described) rows.push(["Εικόνες με νέα περιγραφή", r.images_described + " (πρόχειρες)"]);
     var readerNames = {
