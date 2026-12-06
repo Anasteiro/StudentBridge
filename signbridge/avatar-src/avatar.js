@@ -661,7 +661,8 @@ export class SignAvatar {
         if (child) dir = pos(child).sub(pos(node));
         else dir = pos(node).sub(pos(node.parent)); // fingertip bone: keep the direction of the segment before it
         if (dir.lengthSq() < 1e-10) continue;
-        bones.push({ name: `${s0}${b}`, node, restQ: node.quaternion.clone(), dir: dir.normalize(), parentRest: node.parent.getWorldQuaternion(new THREE.Quaternion()) });
+        bones.push({ name: `${s0}${b}`, node, restQ: node.quaternion.clone(), dir: dir.normalize(), parentRest: node.parent.getWorldQuaternion(new THREE.Quaternion()),
+                     worldRest: node.getWorldQuaternion(new THREE.Quaternion()) });   // bind pose, for measurements
       }
       out[side] = {
         hand, restQ: hand.quaternion.clone(), basis: handBasis(pos(hand), pos(idx), pos(mid), pos(lit)),
@@ -1186,7 +1187,7 @@ export class SignAvatar {
       const obs = handBasis(pt(h, 0), pt(h, 5), pt(h, 9), pt(h, 17));
       const R = new THREE.Quaternion().setFromRotationMatrix(obs.clone().multiply(rest.basis.clone().transpose()));
       let want = R.clone().multiply(rest.handRest); // desired world rotation of the hand bone
-      want = this.limitWrist(side, rest, want);
+      if (!this.noLimits?.wrist) want = this.limitWrist(side, rest, want);   // noLimits: evaluation switches only
       this.updateTwist(side, rest, want);
       rest.hand.parent.getWorldQuaternion(P);
       rest.hand.quaternion.slerp(P.clone().invert().multiply(want), ease);
@@ -1202,7 +1203,7 @@ export class SignAvatar {
         const delta = new THREE.Quaternion().setFromUnitVectors(cur.normalize(), d);
         let local = P.clone().invert().multiply(delta).multiply(P);
         // human joint ranges here too: tracked points can ask a finger to fold through the palm or bend backwards
-        local = this.flip === -1 ? YFLIP.clone().multiply(limitFinger(YFLIP.clone().multiply(local).multiply(YFLIP), b.name)).multiply(YFLIP)
+        if (!this.noLimits?.finger) local = this.flip === -1 ? YFLIP.clone().multiply(limitFinger(YFLIP.clone().multiply(local).multiply(YFLIP), b.name)).multiply(YFLIP)
                                  : limitFinger(local, b.name);
         b.node.quaternion.slerp(local, ease);
         b.node.updateMatrixWorld(true);

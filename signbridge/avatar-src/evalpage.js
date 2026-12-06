@@ -215,7 +215,8 @@ async function initAvatar(url, size) {
     for (const [b] of CHAIN) {
       const node = hum.getNormalizedBoneNode(`${s0}${b}`);
       const r = avatar.handRest && avatar.handRest[side] && avatar.handRest[side].bones.find((x) => x.name === `${s0}${b}`);
-      if (node && r) restInfo[`${s0}${b}`] = { node, q0: node.getWorldQuaternion(new THREE.Quaternion()), d0: r.dir.clone() };
+      // q0 must be the pose d0 was measured in (bind pose): the avatar no longer stays in it after load()
+      if (node && r) restInfo[`${s0}${b}`] = { node, q0: r.worldRest.clone(), d0: r.dir.clone() };
     }
   }
 }
