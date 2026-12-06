@@ -1,198 +1,198 @@
-id,gloss,source_kind,fidelity_score,handshape_deg,palm_deg,wrist_err,reasons
-g-b8b49f44,ΔΗΛΗΤΗΡΙΑΣΗ,dataset,0.0,7.66,6.2,0.2574,wrist_path_err: 0.257 > 0.25; swap_rate: 0.5 > 0.1
-g-16b152b2,ΓΡΑΜΜΑΤΕΙΑ,dataset,11.96,13.74,4.68,0.365,wrist_path_err: 0.365 > 0.25; body_loc_err: 0.365 > 0.3; both_hands_err: 0.552 > 0.3; swap_rate: 0.25 > 0.1
-lec_opinion,,dataset,26.58,30.15,23.01,0.1731,both_hands_err: 0.64 > 0.3; handshape_deg: 30.2 > 25; worst_finger_deg: 40.1 > 40
-g-f529af41,ΠΟΝΑΩ,dataset,27.21,49.81,10.41,0.0816,handshape_deg: 49.8 > 25; worst_finger_deg: 87.2 > 40
-g-3573ba46,ΚΙΝΗΤΟ,dataset,30.84,46.11,9.76,0.1061,handshape_deg: 46.1 > 25; worst_finger_deg: 82.1 > 40
-g-213ce7ce,ΕΦΟΡΙΑ,dataset,30.96,41.28,29.05,0.1781,handshape_deg: 41.3 > 25; worst_finger_deg: 44.8 > 40; swap_rate: 0.182 > 0.1
-g-d2aaceae,ΠΙΝΩ,dataset,36.02,45.03,1.92,0.026,handshape_deg: 45 > 25; worst_finger_deg: 79.3 > 40
-Panepisthmio,,other,36.18,29.67,52.81,0.27,wrist_path_err: 0.27 > 0.25; palm_orient_deg: 52.8 > 30; handshape_deg: 29.7 > 25
-g-6bc34358,ΜΟΝΟ,dataset,36.22,38.34,7.79,0.1391,handshape_deg: 38.3 > 25; worst_finger_deg: 75.2 > 40
-g-999664a2,ΜΕΛΟΣ,dataset,36.93,40.14,4.77,0.0498,handshape_deg: 40.1 > 25; worst_finger_deg: 79.6 > 40
-g-f1f61084,ΡΩΤΑΕΙ_ΕΜΕΝΑ,dataset,39.19,40.91,19.06,0.115,both_hands_err: 0.36 > 0.3; handshape_deg: 40.9 > 25; worst_finger_deg: 67.3 > 40
-g-31fe8240,ΚΟΚΚΙΝΟ,dataset,39.92,35.37,6.47,0.0632,handshape_deg: 35.4 > 25; worst_finger_deg: 73.6 > 40
-g-28dc33d1,ΕΡΧΕΤΑΙ_ΣΕ_ΜΕΝΑ,dataset,41.43,17.03,15.15,0.1785,both_hands_err: 0.525 > 0.3
-g-a76dbd83,ΥΠΕΡΗΧΟΣ_ΚΟΙΛΙΑ,dataset,44.6,12.97,5.06,0.3916,wrist_path_err: 0.392 > 0.25; body_loc_err: 0.392 > 0.3; both_hands_err: 0.342 > 0.3
-g-90d417d6,ΦΏΚΙΑ,other,44.79,40.99,33.34,0.0666,palm_orient_deg: 33.3 > 30; handshape_deg: 41 > 25; worst_finger_deg: 42.9 > 40
-please,ΠΑΡΑΚΑΛΩ,dataset,45.08,37.76,21.48,0.2442,handshape_deg: 37.8 > 25; worst_finger_deg: 41.8 > 40
-lec_case,,dataset,45.57,35.65,20.71,0.2747,wrist_path_err: 0.275 > 0.25; handshape_deg: 35.7 > 25; worst_finger_deg: 45.1 > 40
-200,200,dataset,46.96,17.92,7.86,0.2306,both_hands_err: 0.459 > 0.3
-g-51398e7a,ΚΑΝΟΝΙΚΑ,dataset,47.42,36.93,42.9,0.1078,palm_orient_deg: 42.9 > 30; handshape_deg: 36.9 > 25; worst_finger_deg: 44.2 > 40
-ds-261,ΑΥΤΙ,dictasign,47.53,36.31,36.41,0.0832,palm_orient_deg: 36.4 > 30; handshape_deg: 36.3 > 25; worst_finger_deg: 50 > 40
-g-45cb7b62,ΜΑΖΙ,dataset,48.84,31.64,9.52,0.0841,handshape_deg: 31.6 > 25; worst_finger_deg: 60.6 > 40
-difficult,ΔΥΣΚΟΛΟ,dataset,49.63,31.38,24.0,0.3187,wrist_path_err: 0.319 > 0.25; body_loc_err: 0.319 > 0.3; handshape_deg: 31.4 > 25
-g-09061fe2,ΦΟΊΝΙΚΑΣ,other,49.84,36.43,27.45,0.0914,handshape_deg: 36.4 > 25
-g-48834f60,ΕΥΘΥΝΗ,dataset,50.14,37.93,22.55,0.0444,handshape_deg: 37.9 > 25; worst_finger_deg: 41 > 40
-g-d8a90b5b,ΓΕΝΝΩ,dataset,50.17,12.08,21.38,0.3589,wrist_path_err: 0.359 > 0.25; body_loc_err: 0.359 > 0.3
-university,ΠΑΝΕΠΙΣΤΗΜΙΟ,dataset,50.94,14.34,21.38,0.2353,both_hands_err: 0.406 > 0.3
-g-75718615,ΡΗΧΌΣ,other,51.67,35.7,22.7,0.0759,handshape_deg: 35.7 > 25
-g-16833021,ΑΔΥΝΑΤΟΣ,dataset,51.92,32.33,37.41,0.1232,palm_orient_deg: 37.4 > 30; handshape_deg: 32.3 > 25
-year,ΧΡΟΝΙΑ,dataset,51.95,17.11,13.66,0.3297,wrist_path_err: 0.33 > 0.25; body_loc_err: 0.33 > 0.3
-g-d8349c9c,ΠΑΡΕΛΘΟΝ_ΠΡΟΣΦΑΤΟ,dataset,52.38,35.04,15.33,0.0328,handshape_deg: 35 > 25; worst_finger_deg: 54.7 > 40
-g-14de48b5,ΚΑΘΡΈΦΤΗΣ ΓΙΑ ΠΊΣΩ ΟΡΑΤΌΤΗΤΑ,other,52.4,35.47,22.1,0.0683,handshape_deg: 35.5 > 25
-g-e04c359e,ΣΚΆΠΤΩ,other,52.51,33.92,27.57,0.1053,handshape_deg: 33.9 > 25
-lec_application,,dataset,52.85,19.6,14.42,0.2831,wrist_path_err: 0.283 > 0.25; both_hands_err: 0.337 > 0.3; swap_rate: 0.104 > 0.1
-g-2d6cbd3a,ΤΕΛΗ_ΚΥΚΛΟΦΟΡΙΑΣ,dataset,53.13,16.55,10.99,0.1267,both_hands_err: 0.414 > 0.3
-g-dc6f4238,ΕΥΘΎΣ,other,53.48,33.67,26.98,0.0829,handshape_deg: 33.7 > 25
-g-66ec6e50,ΑΎΞΗΣΗ,other,53.7,33.78,26.62,0.0695,handshape_deg: 33.8 > 25
-lecture,ΔΙΑΛΕΞΗ,dataset,53.77,16.93,11.28,0.306,wrist_path_err: 0.306 > 0.25; body_loc_err: 0.306 > 0.3; both_hands_err: 0.358 > 0.3
-g-1de2a3be,ΝΙΩΘΩ,dataset,53.79,29.06,14.24,0.2951,wrist_path_err: 0.295 > 0.25; handshape_deg: 29.1 > 25
-g-1d8a6063,ΑΝΑΚΟΥΦΊΖΩ,other,53.99,33.34,26.2,0.0789,handshape_deg: 33.3 > 25
-g-790b9601,ΤΟΥΛΊΠΑ,other,54.03,33.39,26.44,0.064,handshape_deg: 33.4 > 25
-g-fba0d6d6,ΕΝΟΧΛΩ_ΕΣΕΝΑ,dataset,54.05,30.29,17.84,0.2143,handshape_deg: 30.3 > 25
-g-9a4dc187,ΜΙΚΡΌ ΚΎΤΤΑΡΟ,other,54.09,32.91,28.71,0.0775,handshape_deg: 32.9 > 25
-g-92170f26,ΑΠΟΛΎΤΩΣ,other,54.72,33.28,18.94,0.0867,handshape_deg: 33.3 > 25
-g-6e7fce39,ΤΑΥΤΟΤΗΤΑ,dataset,54.93,31.75,16.44,0.1004,handshape_deg: 31.8 > 25; worst_finger_deg: 49.1 > 40
-g-e40dd6a8,ΕΠΙΦΆΝΕΙΑ,other,55.08,32.41,25.41,0.0892,handshape_deg: 32.4 > 25
-g-c3e567c2,ΑΠΟΛΑΥΣΤΙΚΌΣ,other,55.6,31.5,29.48,0.0922,handshape_deg: 31.5 > 25
-g-55e9e12b,ΑΠΛΆ,other,55.62,32.64,26.39,0.061,handshape_deg: 32.6 > 25
-lec_prefer,,dataset,55.94,29.18,22.66,0.1083,handshape_deg: 29.2 > 25
-g-56e442c7,ΕΠΙΜΈΛΕΙΑ,other,56.23,32.8,21.96,0.0564,handshape_deg: 32.8 > 25
-g-c6b1f883,ΥΠΗΡΈΤΗΣ,other,56.27,31.67,27.76,0.0722,handshape_deg: 31.7 > 25
-g-16c87c97,ΤΑΞΙΔΙ,dataset,56.47,32.18,10.91,0.044,handshape_deg: 32.2 > 25; worst_finger_deg: 48.2 > 40
-lec_fast,,dataset,56.52,28.37,17.35,0.1892,handshape_deg: 28.4 > 25
-g-606708de,ΔΙΑΘΈΣΙΜΟΣ,other,56.55,30.0,30.65,0.1103,palm_orient_deg: 30.7 > 30; handshape_deg: 30 > 25
-g-1b011469,ΣΤΕΛΝΩ_ΜΗΝΥΜΑ_ΕΣΕΝΑ,dataset,56.62,28.32,11.64,0.1639,handshape_deg: 28.3 > 25; worst_finger_deg: 45.2 > 40
-g-436e3e09,ΙΔΑΝΙΚΌΣ,other,56.78,31.4,20.01,0.0602,handshape_deg: 31.4 > 25
-g-07a1a954,ΆΔΙΚΟΣ,other,57.12,21.01,31.16,0.1961,palm_orient_deg: 31.2 > 30
-g-c464b238,ΒΙΆΖΩ,other,57.52,30.0,19.78,0.101,handshape_deg: 30 > 25
-g-f7c2d1f6,ΧΤΎΠΗΜΑ,other,57.57,30.58,22.74,0.0888,handshape_deg: 30.6 > 25
-g-d1f2744b,ΕΠΙΜΕΛΉΣ,other,57.61,31.01,22.45,0.0724,handshape_deg: 31 > 25
-g-9ac15dcf,ΚΡΥΦΉ ΜΝΉΜΗ,other,57.7,29.39,27.01,0.1035,handshape_deg: 29.4 > 25
-g-14f2aadc,ΆΤΟΜΟ,other,57.81,30.52,21.33,0.0678,handshape_deg: 30.5 > 25
-g-0611143f,ΤΑΧΎΜΕΤΡΟ,other,57.92,29.96,22.47,0.0842,handshape_deg: 30 > 25
-g-85b04959,ΥΠΟΤΑΓΉ,other,57.95,30.52,23.75,0.0775,handshape_deg: 30.5 > 25
-g-cb231515,ΕΓΓΎΤΗΤΑ,other,58.2,29.69,24.15,0.083,handshape_deg: 29.7 > 25
-g-3ad2508c,ΆΝΟΔΟΣ,other,58.26,29.14,23.59,0.1037,handshape_deg: 29.1 > 25
-ds-593,ΕΙΔΟΠΟΙΩ,dictasign,58.33,28.88,24.29,0.0789,handshape_deg: 28.9 > 25; worst_finger_deg: 41.5 > 40
-g-7c90ba4d,ΑΡΙΘΜΗΤΙΚΆ ΔΕΔΟΜΈΝΑ,other,58.53,30.49,17.12,0.0733,handshape_deg: 30.5 > 25
-g-b71baa97,ΣΥΣΤΟΛΉ,other,58.56,29.35,20.5,0.0892,handshape_deg: 29.3 > 25
-g-4ec206c7,ΕΚΕΙ,dataset,58.63,9.22,7.12,0.1487,both_hands_err: 0.373 > 0.3
-g-8881dee6,ΧΑΜΗΛΌΣ,other,58.67,30.31,23.95,0.0577,handshape_deg: 30.3 > 25
-g-dd866a1f,ΜΩΡΟ,dataset,58.75,10.16,7.63,0.2927,wrist_path_err: 0.293 > 0.25
-lec_try,,dataset,58.82,18.76,13.19,0.2713,wrist_path_err: 0.271 > 0.25
-g-26f06207,ΕΤΟΙΜΟ,dataset,58.86,28.33,25.64,0.1268,handshape_deg: 28.3 > 25
-g-19d9cfe3,ΚΕΠΑ,dataset,58.87,15.91,7.74,0.0866,both_hands_err: 0.371 > 0.3
-g-f7aa1788,ΒΕΛΤΙΣΤΟΠΟΊΗΣΗ,other,58.92,29.35,23.65,0.0831,handshape_deg: 29.3 > 25
-g-4caefb4f,ΚΩΦΟΣ,dataset,58.98,24.29,19.46,0.1067,both_hands_err: 0.328 > 0.3
-g-974131c7,ΚΑΤΑΡΡΈΩ,other,59.01,30.15,18.64,0.0611,handshape_deg: 30.1 > 25
-g-b2715533,ΚΟΝΤΟ,dataset,59.18,29.02,21.82,0.0849,handshape_deg: 29 > 25
-g-17e37bcc,ΥΠΑΚΟΎΩ,other,59.59,29.48,17.86,0.0811,handshape_deg: 29.5 > 25
-g-3765df64,ΠΡΙΌΝΙ,other,59.7,28.94,21.04,0.0821,handshape_deg: 28.9 > 25
-g-8c6d3bb9,ΓΕΝΙΚΌ ΠΛΑΊΣΙΟ,other,59.71,27.86,26.24,0.1003,handshape_deg: 27.9 > 25
-g-4c005d64,ΑΝΆΠΟΔΑ,other,59.73,28.36,22.79,0.0785,handshape_deg: 28.4 > 25
-g-bf690829,ΑΠΌΨΕ,other,59.76,28.16,24.47,0.0911,handshape_deg: 28.2 > 25
-continue,ΣΥΝΕΧΙΖΩ,dataset,59.8,28.01,26.74,0.0942,handshape_deg: 28 > 25
-g-86f380f3,ΣΥΝΤΗΡΗΤΙΚΌΣ,other,59.95,29.5,20.21,0.063,handshape_deg: 29.5 > 25
-g-f2f19d58,ΖΗΛΙΆΡΗΣ,other,59.99,29.53,18.29,0.0619,handshape_deg: 29.5 > 25
-g-c24e7f3d,Π.Χ,other,60.09,28.05,22.51,0.0905,handshape_deg: 28 > 25
-letter-rho,,letter,60.29,28.89,18.13,0.0163,handshape_deg: 28.9 > 25; worst_finger_deg: 46 > 40
-can,ΜΠΟΡΩ,dataset,60.37,23.3,32.93,0.089,palm_orient_deg: 32.9 > 30
-g-8a8b00ee,ΓΕΝΙΚΈΣ ΕΚΛΟΓΈΣ,other,60.52,27.58,24.83,0.0971,handshape_deg: 27.6 > 25
-g-803c7eb0,ΣΤΥΛΟ,dataset,60.54,27.29,22.25,0.1074,handshape_deg: 27.3 > 25
-g-4d3a8dd1,ΕΚΣΚΑΦΈΑΣ,other,60.61,27.91,24.62,0.0859,handshape_deg: 27.9 > 25
-g-0f3be7f8,ΠΑΡΑΘΈΤΩ,other,60.73,28.81,19.82,0.062,handshape_deg: 28.8 > 25
-lec_more,,dataset,60.82,18.42,16.56,0.2614,wrist_path_err: 0.261 > 0.25
-different,ΔΙΑΦΟΡΕΤΙΚΟ,dataset,60.84,26.67,18.8,0.1671,handshape_deg: 26.7 > 25
-g-095f7392,ΑΠΟΓΡΑΦΗ,dataset,60.85,14.58,6.79,0.0853,both_hands_err: 0.354 > 0.3
-g-a2f1d520,ΠΡΟΧΩΡΗΜΈΝΟΣ,other,60.92,27.24,22.2,0.1009,handshape_deg: 27.2 > 25
-g-cc24e6eb,ΕΘΙΣΜΈΝΟΣ,other,60.92,28.3,21.67,0.0663,handshape_deg: 28.3 > 25
-g-b972bf5e,ΤΎΠΟΣ,other,61.02,28.66,17.26,0.0567,handshape_deg: 28.7 > 25
-g-723f4a8b,ΈΜΦΥΤΟΣ,other,61.11,27.24,21.71,0.0944,handshape_deg: 27.2 > 25
-g-ccaf9a19,ΑΠΟΣΎΝΘΕΣΗ,other,61.11,27.55,23.07,0.0878,handshape_deg: 27.5 > 25
-g-b9644e1c,ΔΕΚΑΕΞΑΔΙΚΌ,other,61.2,27.9,17.51,0.0856,handshape_deg: 27.9 > 25
-g-7e2d5615,Μ.Χ,other,61.44,27.5,19.08,0.0869,handshape_deg: 27.5 > 25
-g-2c601052,ΑΠΟΧΉ,other,61.48,28.4,21.96,0.0533,handshape_deg: 28.4 > 25
-sts-hotmail,HOTMAIL,other,61.49,28.27,19.0,0.0354,handshape_deg: 28.3 > 25
-g-d02901b2,ΕΓΧΕΊΡΗΣΗ,other,61.5,25.67,21.01,0.0948,handshape_deg: 25.7 > 25
-g-5139b76d,ΔΗΜΟΣΙΟΓΡΑΦΊΑ,other,61.51,27.9,16.84,0.0748,handshape_deg: 27.9 > 25
-g-5eb1a161,ΥΠΝΆΚΟΣ,other,61.51,27.32,20.64,0.0958,handshape_deg: 27.3 > 25
-g-ba6754f3,ΤΡΑΥΜΑΤΙΣΜΌΣ,other,61.55,26.92,23.99,0.0865,handshape_deg: 26.9 > 25
-example,ΠΑΡΑΔΕΙΓΜΑ,other,61.64,28.26,18.29,0.0659,handshape_deg: 28.3 > 25
-g-d0cce6e8,ΑΓΟΡΑΦΟΒΊΑ,other,61.67,27.0,18.24,0.0845,handshape_deg: 27 > 25
-g-0c4e238a,ΊΝΤΣΑ,other,61.74,27.36,17.51,0.0685,handshape_deg: 27.4 > 25
-g-e1104ddc,ΣΥΣΚΕΥΉ ΕΙΣΌΔΟΥ,other,61.76,27.67,21.82,0.0602,handshape_deg: 27.7 > 25
-g-97aa0477,ΥΠΗΡΕΣΊΑ,other,61.82,27.12,20.09,0.0861,handshape_deg: 27.1 > 25
-g-aabdb1c0,ΒΕΛΤΙΏΝΩ,other,61.92,26.65,24.66,0.0748,handshape_deg: 26.6 > 25
-g-fa98a27e,ΔΊΠΛΑ,other,61.92,27.31,17.47,0.0817,handshape_deg: 27.3 > 25
-g-701e19d5,ΣΩΛΉΝΑΣ ΝΕΡΟΎ,other,61.95,27.35,23.15,0.0753,handshape_deg: 27.3 > 25
-g-4d4f2379,ΔΕΠΥ,other,62.1,27.6,16.49,0.0553,handshape_deg: 27.6 > 25
-g-e2993377,ΚΑΤΑΦΎΓΙΟ,other,62.18,27.09,19.93,0.0787,handshape_deg: 27.1 > 25
-time,ΧΡΟΝΟΣ,dataset,62.23,9.55,8.8,0.2554,wrist_path_err: 0.255 > 0.25
-g-21dd9f19,ΆΨΟΓΟΣ,other,62.24,26.89,18.69,0.075,handshape_deg: 26.9 > 25
-g-6deded62,ΧΕΙΜΈΡΙΑ ΝΆΡΚΗ,other,62.25,27.1,19.73,0.0825,handshape_deg: 27.1 > 25
-g-02ff2b96,ΑΠΑΓΟΡΕΥΜΈΝΟΣ,other,62.29,26.89,25.68,0.0637,handshape_deg: 26.9 > 25
-g-521e9f1b,ΓΕΡΆΜΑΤΑ,other,62.29,27.01,14.38,0.0736,handshape_deg: 27 > 25
-little,ΛΙΓΟ,dataset,62.44,20.79,5.53,0.1255,both_hands_err: 0.311 > 0.3
-g-e8f0a730,ΖΗΛΕΎΩ,other,62.45,28.1,15.61,0.044,handshape_deg: 28.1 > 25
-g-d69a774f,ΠΑΛΙΟ,dataset,62.46,6.32,8.37,0.0673,both_hands_err: 0.36 > 0.3
-lec_interesting,,dataset,62.64,15.14,11.19,0.2525,wrist_path_err: 0.253 > 0.25
-g-cf0bcf40,ΤΕΧΝΗΤΌΣ,other,62.67,27.13,15.29,0.0668,handshape_deg: 27.1 > 25
-g-14d1fc87,ΚΛΗΡΟΝΟΜΙΚΌΣ,other,62.68,26.56,22.24,0.0788,handshape_deg: 26.6 > 25
-g-974794ba,ΑΝΏΤΑΤΟΣ,other,62.72,26.97,21.16,0.0626,handshape_deg: 27 > 25
-g-77ace2ec,ΣΥΝΗΘΙΣΜΈΝΟΣ,other,62.84,27.32,12.3,0.049,handshape_deg: 27.3 > 25
-g-a657e409,ΝΥΚΤΟΦÓΒΙΑ,other,62.89,26.14,24.17,0.0737,handshape_deg: 26.1 > 25
-g-ebec5482,ΣΦΡΑΓΙΔΑ,dataset,62.91,26.24,12.26,0.092,handshape_deg: 26.2 > 25
-g-5a26c4d6,ΔΗΜΌΣΙΟ ΚΤΊΡΙΟ,other,63.13,26.28,19.48,0.0864,handshape_deg: 26.3 > 25
-g-e5d056ce,ΟΚ,dataset,63.13,11.12,9.88,0.0892,both_hands_err: 0.335 > 0.3
-g-faadc63b,ΔΥΣΜΟΡΦΊΑ,other,63.14,27.08,19.9,0.0469,handshape_deg: 27.1 > 25
-g-4aeb5382,ΡΥΘΜΙΖΌΜΕΝΗ ΠΛΆΤΗ ΚΑΘΊΣΜΑΤΟΣ,other,63.16,27.34,19.14,0.047,handshape_deg: 27.3 > 25
-g-32984950,ΔΥΣΑΝΆΓΝΩΣΤΟΣ,other,63.21,26.49,20.47,0.0652,handshape_deg: 26.5 > 25
-g-001966a9,ΥΠΟΧΩΡΗΤΙΚΌΣ,other,63.26,26.36,24.13,0.0659,handshape_deg: 26.4 > 25
-g-e3434265,ΨΕΥΔΑΊΣΘΗΣΗ,other,63.28,26.6,17.72,0.0816,handshape_deg: 26.6 > 25
-g-83087745,ΠΛΗΚΤΡΟΛΟΓΏ,other,63.32,27.06,20.34,0.0504,handshape_deg: 27.1 > 25
-g-fb2c25ac,ΓΝΉΣΙΟΣ,other,63.32,25.18,19.29,0.1046,handshape_deg: 25.2 > 25
-ds-480,ΝΟΜΟΣ,dictasign,63.39,27.62,16.92,0.038,handshape_deg: 27.6 > 25
-g-d0fc3332,ΗΡΕΜΙΣΤΙΚΌ,other,63.42,26.46,22.01,0.0663,handshape_deg: 26.5 > 25
-g-21046563,ΓΎΨΟΣ,other,63.45,26.02,20.56,0.0729,handshape_deg: 26 > 25
-g-2d3ac17f,ΠΗΔΆΩ,other,63.45,26.39,16.33,0.0793,handshape_deg: 26.4 > 25
-g-3d423672,ΣΥΝΕΤΌΣ,other,63.47,25.44,19.59,0.1003,handshape_deg: 25.4 > 25
-g-41101b9d,ΔΙΑΛΟΓΙΣΜΌΣ,other,63.49,26.45,25.83,0.0532,handshape_deg: 26.4 > 25
-g-7a0a63bb,ΕΠΊΠΕΔΟ,other,63.58,26.69,16.11,0.0617,handshape_deg: 26.7 > 25
-g-b96a5914,ΟΙΚΊΑ,other,63.58,25.22,17.7,0.1012,handshape_deg: 25.2 > 25
-g-6791049f,ΘΆΒΩ,other,63.7,25.5,23.17,0.082,handshape_deg: 25.5 > 25
-g-33ec8b3c,ΗΛΕΚΤΡΟΝΙΚΌ ΠΕΡΙΟΔΙΚΌ,other,63.75,26.59,14.59,0.0657,handshape_deg: 26.6 > 25
-g-896b6693,ΆΣΘΜΑ,other,63.75,26.44,18.34,0.0535,handshape_deg: 26.4 > 25
-g-5088ba60,ΝΟΙΚΙΆΖΩ,other,63.79,25.09,18.2,0.104,handshape_deg: 25.1 > 25
-g-49196baf,ΕΥΤΥΧΊΑ,other,63.83,26.29,21.93,0.0547,handshape_deg: 26.3 > 25
-g-8ccc50bd,ΚΎΠΕΛΛΟ ΜΕ ΔΕΊΓΜΑ,other,63.86,25.7,23.52,0.0692,handshape_deg: 25.7 > 25
-g-03280a80,ΑΝΑΓΝΩΣΙΜΌΤΗΤΑ,other,63.9,26.44,17.81,0.0521,handshape_deg: 26.4 > 25
-g-85363f5a,ΙΚΕΤΕΎΩ,other,63.93,25.81,17.86,0.0782,handshape_deg: 25.8 > 25
-g-d8808b6a,ΚΥΒΙΚΑ,dataset,63.99,25.47,7.49,0.0979,handshape_deg: 25.5 > 25
-g-5d3d1b80,ΣΥΜΜΕΤΕΧΩ,dataset,64.0,26.67,8.32,0.0643,handshape_deg: 26.7 > 25
-g-7f25e010,ΕΚΚΙΝΏ Η/Υ,other,64.04,25.89,18.05,0.0737,handshape_deg: 25.9 > 25
-g-a09c5331,ΣΥΣΚΕΥΉ ΜΝΉΜΗΣ,other,64.14,25.22,20.86,0.0883,handshape_deg: 25.2 > 25
-sts-5000,5000,other,64.22,26.17,18.98,0.0555,handshape_deg: 26.2 > 25
-g-4bda09b4,ΑΠΟΛΑΜΒΆΝΩ,other,64.24,25.86,22.1,0.0614,handshape_deg: 25.9 > 25
-g-863a2b8b,ΙΣΤΟΣΕΛΙΔΑ,dataset,64.3,12.21,8.74,0.1004,both_hands_err: 0.313 > 0.3
-g-1679a0fd,ΑΚΕΡΑΙΌΤΗΤΑ,other,64.33,25.57,20.88,0.0732,handshape_deg: 25.6 > 25
-g-572911f7,ΑΠΟΚΛΕΙΣΤΙΚΌΣ,other,64.35,25.36,20.19,0.0755,handshape_deg: 25.4 > 25
-g-faa5beba,ΖΑΡΚΆΔΙ,other,64.36,25.07,19.96,0.0903,handshape_deg: 25.1 > 25
-g-5d8a43e0,ΠΕΖΟΔΡΌΜΙΟ,other,64.37,25.88,19.38,0.062,handshape_deg: 25.9 > 25
-g-c803e18f,ΟΔΟΝΤΟΓΛΥΦΊΔΑ,other,64.38,25.56,16.71,0.0519,handshape_deg: 25.6 > 25
-g-6b2901ab,ΠΡΌΒΑΤΟ,other,64.4,25.44,15.59,0.0785,handshape_deg: 25.4 > 25
-g-56838126,ΑΠΡΌΣΜΕΝΑ,other,64.48,25.81,13.97,0.0664,handshape_deg: 25.8 > 25
-g-ca8dfa8a,ΚΟΙΛΙΑ,dataset,64.52,2.28,1.37,0.2755,wrist_path_err: 0.276 > 0.25
-g-e1769281,ΣΥΝΤΉΡΗΣΗ ΞΎΛΟΥ,other,64.58,25.48,16.56,0.075,handshape_deg: 25.5 > 25
-g-df42eb3d,ΑΝΏΤΕΡΗ ΔΕΥΤΕΡΟΒΆΘΜΙΑ ΕΚΠΑΊΔΕΥΣΗ ΓΙΑ ΜΑΘΗΤΈΣ ΜΕ ΜΑΘΗΣΙΑΚΈΣ ΔΥΣΚΟΛΊΕΣ,other,64.63,25.66,15.5,0.0692,handshape_deg: 25.7 > 25
-g-07ba9732,ΑΡΓΟΠΟΡΗΜΈΝΟΣ,other,64.72,25.66,15.39,0.0627,handshape_deg: 25.7 > 25
-g-bd803a55,ΧΩΡΙΣΤΆ,other,64.74,25.02,18.7,0.0863,handshape_deg: 25 > 25
-g-aa25e190,ΣΥΣΚΕΥΉ ΕΞΌΔΟΥ,other,64.79,25.38,20.01,0.0645,handshape_deg: 25.4 > 25
-g-e7a07fdf,ΠΡΟΣΤΑΤΕΥΤΙΚΉ ΜΆΣΚΑ,other,64.81,25.01,19.72,0.0772,handshape_deg: 25 > 25
-g-8f9c4bac,ΔΙΑΝΟΟΎΜΕΝΟΣ,other,64.82,25.55,19.27,0.0448,handshape_deg: 25.6 > 25
-sts-byte,BYTE,other,64.82,25.25,17.31,0.0611,handshape_deg: 25.2 > 25
-g-4447986f,ΠΙΑ,other,65.01,25.22,17.8,0.0556,handshape_deg: 25.2 > 25
-g-8749af22,ΒΙΒΛΙΟΛΟΓΊΑ,other,65.03,25.24,20.2,0.0701,handshape_deg: 25.2 > 25
-g-fca5708d,ΑΝΑΚΟΎΦΙΣΗ,other,65.07,25.57,18.95,0.0575,handshape_deg: 25.6 > 25
-g-5409b595,ΠΟΙΌΤΗΤΑ,other,65.18,25.75,15.11,0.0617,handshape_deg: 25.8 > 25
-g-327e2dae,ΧΑΝΤΆΚΙ,other,65.21,25.06,17.04,0.0704,handshape_deg: 25.1 > 25
-g-493e99fa,ΕΡΩΤΗΜΑΤΟΛΌΓΙΟ,other,65.21,25.54,15.53,0.0596,handshape_deg: 25.5 > 25
-g-d6289b44,ΑΝΑΊΣΘΗΤΟΣ,other,65.41,25.4,17.23,0.0531,handshape_deg: 25.4 > 25
-g-f4b072fa,ΧΑΡΑΚΤΗΡΙΣΤΙΚΌ,other,65.46,25.01,12.52,0.0762,handshape_deg: 25 > 25
-g-e12b3615,ΖΑΛΙΖΟΜΑΙ,dataset,65.51,23.16,10.82,0.0362,worst_finger_deg: 40.5 > 40
-g-101ed498,ΣΥΝΑΡΠΑΣΤΙΚΌΣ,other,65.6,25.22,14.82,0.0623,handshape_deg: 25.2 > 25
-sts-70000,70000,other,65.66,25.64,15.6,0.045,handshape_deg: 25.6 > 25
-sts-700000,700000,other,65.76,25.56,15.34,0.0456,handshape_deg: 25.6 > 25
-g-b179911e,ΒΙΒΛΙΟΘΕΡΑΠΕΊΑ,other,65.86,25.16,18.58,0.0429,handshape_deg: 25.2 > 25
-g-eea85247,ΗΜΕΡΑ_ΤΡΕΙΣ,dataset,66.17,16.66,6.52,0.0399,worst_finger_deg: 41.5 > 40
-understand,ΚΑΤΑΛΑΒΑΙΝΩ,dataset,66.38,20.6,4.26,0.0238,worst_finger_deg: 41.4 > 40
+id,gloss,source_kind,fidelity_score,handshape_deg,palm_deg,wrist_err,reasons,uses_in_sample_lectures
+g-55e9e12b,ΑΠΛΆ,other,55.62,32.64,26.39,0.061,handshape_deg: 32.6 > 25,42
+lecture,ΔΙΑΛΕΞΗ,dataset,53.77,16.93,11.28,0.306,wrist_path_err: 0.306 > 0.25; body_loc_err: 0.306 > 0.3; both_hands_err: 0.358 > 0.3,1
+lec_more,,dataset,60.82,18.42,16.56,0.2614,wrist_path_err: 0.261 > 0.25,1
+example,ΠΑΡΑΔΕΙΓΜΑ,other,61.64,28.26,18.29,0.0659,handshape_deg: 28.3 > 25,1
+g-fa98a27e,ΔΊΠΛΑ,other,61.92,27.31,17.47,0.0817,handshape_deg: 27.3 > 25,1
+g-b8b49f44,ΔΗΛΗΤΗΡΙΑΣΗ,dataset,0.0,7.66,6.2,0.2574,wrist_path_err: 0.257 > 0.25; swap_rate: 0.5 > 0.1,0
+g-16b152b2,ΓΡΑΜΜΑΤΕΙΑ,dataset,11.96,13.74,4.68,0.365,wrist_path_err: 0.365 > 0.25; body_loc_err: 0.365 > 0.3; both_hands_err: 0.552 > 0.3; swap_rate: 0.25 > 0.1,0
+lec_opinion,,dataset,26.58,30.15,23.01,0.1731,both_hands_err: 0.64 > 0.3; handshape_deg: 30.2 > 25; worst_finger_deg: 40.1 > 40,0
+g-f529af41,ΠΟΝΑΩ,dataset,27.21,49.81,10.41,0.0816,handshape_deg: 49.8 > 25; worst_finger_deg: 87.2 > 40,0
+g-3573ba46,ΚΙΝΗΤΟ,dataset,30.84,46.11,9.76,0.1061,handshape_deg: 46.1 > 25; worst_finger_deg: 82.1 > 40,0
+g-213ce7ce,ΕΦΟΡΙΑ,dataset,30.96,41.28,29.05,0.1781,handshape_deg: 41.3 > 25; worst_finger_deg: 44.8 > 40; swap_rate: 0.182 > 0.1,0
+g-d2aaceae,ΠΙΝΩ,dataset,36.02,45.03,1.92,0.026,handshape_deg: 45 > 25; worst_finger_deg: 79.3 > 40,0
+Panepisthmio,,other,36.18,29.67,52.81,0.27,wrist_path_err: 0.27 > 0.25; palm_orient_deg: 52.8 > 30; handshape_deg: 29.7 > 25,0
+g-6bc34358,ΜΟΝΟ,dataset,36.22,38.34,7.79,0.1391,handshape_deg: 38.3 > 25; worst_finger_deg: 75.2 > 40,0
+g-999664a2,ΜΕΛΟΣ,dataset,36.93,40.14,4.77,0.0498,handshape_deg: 40.1 > 25; worst_finger_deg: 79.6 > 40,0
+g-f1f61084,ΡΩΤΑΕΙ_ΕΜΕΝΑ,dataset,39.19,40.91,19.06,0.115,both_hands_err: 0.36 > 0.3; handshape_deg: 40.9 > 25; worst_finger_deg: 67.3 > 40,0
+g-31fe8240,ΚΟΚΚΙΝΟ,dataset,39.92,35.37,6.47,0.0632,handshape_deg: 35.4 > 25; worst_finger_deg: 73.6 > 40,0
+g-28dc33d1,ΕΡΧΕΤΑΙ_ΣΕ_ΜΕΝΑ,dataset,41.43,17.03,15.15,0.1785,both_hands_err: 0.525 > 0.3,0
+g-a76dbd83,ΥΠΕΡΗΧΟΣ_ΚΟΙΛΙΑ,dataset,44.6,12.97,5.06,0.3916,wrist_path_err: 0.392 > 0.25; body_loc_err: 0.392 > 0.3; both_hands_err: 0.342 > 0.3,0
+g-90d417d6,ΦΏΚΙΑ,other,44.79,40.99,33.34,0.0666,palm_orient_deg: 33.3 > 30; handshape_deg: 41 > 25; worst_finger_deg: 42.9 > 40,0
+please,ΠΑΡΑΚΑΛΩ,dataset,45.08,37.76,21.48,0.2442,handshape_deg: 37.8 > 25; worst_finger_deg: 41.8 > 40,0
+lec_case,,dataset,45.57,35.65,20.71,0.2747,wrist_path_err: 0.275 > 0.25; handshape_deg: 35.7 > 25; worst_finger_deg: 45.1 > 40,0
+200,200,dataset,46.96,17.92,7.86,0.2306,both_hands_err: 0.459 > 0.3,0
+g-51398e7a,ΚΑΝΟΝΙΚΑ,dataset,47.42,36.93,42.9,0.1078,palm_orient_deg: 42.9 > 30; handshape_deg: 36.9 > 25; worst_finger_deg: 44.2 > 40,0
+ds-261,ΑΥΤΙ,dictasign,47.53,36.31,36.41,0.0832,palm_orient_deg: 36.4 > 30; handshape_deg: 36.3 > 25; worst_finger_deg: 50 > 40,0
+g-45cb7b62,ΜΑΖΙ,dataset,48.84,31.64,9.52,0.0841,handshape_deg: 31.6 > 25; worst_finger_deg: 60.6 > 40,0
+difficult,ΔΥΣΚΟΛΟ,dataset,49.63,31.38,24.0,0.3187,wrist_path_err: 0.319 > 0.25; body_loc_err: 0.319 > 0.3; handshape_deg: 31.4 > 25,0
+g-09061fe2,ΦΟΊΝΙΚΑΣ,other,49.84,36.43,27.45,0.0914,handshape_deg: 36.4 > 25,0
+g-48834f60,ΕΥΘΥΝΗ,dataset,50.14,37.93,22.55,0.0444,handshape_deg: 37.9 > 25; worst_finger_deg: 41 > 40,0
+g-d8a90b5b,ΓΕΝΝΩ,dataset,50.17,12.08,21.38,0.3589,wrist_path_err: 0.359 > 0.25; body_loc_err: 0.359 > 0.3,0
+university,ΠΑΝΕΠΙΣΤΗΜΙΟ,dataset,50.94,14.34,21.38,0.2353,both_hands_err: 0.406 > 0.3,0
+g-75718615,ΡΗΧΌΣ,other,51.67,35.7,22.7,0.0759,handshape_deg: 35.7 > 25,0
+g-16833021,ΑΔΥΝΑΤΟΣ,dataset,51.92,32.33,37.41,0.1232,palm_orient_deg: 37.4 > 30; handshape_deg: 32.3 > 25,0
+year,ΧΡΟΝΙΑ,dataset,51.95,17.11,13.66,0.3297,wrist_path_err: 0.33 > 0.25; body_loc_err: 0.33 > 0.3,0
+g-d8349c9c,ΠΑΡΕΛΘΟΝ_ΠΡΟΣΦΑΤΟ,dataset,52.38,35.04,15.33,0.0328,handshape_deg: 35 > 25; worst_finger_deg: 54.7 > 40,0
+g-14de48b5,ΚΑΘΡΈΦΤΗΣ ΓΙΑ ΠΊΣΩ ΟΡΑΤΌΤΗΤΑ,other,52.4,35.47,22.1,0.0683,handshape_deg: 35.5 > 25,0
+g-e04c359e,ΣΚΆΠΤΩ,other,52.51,33.92,27.57,0.1053,handshape_deg: 33.9 > 25,0
+lec_application,,dataset,52.85,19.6,14.42,0.2831,wrist_path_err: 0.283 > 0.25; both_hands_err: 0.337 > 0.3; swap_rate: 0.104 > 0.1,0
+g-2d6cbd3a,ΤΕΛΗ_ΚΥΚΛΟΦΟΡΙΑΣ,dataset,53.13,16.55,10.99,0.1267,both_hands_err: 0.414 > 0.3,0
+g-dc6f4238,ΕΥΘΎΣ,other,53.48,33.67,26.98,0.0829,handshape_deg: 33.7 > 25,0
+g-66ec6e50,ΑΎΞΗΣΗ,other,53.7,33.78,26.62,0.0695,handshape_deg: 33.8 > 25,0
+g-1de2a3be,ΝΙΩΘΩ,dataset,53.79,29.06,14.24,0.2951,wrist_path_err: 0.295 > 0.25; handshape_deg: 29.1 > 25,0
+g-1d8a6063,ΑΝΑΚΟΥΦΊΖΩ,other,53.99,33.34,26.2,0.0789,handshape_deg: 33.3 > 25,0
+g-790b9601,ΤΟΥΛΊΠΑ,other,54.03,33.39,26.44,0.064,handshape_deg: 33.4 > 25,0
+g-fba0d6d6,ΕΝΟΧΛΩ_ΕΣΕΝΑ,dataset,54.05,30.29,17.84,0.2143,handshape_deg: 30.3 > 25,0
+g-9a4dc187,ΜΙΚΡΌ ΚΎΤΤΑΡΟ,other,54.09,32.91,28.71,0.0775,handshape_deg: 32.9 > 25,0
+g-92170f26,ΑΠΟΛΎΤΩΣ,other,54.72,33.28,18.94,0.0867,handshape_deg: 33.3 > 25,0
+g-6e7fce39,ΤΑΥΤΟΤΗΤΑ,dataset,54.93,31.75,16.44,0.1004,handshape_deg: 31.8 > 25; worst_finger_deg: 49.1 > 40,0
+g-e40dd6a8,ΕΠΙΦΆΝΕΙΑ,other,55.08,32.41,25.41,0.0892,handshape_deg: 32.4 > 25,0
+g-c3e567c2,ΑΠΟΛΑΥΣΤΙΚΌΣ,other,55.6,31.5,29.48,0.0922,handshape_deg: 31.5 > 25,0
+lec_prefer,,dataset,55.94,29.18,22.66,0.1083,handshape_deg: 29.2 > 25,0
+g-56e442c7,ΕΠΙΜΈΛΕΙΑ,other,56.23,32.8,21.96,0.0564,handshape_deg: 32.8 > 25,0
+g-c6b1f883,ΥΠΗΡΈΤΗΣ,other,56.27,31.67,27.76,0.0722,handshape_deg: 31.7 > 25,0
+g-16c87c97,ΤΑΞΙΔΙ,dataset,56.47,32.18,10.91,0.044,handshape_deg: 32.2 > 25; worst_finger_deg: 48.2 > 40,0
+lec_fast,,dataset,56.52,28.37,17.35,0.1892,handshape_deg: 28.4 > 25,0
+g-606708de,ΔΙΑΘΈΣΙΜΟΣ,other,56.55,30.0,30.65,0.1103,palm_orient_deg: 30.7 > 30; handshape_deg: 30 > 25,0
+g-1b011469,ΣΤΕΛΝΩ_ΜΗΝΥΜΑ_ΕΣΕΝΑ,dataset,56.62,28.32,11.64,0.1639,handshape_deg: 28.3 > 25; worst_finger_deg: 45.2 > 40,0
+g-436e3e09,ΙΔΑΝΙΚΌΣ,other,56.78,31.4,20.01,0.0602,handshape_deg: 31.4 > 25,0
+g-07a1a954,ΆΔΙΚΟΣ,other,57.12,21.01,31.16,0.1961,palm_orient_deg: 31.2 > 30,0
+g-c464b238,ΒΙΆΖΩ,other,57.52,30.0,19.78,0.101,handshape_deg: 30 > 25,0
+g-f7c2d1f6,ΧΤΎΠΗΜΑ,other,57.57,30.58,22.74,0.0888,handshape_deg: 30.6 > 25,0
+g-d1f2744b,ΕΠΙΜΕΛΉΣ,other,57.61,31.01,22.45,0.0724,handshape_deg: 31 > 25,0
+g-9ac15dcf,ΚΡΥΦΉ ΜΝΉΜΗ,other,57.7,29.39,27.01,0.1035,handshape_deg: 29.4 > 25,0
+g-14f2aadc,ΆΤΟΜΟ,other,57.81,30.52,21.33,0.0678,handshape_deg: 30.5 > 25,0
+g-0611143f,ΤΑΧΎΜΕΤΡΟ,other,57.92,29.96,22.47,0.0842,handshape_deg: 30 > 25,0
+g-85b04959,ΥΠΟΤΑΓΉ,other,57.95,30.52,23.75,0.0775,handshape_deg: 30.5 > 25,0
+g-cb231515,ΕΓΓΎΤΗΤΑ,other,58.2,29.69,24.15,0.083,handshape_deg: 29.7 > 25,0
+g-3ad2508c,ΆΝΟΔΟΣ,other,58.26,29.14,23.59,0.1037,handshape_deg: 29.1 > 25,0
+ds-593,ΕΙΔΟΠΟΙΩ,dictasign,58.33,28.88,24.29,0.0789,handshape_deg: 28.9 > 25; worst_finger_deg: 41.5 > 40,0
+g-7c90ba4d,ΑΡΙΘΜΗΤΙΚΆ ΔΕΔΟΜΈΝΑ,other,58.53,30.49,17.12,0.0733,handshape_deg: 30.5 > 25,0
+g-b71baa97,ΣΥΣΤΟΛΉ,other,58.56,29.35,20.5,0.0892,handshape_deg: 29.3 > 25,0
+g-4ec206c7,ΕΚΕΙ,dataset,58.63,9.22,7.12,0.1487,both_hands_err: 0.373 > 0.3,0
+g-8881dee6,ΧΑΜΗΛΌΣ,other,58.67,30.31,23.95,0.0577,handshape_deg: 30.3 > 25,0
+g-dd866a1f,ΜΩΡΟ,dataset,58.75,10.16,7.63,0.2927,wrist_path_err: 0.293 > 0.25,0
+lec_try,,dataset,58.82,18.76,13.19,0.2713,wrist_path_err: 0.271 > 0.25,0
+g-26f06207,ΕΤΟΙΜΟ,dataset,58.86,28.33,25.64,0.1268,handshape_deg: 28.3 > 25,0
+g-19d9cfe3,ΚΕΠΑ,dataset,58.87,15.91,7.74,0.0866,both_hands_err: 0.371 > 0.3,0
+g-f7aa1788,ΒΕΛΤΙΣΤΟΠΟΊΗΣΗ,other,58.92,29.35,23.65,0.0831,handshape_deg: 29.3 > 25,0
+g-4caefb4f,ΚΩΦΟΣ,dataset,58.98,24.29,19.46,0.1067,both_hands_err: 0.328 > 0.3,0
+g-974131c7,ΚΑΤΑΡΡΈΩ,other,59.01,30.15,18.64,0.0611,handshape_deg: 30.1 > 25,0
+g-b2715533,ΚΟΝΤΟ,dataset,59.18,29.02,21.82,0.0849,handshape_deg: 29 > 25,0
+g-17e37bcc,ΥΠΑΚΟΎΩ,other,59.59,29.48,17.86,0.0811,handshape_deg: 29.5 > 25,0
+g-3765df64,ΠΡΙΌΝΙ,other,59.7,28.94,21.04,0.0821,handshape_deg: 28.9 > 25,0
+g-8c6d3bb9,ΓΕΝΙΚΌ ΠΛΑΊΣΙΟ,other,59.71,27.86,26.24,0.1003,handshape_deg: 27.9 > 25,0
+g-4c005d64,ΑΝΆΠΟΔΑ,other,59.73,28.36,22.79,0.0785,handshape_deg: 28.4 > 25,0
+g-bf690829,ΑΠΌΨΕ,other,59.76,28.16,24.47,0.0911,handshape_deg: 28.2 > 25,0
+continue,ΣΥΝΕΧΙΖΩ,dataset,59.8,28.01,26.74,0.0942,handshape_deg: 28 > 25,0
+g-86f380f3,ΣΥΝΤΗΡΗΤΙΚΌΣ,other,59.95,29.5,20.21,0.063,handshape_deg: 29.5 > 25,0
+g-f2f19d58,ΖΗΛΙΆΡΗΣ,other,59.99,29.53,18.29,0.0619,handshape_deg: 29.5 > 25,0
+g-c24e7f3d,Π.Χ,other,60.09,28.05,22.51,0.0905,handshape_deg: 28 > 25,0
+letter-rho,,letter,60.29,28.89,18.13,0.0163,handshape_deg: 28.9 > 25; worst_finger_deg: 46 > 40,0
+can,ΜΠΟΡΩ,dataset,60.37,23.3,32.93,0.089,palm_orient_deg: 32.9 > 30,0
+g-8a8b00ee,ΓΕΝΙΚΈΣ ΕΚΛΟΓΈΣ,other,60.52,27.58,24.83,0.0971,handshape_deg: 27.6 > 25,0
+g-803c7eb0,ΣΤΥΛΟ,dataset,60.54,27.29,22.25,0.1074,handshape_deg: 27.3 > 25,0
+g-4d3a8dd1,ΕΚΣΚΑΦΈΑΣ,other,60.61,27.91,24.62,0.0859,handshape_deg: 27.9 > 25,0
+g-0f3be7f8,ΠΑΡΑΘΈΤΩ,other,60.73,28.81,19.82,0.062,handshape_deg: 28.8 > 25,0
+different,ΔΙΑΦΟΡΕΤΙΚΟ,dataset,60.84,26.67,18.8,0.1671,handshape_deg: 26.7 > 25,0
+g-095f7392,ΑΠΟΓΡΑΦΗ,dataset,60.85,14.58,6.79,0.0853,both_hands_err: 0.354 > 0.3,0
+g-a2f1d520,ΠΡΟΧΩΡΗΜΈΝΟΣ,other,60.92,27.24,22.2,0.1009,handshape_deg: 27.2 > 25,0
+g-cc24e6eb,ΕΘΙΣΜΈΝΟΣ,other,60.92,28.3,21.67,0.0663,handshape_deg: 28.3 > 25,0
+g-b972bf5e,ΤΎΠΟΣ,other,61.02,28.66,17.26,0.0567,handshape_deg: 28.7 > 25,0
+g-723f4a8b,ΈΜΦΥΤΟΣ,other,61.11,27.24,21.71,0.0944,handshape_deg: 27.2 > 25,0
+g-ccaf9a19,ΑΠΟΣΎΝΘΕΣΗ,other,61.11,27.55,23.07,0.0878,handshape_deg: 27.5 > 25,0
+g-b9644e1c,ΔΕΚΑΕΞΑΔΙΚΌ,other,61.2,27.9,17.51,0.0856,handshape_deg: 27.9 > 25,0
+g-7e2d5615,Μ.Χ,other,61.44,27.5,19.08,0.0869,handshape_deg: 27.5 > 25,0
+g-2c601052,ΑΠΟΧΉ,other,61.48,28.4,21.96,0.0533,handshape_deg: 28.4 > 25,0
+sts-hotmail,HOTMAIL,other,61.49,28.27,19.0,0.0354,handshape_deg: 28.3 > 25,0
+g-d02901b2,ΕΓΧΕΊΡΗΣΗ,other,61.5,25.67,21.01,0.0948,handshape_deg: 25.7 > 25,0
+g-5139b76d,ΔΗΜΟΣΙΟΓΡΑΦΊΑ,other,61.51,27.9,16.84,0.0748,handshape_deg: 27.9 > 25,0
+g-5eb1a161,ΥΠΝΆΚΟΣ,other,61.51,27.32,20.64,0.0958,handshape_deg: 27.3 > 25,0
+g-ba6754f3,ΤΡΑΥΜΑΤΙΣΜΌΣ,other,61.55,26.92,23.99,0.0865,handshape_deg: 26.9 > 25,0
+g-d0cce6e8,ΑΓΟΡΑΦΟΒΊΑ,other,61.67,27.0,18.24,0.0845,handshape_deg: 27 > 25,0
+g-0c4e238a,ΊΝΤΣΑ,other,61.74,27.36,17.51,0.0685,handshape_deg: 27.4 > 25,0
+g-e1104ddc,ΣΥΣΚΕΥΉ ΕΙΣΌΔΟΥ,other,61.76,27.67,21.82,0.0602,handshape_deg: 27.7 > 25,0
+g-97aa0477,ΥΠΗΡΕΣΊΑ,other,61.82,27.12,20.09,0.0861,handshape_deg: 27.1 > 25,0
+g-aabdb1c0,ΒΕΛΤΙΏΝΩ,other,61.92,26.65,24.66,0.0748,handshape_deg: 26.6 > 25,0
+g-701e19d5,ΣΩΛΉΝΑΣ ΝΕΡΟΎ,other,61.95,27.35,23.15,0.0753,handshape_deg: 27.3 > 25,0
+g-4d4f2379,ΔΕΠΥ,other,62.1,27.6,16.49,0.0553,handshape_deg: 27.6 > 25,0
+g-e2993377,ΚΑΤΑΦΎΓΙΟ,other,62.18,27.09,19.93,0.0787,handshape_deg: 27.1 > 25,0
+time,ΧΡΟΝΟΣ,dataset,62.23,9.55,8.8,0.2554,wrist_path_err: 0.255 > 0.25,0
+g-21dd9f19,ΆΨΟΓΟΣ,other,62.24,26.89,18.69,0.075,handshape_deg: 26.9 > 25,0
+g-6deded62,ΧΕΙΜΈΡΙΑ ΝΆΡΚΗ,other,62.25,27.1,19.73,0.0825,handshape_deg: 27.1 > 25,0
+g-02ff2b96,ΑΠΑΓΟΡΕΥΜΈΝΟΣ,other,62.29,26.89,25.68,0.0637,handshape_deg: 26.9 > 25,0
+g-521e9f1b,ΓΕΡΆΜΑΤΑ,other,62.29,27.01,14.38,0.0736,handshape_deg: 27 > 25,0
+little,ΛΙΓΟ,dataset,62.44,20.79,5.53,0.1255,both_hands_err: 0.311 > 0.3,0
+g-e8f0a730,ΖΗΛΕΎΩ,other,62.45,28.1,15.61,0.044,handshape_deg: 28.1 > 25,0
+g-d69a774f,ΠΑΛΙΟ,dataset,62.46,6.32,8.37,0.0673,both_hands_err: 0.36 > 0.3,0
+lec_interesting,,dataset,62.64,15.14,11.19,0.2525,wrist_path_err: 0.253 > 0.25,0
+g-cf0bcf40,ΤΕΧΝΗΤΌΣ,other,62.67,27.13,15.29,0.0668,handshape_deg: 27.1 > 25,0
+g-14d1fc87,ΚΛΗΡΟΝΟΜΙΚΌΣ,other,62.68,26.56,22.24,0.0788,handshape_deg: 26.6 > 25,0
+g-974794ba,ΑΝΏΤΑΤΟΣ,other,62.72,26.97,21.16,0.0626,handshape_deg: 27 > 25,0
+g-77ace2ec,ΣΥΝΗΘΙΣΜΈΝΟΣ,other,62.84,27.32,12.3,0.049,handshape_deg: 27.3 > 25,0
+g-a657e409,ΝΥΚΤΟΦÓΒΙΑ,other,62.89,26.14,24.17,0.0737,handshape_deg: 26.1 > 25,0
+g-ebec5482,ΣΦΡΑΓΙΔΑ,dataset,62.91,26.24,12.26,0.092,handshape_deg: 26.2 > 25,0
+g-5a26c4d6,ΔΗΜΌΣΙΟ ΚΤΊΡΙΟ,other,63.13,26.28,19.48,0.0864,handshape_deg: 26.3 > 25,0
+g-e5d056ce,ΟΚ,dataset,63.13,11.12,9.88,0.0892,both_hands_err: 0.335 > 0.3,0
+g-faadc63b,ΔΥΣΜΟΡΦΊΑ,other,63.14,27.08,19.9,0.0469,handshape_deg: 27.1 > 25,0
+g-4aeb5382,ΡΥΘΜΙΖΌΜΕΝΗ ΠΛΆΤΗ ΚΑΘΊΣΜΑΤΟΣ,other,63.16,27.34,19.14,0.047,handshape_deg: 27.3 > 25,0
+g-32984950,ΔΥΣΑΝΆΓΝΩΣΤΟΣ,other,63.21,26.49,20.47,0.0652,handshape_deg: 26.5 > 25,0
+g-001966a9,ΥΠΟΧΩΡΗΤΙΚΌΣ,other,63.26,26.36,24.13,0.0659,handshape_deg: 26.4 > 25,0
+g-e3434265,ΨΕΥΔΑΊΣΘΗΣΗ,other,63.28,26.6,17.72,0.0816,handshape_deg: 26.6 > 25,0
+g-83087745,ΠΛΗΚΤΡΟΛΟΓΏ,other,63.32,27.06,20.34,0.0504,handshape_deg: 27.1 > 25,0
+g-fb2c25ac,ΓΝΉΣΙΟΣ,other,63.32,25.18,19.29,0.1046,handshape_deg: 25.2 > 25,0
+ds-480,ΝΟΜΟΣ,dictasign,63.39,27.62,16.92,0.038,handshape_deg: 27.6 > 25,0
+g-d0fc3332,ΗΡΕΜΙΣΤΙΚΌ,other,63.42,26.46,22.01,0.0663,handshape_deg: 26.5 > 25,0
+g-21046563,ΓΎΨΟΣ,other,63.45,26.02,20.56,0.0729,handshape_deg: 26 > 25,0
+g-2d3ac17f,ΠΗΔΆΩ,other,63.45,26.39,16.33,0.0793,handshape_deg: 26.4 > 25,0
+g-3d423672,ΣΥΝΕΤΌΣ,other,63.47,25.44,19.59,0.1003,handshape_deg: 25.4 > 25,0
+g-41101b9d,ΔΙΑΛΟΓΙΣΜΌΣ,other,63.49,26.45,25.83,0.0532,handshape_deg: 26.4 > 25,0
+g-7a0a63bb,ΕΠΊΠΕΔΟ,other,63.58,26.69,16.11,0.0617,handshape_deg: 26.7 > 25,0
+g-b96a5914,ΟΙΚΊΑ,other,63.58,25.22,17.7,0.1012,handshape_deg: 25.2 > 25,0
+g-6791049f,ΘΆΒΩ,other,63.7,25.5,23.17,0.082,handshape_deg: 25.5 > 25,0
+g-33ec8b3c,ΗΛΕΚΤΡΟΝΙΚΌ ΠΕΡΙΟΔΙΚΌ,other,63.75,26.59,14.59,0.0657,handshape_deg: 26.6 > 25,0
+g-896b6693,ΆΣΘΜΑ,other,63.75,26.44,18.34,0.0535,handshape_deg: 26.4 > 25,0
+g-5088ba60,ΝΟΙΚΙΆΖΩ,other,63.79,25.09,18.2,0.104,handshape_deg: 25.1 > 25,0
+g-49196baf,ΕΥΤΥΧΊΑ,other,63.83,26.29,21.93,0.0547,handshape_deg: 26.3 > 25,0
+g-8ccc50bd,ΚΎΠΕΛΛΟ ΜΕ ΔΕΊΓΜΑ,other,63.86,25.7,23.52,0.0692,handshape_deg: 25.7 > 25,0
+g-03280a80,ΑΝΑΓΝΩΣΙΜΌΤΗΤΑ,other,63.9,26.44,17.81,0.0521,handshape_deg: 26.4 > 25,0
+g-85363f5a,ΙΚΕΤΕΎΩ,other,63.93,25.81,17.86,0.0782,handshape_deg: 25.8 > 25,0
+g-d8808b6a,ΚΥΒΙΚΑ,dataset,63.99,25.47,7.49,0.0979,handshape_deg: 25.5 > 25,0
+g-5d3d1b80,ΣΥΜΜΕΤΕΧΩ,dataset,64.0,26.67,8.32,0.0643,handshape_deg: 26.7 > 25,0
+g-7f25e010,ΕΚΚΙΝΏ Η/Υ,other,64.04,25.89,18.05,0.0737,handshape_deg: 25.9 > 25,0
+g-a09c5331,ΣΥΣΚΕΥΉ ΜΝΉΜΗΣ,other,64.14,25.22,20.86,0.0883,handshape_deg: 25.2 > 25,0
+sts-5000,5000,other,64.22,26.17,18.98,0.0555,handshape_deg: 26.2 > 25,0
+g-4bda09b4,ΑΠΟΛΑΜΒΆΝΩ,other,64.24,25.86,22.1,0.0614,handshape_deg: 25.9 > 25,0
+g-863a2b8b,ΙΣΤΟΣΕΛΙΔΑ,dataset,64.3,12.21,8.74,0.1004,both_hands_err: 0.313 > 0.3,0
+g-1679a0fd,ΑΚΕΡΑΙΌΤΗΤΑ,other,64.33,25.57,20.88,0.0732,handshape_deg: 25.6 > 25,0
+g-572911f7,ΑΠΟΚΛΕΙΣΤΙΚΌΣ,other,64.35,25.36,20.19,0.0755,handshape_deg: 25.4 > 25,0
+g-faa5beba,ΖΑΡΚΆΔΙ,other,64.36,25.07,19.96,0.0903,handshape_deg: 25.1 > 25,0
+g-5d8a43e0,ΠΕΖΟΔΡΌΜΙΟ,other,64.37,25.88,19.38,0.062,handshape_deg: 25.9 > 25,0
+g-c803e18f,ΟΔΟΝΤΟΓΛΥΦΊΔΑ,other,64.38,25.56,16.71,0.0519,handshape_deg: 25.6 > 25,0
+g-6b2901ab,ΠΡΌΒΑΤΟ,other,64.4,25.44,15.59,0.0785,handshape_deg: 25.4 > 25,0
+g-56838126,ΑΠΡΌΣΜΕΝΑ,other,64.48,25.81,13.97,0.0664,handshape_deg: 25.8 > 25,0
+g-ca8dfa8a,ΚΟΙΛΙΑ,dataset,64.52,2.28,1.37,0.2755,wrist_path_err: 0.276 > 0.25,0
+g-e1769281,ΣΥΝΤΉΡΗΣΗ ΞΎΛΟΥ,other,64.58,25.48,16.56,0.075,handshape_deg: 25.5 > 25,0
+g-df42eb3d,ΑΝΏΤΕΡΗ ΔΕΥΤΕΡΟΒΆΘΜΙΑ ΕΚΠΑΊΔΕΥΣΗ ΓΙΑ ΜΑΘΗΤΈΣ ΜΕ ΜΑΘΗΣΙΑΚΈΣ ΔΥΣΚΟΛΊΕΣ,other,64.63,25.66,15.5,0.0692,handshape_deg: 25.7 > 25,0
+g-07ba9732,ΑΡΓΟΠΟΡΗΜΈΝΟΣ,other,64.72,25.66,15.39,0.0627,handshape_deg: 25.7 > 25,0
+g-bd803a55,ΧΩΡΙΣΤΆ,other,64.74,25.02,18.7,0.0863,handshape_deg: 25 > 25,0
+g-aa25e190,ΣΥΣΚΕΥΉ ΕΞΌΔΟΥ,other,64.79,25.38,20.01,0.0645,handshape_deg: 25.4 > 25,0
+g-e7a07fdf,ΠΡΟΣΤΑΤΕΥΤΙΚΉ ΜΆΣΚΑ,other,64.81,25.01,19.72,0.0772,handshape_deg: 25 > 25,0
+g-8f9c4bac,ΔΙΑΝΟΟΎΜΕΝΟΣ,other,64.82,25.55,19.27,0.0448,handshape_deg: 25.6 > 25,0
+sts-byte,BYTE,other,64.82,25.25,17.31,0.0611,handshape_deg: 25.2 > 25,0
+g-4447986f,ΠΙΑ,other,65.01,25.22,17.8,0.0556,handshape_deg: 25.2 > 25,0
+g-8749af22,ΒΙΒΛΙΟΛΟΓΊΑ,other,65.03,25.24,20.2,0.0701,handshape_deg: 25.2 > 25,0
+g-fca5708d,ΑΝΑΚΟΎΦΙΣΗ,other,65.07,25.57,18.95,0.0575,handshape_deg: 25.6 > 25,0
+g-5409b595,ΠΟΙΌΤΗΤΑ,other,65.18,25.75,15.11,0.0617,handshape_deg: 25.8 > 25,0
+g-327e2dae,ΧΑΝΤΆΚΙ,other,65.21,25.06,17.04,0.0704,handshape_deg: 25.1 > 25,0
+g-493e99fa,ΕΡΩΤΗΜΑΤΟΛΌΓΙΟ,other,65.21,25.54,15.53,0.0596,handshape_deg: 25.5 > 25,0
+g-d6289b44,ΑΝΑΊΣΘΗΤΟΣ,other,65.41,25.4,17.23,0.0531,handshape_deg: 25.4 > 25,0
+g-f4b072fa,ΧΑΡΑΚΤΗΡΙΣΤΙΚΌ,other,65.46,25.01,12.52,0.0762,handshape_deg: 25 > 25,0
+g-e12b3615,ΖΑΛΙΖΟΜΑΙ,dataset,65.51,23.16,10.82,0.0362,worst_finger_deg: 40.5 > 40,0
+g-101ed498,ΣΥΝΑΡΠΑΣΤΙΚΌΣ,other,65.6,25.22,14.82,0.0623,handshape_deg: 25.2 > 25,0
+sts-70000,70000,other,65.66,25.64,15.6,0.045,handshape_deg: 25.6 > 25,0
+sts-700000,700000,other,65.76,25.56,15.34,0.0456,handshape_deg: 25.6 > 25,0
+g-b179911e,ΒΙΒΛΙΟΘΕΡΑΠΕΊΑ,other,65.86,25.16,18.58,0.0429,handshape_deg: 25.2 > 25,0
+g-eea85247,ΗΜΕΡΑ_ΤΡΕΙΣ,dataset,66.17,16.66,6.52,0.0399,worst_finger_deg: 41.5 > 40,0
+understand,ΚΑΤΑΛΑΒΑΙΝΩ,dataset,66.38,20.6,4.26,0.0238,worst_finger_deg: 41.4 > 40,0

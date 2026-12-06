@@ -11,7 +11,8 @@ Tracked video also loses a hand for a few frames (it leaves the 320x240 picture,
 then froze that arm on a stale target and relaxed its fingers, then snapped back when the hand returned.
 
     prepare(clip) -> new clip:   1. fill_gaps: interior gaps interpolated, edges held (per side, arm and hand)
-                                 2. stroke_window: preparation / retraction cut off (only when the clip has them)
+                                 2. smooth_hands: zero-phase smoothing of tracked hand points (SB_HAND_SMOOTH, frames)
+                                 3. stroke_window: preparation / retraction cut off (only when the clip has them)
 The file on disk is never changed: the server conditions a clip when it serves it (app.py /poses) and when it works
 out how long it plays (matcher._pose_ms), so playback, catch-up timing and every evaluation agree.
 SB_CLIPPREP=off turns all of it off; SB_STROKES=off keeps gap filling but plays whole clips.
@@ -224,6 +225,7 @@ def prepare(clip: dict, face: dict | None = None) -> dict:
     fps = clip.get("fps") or 25
     frames, face_keys = merge_face(frames, face)
     filled, gaps = fill_gaps(frames)
+    filled = smooth_hands(filled, HAND_SMOOTH)
     i0, i1 = stroke_window(filled, fps) if strokes_enabled() else (0, len(filled) - 1)
     out = dict(clip)
     out["frames"] = filled[i0:i1 + 1]
@@ -232,6 +234,42 @@ def prepare(clip: dict, face: dict | None = None) -> dict:
     if face_keys:
         out["face_keys"] = face_keys
         out["face_source"] = face.get("source")
+    return out
+
+
+# ---------------------------------------------------------------- hand-point noise
+# Tracked hands (21 points per frame from video) carry frame-to-frame noise: STS clips' finger targets change direction
+# about 4x as erratically as Dicta-Sign's (research/tools/finger_jitter.py). The avatar's finger easing hid it by
+# lagging, and the lag cost hand-shape accuracy. A zero-phase Gaussian over time (the clip is known in full, so no
+# lag) removes the noise first. sigma in frames at the clip's rate; only interior frames of a tracked run are moved.
+HAND_SMOOTH = float(os.environ.get("SB_HAND_SMOOTH", "1.2"))   # SA1 sweep, see MEASUREMENTS.md; 0 = off
+
+
+def smooth_hands(frames: list, sigma: float) -> list:
+    """Frames with each side's hand points ("h") smoothed over time; runs are not smoothed across gaps."""
+    if sigma <= 0 or not frames:
+        return frames
+    r = max(1, int(math.ceil(3 * sigma)))
+    w = [math.exp(-0.5 * (k / sigma) ** 2) for k in range(-r, r + 1)]
+    out = [dict(f) if isinstance(f, dict) else f for f in frames]
+    for side in SIDES:
+        ok = [isinstance(f, dict) and _valid("h", (f.get("h") or {}).get(side)) for f in frames]
+        i = 0
+        while i < len(frames):
+            if not ok[i]:
+                i += 1; continue
+            j = i
+            while j < len(frames) and ok[j]:
+                j += 1
+            for k in range(i, j):
+                acc, tot = [0.0] * 63, 0.0
+                for d in range(-r, r + 1):
+                    if i <= k + d < j:
+                        v = frames[k + d]["h"][side]; wd = w[d + r]; tot += wd
+                        for n in range(63):
+                            acc[n] += wd * v[n]
+                h = dict(out[k].get("h") or {}); h[side] = [round(x / tot, 5) for x in acc]; out[k]["h"] = h
+            i = j
     return out
 
 

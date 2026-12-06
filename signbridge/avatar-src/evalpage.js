@@ -370,6 +370,7 @@ async function main() {
         const clip = await api(`/api/eval/clip?id=${encodeURIComponent(item.id)}`);
         if (cfg.look_ahead != null) avatar.lookAhead = cfg.look_ahead;
         if (cfg.clip_ease != null) avatar.clipEase = cfg.clip_ease;
+        if (cfg.hand_ease != null) avatar.handEase = cfg.hand_ease;
         result = { prod: await rigClip(clip, { stutter: !!cfg.stutter }), instant: await rigClip(clip, { instant: true }) };
       } else if (job.kind === "render") {
         await initAvatar(cfg.avatar, cfg.size || [320, 240]);

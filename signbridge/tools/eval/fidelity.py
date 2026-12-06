@@ -684,7 +684,8 @@ def find_chrome() -> str:
 
 
 def run_rig_headless(library: Path, run_name: str, *, ids: list[str] | None = None, sample: int = 0,
-                     include_all_kinds: bool = True, chrome_exe: str = "", timeout_s: int = 3600) -> Path:
+                     include_all_kinds: bool = True, chrome_exe: str = "", timeout_s: int = 3600,
+                     cfg_extra: dict | None = None) -> Path:
     """Replay clips through the real SignAvatar (evalpage.js rig mode) using headless Chrome (no visible window)."""
     import run as R
 
@@ -728,6 +729,7 @@ def run_rig_headless(library: Path, run_name: str, *, ids: list[str] | None = No
     run_dir = R.RUNS / run_name
     cfg = {"fps": 25, "max_sec": 12, "mirror": False, "face": True,
            "avatar": f"/web/eval_avatar/{av.name}", "avatar_file": str(av.resolve()), "library": str(library.resolve())}
+    cfg.update(cfg_extra or {})
     R.write_job(run_dir, "rig", cfg, items)
 
     left = R.remaining(run_dir)
@@ -955,11 +957,13 @@ def main(argv=None) -> int:
     ap.add_argument("--rig-run", default="", help="Score an existing eval_runs/<name> rig run")
     ap.add_argument("--takes-dir", default=str(SERVER / "feeder_data" / "takes"), help="Folder with raw .src.json takes")
     ap.add_argument("--out-dir", default="", help="Output folder for fidelity CSV/JSON")
+    ap.add_argument("--cfg", default="", help="JSON object merged into the replay config, e.g. {\"hand_ease\": 1e-12}")
     a = ap.parse_args(argv)
 
     if a.replay_library:
         ids = [x for x in a.ids.split(",") if x] if a.ids else None
-        run_dir = run_rig_headless(Path(a.replay_library), a.run, ids=ids, sample=a.sample)
+        run_dir = run_rig_headless(Path(a.replay_library), a.run, ids=ids, sample=a.sample,
+                                   cfg_extra=json.loads(a.cfg) if a.cfg else None)
     elif a.rig_run:
         run_dir = ROOT / "eval_runs" / a.rig_run
     else:

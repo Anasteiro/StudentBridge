@@ -77,7 +77,12 @@ def make_app(run_dir: Path, with_wilor: bool = False) -> FastAPI:
         it = items.get(id)
         if not it or "clip" not in it:
             raise HTTPException(404, "not in this job")
-        return json.loads(Path(it["clip"]).read_text(encoding="utf-8"))
+        clip = json.loads(Path(it["clip"]).read_text(encoding="utf-8"))
+        import clipprep                              # the avatar gets the hands production plays; scoring keeps the raw clip
+        sig = float(job.get("config", {}).get("hand_smooth", clipprep.HAND_SMOOTH))
+        if sig > 0:
+            clip["frames"] = clipprep.smooth_hands(clip.get("frames") or [], sig)
+        return clip
 
     @app.post("/api/eval/result")
     async def result(id: str, request: Request):

@@ -35,6 +35,9 @@ const mix = (a, b, w) => a.map((v, i) => v + (b[i] - v) * w);
 // had already smoothed. Tuned on 30 library signs, confirmed on 38 separate lifted CERTH clips:
 // wrist error 0.222 -> 0.061 shoulder widths, lag 67 -> 0 ms, palm 18.6 -> 8.3 deg, still smoother than the clip.
 const CLIP_EASE = 5e-9, LOOK_AHEAD = 0.035;     // time constant ~0.05 s
+// Fingers follow a clip faster than the arms (time constant ~0.03 s): with the hand points smoothed first
+// (clipprep.smooth_hands) this cut hand-shape error 20.6 -> 19.0 deg on STS signs without more finger jitter.
+const HAND_EASE = 1e-16;
 
 const blendFrames = (A, B, w) => {
   if (!B || !(w > 0) || A === B) return A;
@@ -1412,7 +1415,10 @@ export class SignAvatar {
       }
       this.stepRetreat(dt);
       this.solveArms(ease);
-      this.solveHands(ease);
+      // fingers may follow a clip at their own pace (handEase: fraction of the gap left after one second)
+      const hEase = this.clip && !this.easeBase && !(this.slowUntil && now < this.slowUntil) && (this.handEase ?? HAND_EASE) != null
+        ? 1 - Math.pow(this.handEase ?? HAND_EASE, dt) : ease;
+      this.solveHands(hEase);
       // Transitions, as a post-process: every bone starts the transition exactly where it was
       // and still moving the way it was, and arrives at the new sign with C2 quintic ease.
       if (this.blend) {
