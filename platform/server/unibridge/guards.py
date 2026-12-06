@@ -50,6 +50,60 @@ def protected_items(text: str) -> list[str]:
     return out
 
 
+# Numbers written as Greek words. Easy-to-Read asks for digits, and the model writes «πέντε κορυφές» as «5 κορυφές»:
+# without this the guard called that an invented number and threw the rewrite away (easy_ab pilot: most rejections).
+# «ένα/μία» is left out on purpose: it is usually the article, and counting it would let an invented «1» through.
+_NUM_WORDS = {
+    "μηδεν": 0, "δυο": 2, "δυομιση": 2.5, "τρια": 3, "τρεισ": 3, "τριων": 3, "τεσσερα": 4, "τεσσερισ": 4, "τεσσαρων": 4,
+    "πεντε": 5, "εξι": 6, "επτα": 7, "εφτα": 7, "οκτω": 8, "οχτω": 8, "εννεα": 9, "εννια": 9, "δεκα": 10, "εντεκα": 11,
+    "δωδεκα": 12, "δεκατρια": 13, "δεκατρεισ": 13, "δεκατεσσερα": 14, "δεκατεσσερισ": 14, "δεκαπεντε": 15,
+    "δεκαεξι": 16, "δεκαεπτα": 17, "δεκαεφτα": 17, "δεκαοκτω": 18, "δεκαοχτω": 18, "δεκαεννεα": 19, "δεκαεννια": 19,
+    "εικοσι": 20, "τριαντα": 30, "σαραντα": 40, "πενηντα": 50, "εξηντα": 60, "εβδομηντα": 70, "ογδοντα": 80,
+    "ενενηντα": 90, "εκατο": 100, "εκατον": 100, "διακοσια": 200, "τριακοσια": 300, "τετρακοσια": 400,
+    "πεντακοσια": 500, "εξακοσια": 600, "επτακοσια": 700, "οκτακοσια": 800, "εννιακοσια": 900, "χιλια": 1000,
+}
+_THOUSANDS = {"χιλιαδεσ", "χιλιαδων"}
+
+
+def spoken_numbers(text: str) -> set[str]:
+    """Numbers written in Greek words, as digit strings: «είκοσι πέντε» -> {"25"}, «δύο χιλιάδες» -> {"2000"}."""
+    out, cur, last = set(), None, None
+    for w in [norm(x) for x in words(text)] + [""]:
+        v = _NUM_WORDS.get(w)
+        if w in _THOUSANDS and cur is not None:
+            cur, last = cur * 1000, 1000
+            continue
+        if v is not None and (cur is None or (last is not None and v < last)):
+            cur, last = (cur or 0) + v, v
+            continue
+        if cur is not None:
+            out.add(str(int(cur)) if float(cur).is_integer() else str(cur))
+        cur, last = (v, v) if v is not None else (None, None)
+    return out
+
+
+_TOKEN = re.compile(r"\d+(?:[.,]\d+)?|[^\W\d_]+")
+
+
+def _counts(text: str) -> set[tuple[str, str]]:
+    """(number, noun stem) for every number directly followed by a word: «πέντε κορυφές» / «5 κορυφές» -> ("5", "κορυφ")."""
+    toks = _TOKEN.findall(text)
+    out = set()
+    for a, b in zip(toks, toks[1:]):
+        v = a.replace(",", ".") if a[0].isdigit() else _NUM_WORDS.get(norm(a))
+        if v is None or b[0].isdigit() or norm(b) in _NUM_WORDS or len(b) < 4:
+            continue
+        out.add((str(v), norm(b)[:5]))
+    return out
+
+
+def count_conflicts(original: str, rewritten: str) -> list[str]:
+    """A count the rewrite gives a noun that the original counts differently: «πέντε κορυφές» … «2 κορυφές»."""
+    orig = _counts(original)
+    nouns = {s for _, s in orig}
+    return sorted(f"{v} {s}…" for v, s in _counts(rewritten) if s in nouns and (v, s) not in orig)
+
+
 def _present(item: str, out_norm: str, out_numbers: set[str]) -> bool:
     if _NUMBER.fullmatch(item):
         n = item.replace(",", ".")
@@ -82,10 +136,19 @@ _OPS = {"=": r"(?<![<>≤≥!≠])=(?!=)", "≠": "≠", "≤": "≤", "≥": "�
         "⊆": "⊆", "⊂": "⊂", "∪": "∪", "∩": "∩", "×": "×"}
 
 
+# Operators a rewrite of plain prose may ADD: «το άθροισμα βγαίνει δεκατέσσερα, δηλαδή δύο επί επτά» -> «άθροισμα = 14
+# = 2 × 7». Allowed only when the original has no operator at all (prose), and every number must still be grounded
+# (check_rewrite). Comparisons (≠ < > ≤ ≥), set and logic symbols are never allowed to appear or change.
+_PROSE_OK = {"=", "×", "+", "−"}
+
+
 def operator_changes(original: str, rewritten: str) -> list[str]:
     out = []
+    prose = not any(re.search(pat, original) for pat in _OPS.values())
     for op, pat in _OPS.items():
         a, b = len(re.findall(pat, original)), len(re.findall(pat, rewritten))
+        if prose and op in _PROSE_OK and a == 0:
+            continue
         if a != b and (a or b):
             out.append(f"«{op}» {a}→{b}")
     return out
@@ -132,13 +195,16 @@ def check_rewrite(original: str, rewritten: str, *, max_growth: float = 2.5, che
     if _has_negation(original) and not _has_negation(rewritten):
         problems.append("χάθηκε μια άρνηση (μπορεί να αντιστράφηκε το νόημα)")
     out_norm = norm(rewritten)
-    out_numbers = {m.group().replace(",", ".") for m in _NUMBER.finditer(rewritten)}
+    out_numbers = {m.group().replace(",", ".") for m in _NUMBER.finditer(rewritten)} | spoken_numbers(rewritten)
     missing = [it for it in protected_items(original) if not _present(it, out_norm, out_numbers)]
-    # numbers the model invented
-    in_numbers = {m.group().replace(",", ".") for m in _NUMBER.finditer(original)}
+    # numbers the model invented (a number the original wrote in words is not invented)
+    in_numbers = {m.group().replace(",", ".") for m in _NUMBER.finditer(original)} | spoken_numbers(original)
     invented = sorted(out_numbers - in_numbers, key=len)
     if invented:
         problems.append("εμφανίστηκαν αριθμοί που δεν υπάρχουν στο πρωτότυπο: " + ", ".join(invented[:4]))
+    conflicts = count_conflicts(original, rewritten)
+    if conflicts:
+        problems.append("ένας αριθμός μπήκε σε άλλο ουσιαστικό από το πρωτότυπο: " + ", ".join(conflicts[:3]))
     changed_ops = operator_changes(original, rewritten)
     if changed_ops:
         problems.append("άλλαξαν σύμβολα σε τύπο: " + ", ".join(changed_ops[:4]))
@@ -148,8 +214,14 @@ def check_rewrite(original: str, rewritten: str, *, max_growth: float = 2.5, che
     if check_words and ow >= 8:
         from . import lexicon
         before, after = lexicon.rare_pct(original), lexicon.rare_pct(rewritten)
-        if after > before + 4:
-            problems.append(f"πιο δύσκολες λέξεις από το πρωτότυπο (σπάνιες λέξεις {before}% → {after}%)")
+        # only NEW hard words count: the original's own word in another form («γράφο» -> «γράφος») is not harder
+        stems = {norm(w)[:5] for w in words(original)}
+        rw_words = words(rewritten)
+        new_rare = [w for w in rw_words if lexicon.is_rare(w) and norm(w)[:5] not in stems]
+        new_pct = round(100 * len(new_rare) / max(1, len(rw_words)), 1)
+        if after > before + 4 and new_pct > 4:
+            problems.append(f"πιο δύσκολες λέξεις από το πρωτότυπο (σπάνιες λέξεις {before}% → {after}%: "
+                            + ", ".join(dict.fromkeys(new_rare[:4])) + ")")
     return Verdict(not problems and not missing, missing=missing, problems=problems)
 
 

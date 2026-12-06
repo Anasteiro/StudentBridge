@@ -69,3 +69,34 @@ def test_formula_operator_and_antonym_flips_are_caught():
     ok = guards.check_rewrite(o, "Αν det(A) ≠ 0. Τότε το σύστημα Ax = b έχει μοναδική λύση.", check_words=False)
     assert ok.ok
     assert guards.operator_changes("μη-μηδενικές στήλες", "οι μη-μηδενικές στήλες") == []   # hyphens are not minus
+
+
+def test_spoken_numbers():
+    from unibridge.guards import spoken_numbers
+    assert spoken_numbers("έναν γράφο με πέντε κορυφές και επτά ακμές") == {"5", "7"}
+    assert spoken_numbers("είκοσι πέντε φοιτητές, δύο χιλιάδες λέξεις, εκατόν δέκα") == {"25", "2000", "110"}
+    assert spoken_numbers("μία ακμή και ένας κόμβος") == set()            # articles are not numbers
+
+
+def test_digits_for_number_words_and_prose_operators_pass():
+    orig = ("Στη διαφάνεια βλέπετε έναν γράφο με πέντε κορυφές και επτά ακμές. Το άθροισμα των βαθμών "
+            "βγαίνει δεκατέσσερα, δηλαδή δύο επί επτά.")
+    good = "Ο γράφος έχει 5 κορυφές και 7 ακμές.\nΆθροισμα βαθμών = 14 = 2 × 7."
+    assert guards.check_rewrite(orig, good).ok, guards.check_rewrite(orig, good).note()
+    bad = "Ο γράφος έχει 5 κορυφές και 8 ακμές.\nΆθροισμα βαθμών = 14 = 2 × 7."
+    assert not guards.check_rewrite(orig, bad).ok                              # 8 is still invented
+
+
+def test_operators_still_guarded_when_the_original_has_a_formula():
+    assert not guards.check_rewrite("Ισχύει ότι a + b = c για κάθε θετικό a και b.",
+                             "Ισχύει ότι a + b ≠ c για κάθε θετικό a και b.").ok
+    assert not guards.check_rewrite("Για κάθε κορυφή ο βαθμός είναι άρτιος σε αυτόν τον γράφο.",
+                             "Για κάθε κορυφή ο βαθμός ≥ άρτιος σε αυτόν τον γράφο.").ok
+
+
+def test_count_moved_to_another_noun_is_caught():
+    orig = ("Στη διαφάνεια βλέπετε έναν γράφο με πέντε κορυφές και επτά ακμές. Το άθροισμα των βαθμών "
+            "βγαίνει δεκατέσσερα, δηλαδή δύο επί επτά.")
+    invented = "Ο γράφος έχει 5 κορυφές και 7 ακμές.\nΆθροισμα βαθμών = 14 = 2 × 7 (ο γράφος έχει 2 κορυφές με βαθμό 7)."
+    v = guards.check_rewrite(orig, invented)
+    assert not v.ok and "2 κορυφ" in v.note()
