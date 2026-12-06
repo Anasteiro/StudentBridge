@@ -10,6 +10,7 @@ import path from "node:path";
 const [text, outDir = "render_out", ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? Number(rest[i + 1]) : d; };
 const EVERY = opt("--every", 150), COUNT = opt("--count", 24), PORT = opt("--port", 9333);
+const sizeArg = rest.indexOf("--size") >= 0 ? rest[rest.indexOf("--size") + 1] : "420,560";   // e.g. --size 900,1000
 if (!text) { console.error('usage: node tools/render_sign.mjs "text" out_dir'); process.exit(2); }
 const BROWSERS = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium",
@@ -18,7 +19,7 @@ const exe = BROWSERS.find((p) => fs.existsSync(p));
 if (!exe) { console.error("No Edge/Chrome found"); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), "sbrender-"));
-const br = spawn(exe, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, "--window-size=420,560",
+const br = spawn(exe, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, `--window-size=${sizeArg}`,
   "--use-angle=swiftshader", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;

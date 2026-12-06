@@ -47,3 +47,5 @@ server/signs/poses_*/
 server/signs/sts_*/
 server/backups/
 server/signs/avatars/user/
+# face tracks extracted from the source videos (research/tools/face_extract.py): private data, travels in the data zip
+server/signs/faces/

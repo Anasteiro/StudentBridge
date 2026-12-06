@@ -356,10 +356,15 @@ class SignLibrary:
         t = {"type": "sign", "id": e["id"], "gloss": e["gloss"], "word": word, "clip": e["clip"], "pose": e["pose"]}
         if e["pose"]:
             t["ms"] = self._pose_ms(e["pose"])          # the player needs it to know how far behind it is
+            t["tempo"] = self._pose_tempo(e["pose"])    # 1.3 for an isolated (citation-form) recording, else 1.0
         if not (e["pose"] or e["clip"]):
             # Known sign, nothing recorded yet: the character fingerspells the word instead of standing still.
             t["letters"] = self._spell(word)["letters"]
         return t
+
+    def _pose_tempo(self, pose_url):
+        self._pose_ms(pose_url)
+        return self.__dict__.setdefault("_tempo_cache", {}).get(pose_url, 1.0)
 
     def _pose_ms(self, pose_url):
         """How long a recorded sign plays: its own frames at its own frame rate (read once)."""
@@ -370,6 +375,7 @@ class SignLibrary:
                 path = Path(self.path).parent / "poses" / os.path.basename(pose_url)
                 clip = clipprep.load(path)                 # as it is served: preparation / retraction cut
                 n, fps = len(clip.get("frames") or []), clip.get("fps") or 25
+                self.__dict__.setdefault("_tempo_cache", {})[pose_url] = clip.get("tempo", 1.0)
                 if n:
                     ms = round(1000.0 * n / fps)
             except (OSError, ValueError):

@@ -15,6 +15,8 @@ then froze that arm on a stale target and relaxed its fingers, then snapped back
 The file on disk is never changed: the server conditions a clip when it serves it (app.py /poses) and when it works
 out how long it plays (matcher._pose_ms), so playback, catch-up timing and every evaluation agree.
 SB_CLIPPREP=off turns all of it off; SB_STROKES=off keeps gap filling but plays whole clips.
+A face track recorded separately (signs/faces/<id>.json, 52 ARKit-style blendshapes from the source video) is merged in
+as each frame's "f" before trimming, so it stays frame-aligned with the hands; SB_FACES=off leaves it out.
 
 Units: arm targets a[side].t are wrist positions relative to the shoulder in arm lengths, y up. A hanging arm is at
 y ~ -1.0; the median signing height of the library is about -0.23 (research/tools/phases.py).
@@ -31,10 +33,23 @@ TRAVEL_MARGIN = 0.15    # travel is only cut while the hand is still this far be
 MIN_STROKE_S = 0.40     # never leave less than this ...
 MIN_STROKE_SHARE = 0.35  # ... or less than this share of the clip
 KEEP_FRAMES = 1         # keep one frame of approach / departure so the transition lands on a moving hand
+# In-sentence tempo of an ISOLATED (citation-form) recording: ASL dialogue signs are 24.6-44.6 % shorter than the same
+# signs in isolation (motion capture, Neidle et al.); 1.3 = 23 % shorter, just under the smallest measured reduction.
+# Signs cut out of continuous sentences (the CERTH GSL dataset, "dataset:" sources) are already at that tempo: 1.0.
+CITATION_TEMPO = 1.3
+
+
+def tempo_for(clip: dict) -> float:
+    src = str(clip.get("source", ""))
+    return 1.0 if src.startswith("dataset:") or str(clip.get("id", "")).startswith("letter-") else CITATION_TEMPO
 
 
 def enabled() -> bool:
     return os.environ.get("SB_CLIPPREP", "on").lower() not in ("off", "0", "no")
+
+
+def faces_enabled() -> bool:
+    return enabled() and os.environ.get("SB_FACES", "on").lower() not in ("off", "0", "no")
 
 
 def strokes_enabled() -> bool:
@@ -177,18 +192,46 @@ def stroke_window(frames: list, fps: float = 25) -> tuple[int, int]:
     return i0, i1
 
 
+# ---------------------------------------------------------------- face track
+FACE_MIN_CORR = 0.6   # below this the face track's alignment to the hands is not trusted (research/tools/face_extract.py)
+
+
+def merge_face(frames: list, face: dict | None) -> tuple[list, list | None]:
+    """Put a face track (signs/faces/<id>.json: ARKit-named blendshapes per pose frame) into the frames as "f".
+    Frames where no face was seen get none (the avatar keeps the face it had). Returns (frames, keys)."""
+    if not face or not isinstance(face.get("frames"), list) or len(face["frames"]) != len(frames):
+        return frames, None
+    if face.get("corr") is not None and face["corr"] < FACE_MIN_CORR:
+        return frames, None
+    keys = face.get("keys")
+    if not isinstance(keys, list) or not keys:
+        return frames, None
+    out = []
+    for f, row in zip(frames, face["frames"]):
+        if isinstance(row, list) and len(row) == len(keys):
+            f = dict(f)
+            f["f"] = row
+        out.append(f)
+    return out, keys
+
+
 # ---------------------------------------------------------------- whole clip
-def prepare(clip: dict) -> dict:
+def prepare(clip: dict, face: dict | None = None) -> dict:
     """The clip as the avatar should play it inside a sentence (see module doc). Never mutates `clip`."""
     frames = clip.get("frames") or []
     if not enabled() or not frames or str(clip.get("id", "")).startswith("letter-"):
         return clip
     fps = clip.get("fps") or 25
+    frames, face_keys = merge_face(frames, face)
     filled, gaps = fill_gaps(frames)
     i0, i1 = stroke_window(filled, fps) if strokes_enabled() else (0, len(filled) - 1)
     out = dict(clip)
     out["frames"] = filled[i0:i1 + 1]
     out["prep"] = {"from": i0, "to": i1, "of": len(frames), "gaps_filled": gaps["frames_filled"]}
+    out["tempo"] = tempo_for(clip)
+    if face_keys:
+        out["face_keys"] = face_keys
+        out["face_source"] = face.get("source")
     return out
 
 
@@ -202,11 +245,20 @@ def load(path) -> dict:
     from pathlib import Path
     p = Path(path)
     st = p.stat()
-    key = (str(p), st.st_mtime_ns, st.st_size, enabled(), strokes_enabled())
+    fp = p.parent.parent / "faces" / p.name          # signs/faces/<id>.json, next to signs/poses/
+    fst = fp.stat() if faces_enabled() and fp.is_file() else None
+    key = (str(p), st.st_mtime_ns, st.st_size, enabled(), strokes_enabled(),
+           fst and (fst.st_mtime_ns, fst.st_size))
     hit = _cache.get(str(p))
     if hit and hit[0] == key:
         return hit[1]
-    clip = prepare(json.loads(p.read_text(encoding="utf-8")))
+    face = None
+    if fst:
+        try:
+            face = json.loads(fp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            face = None
+    clip = prepare(json.loads(p.read_text(encoding="utf-8")), face)
     if len(_cache) > 4096:
         _cache.clear()
     _cache[str(p)] = (key, clip)

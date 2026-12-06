@@ -42,14 +42,14 @@ SEGMENT_WORDS = 12           # plain text is cut into pieces this long (about on
 # ---- copy of web/signplayer.js -----------------------------------------------------------------
 LETTER_MS, FIRST_LETTER_MS, REPEAT_MS, SPELL_MAX = 850, 450, 220, 1.2
 SIGN_MS, CARD_MS = 1200, 900
-CONTEXT_TEMPO, SIGN_SPEED_MAX = 1.3, 1.8   # in-sentence tempo of citation-form signs (see signplayer.js)
+SIGN_SPEED_MAX = 1.8                       # in-sentence tempo comes with each token (t["tempo"]; signplayer.js)
 MIN_SIGN_MS, SHORT_HOLD_MS, MIN_SPEED = 500, 150, 0.5
 TRANSITION_MS = 300                        # the avatar's travel between two recorded signs
 
 
-def sign_timing(ms, speed, step):
-    """web/signplayer.js sbSignTiming: signs play at the in-sentence tempo; short ones are slowed to MIN_SIGN_MS."""
-    sp = min(SIGN_SPEED_MAX, speed * CONTEXT_TEMPO)
+def sign_timing(ms, speed, step, tempo=1.0):
+    """web/signplayer.js sbSignTiming: signs play at their in-sentence tempo; short ones are slowed to MIN_SIGN_MS."""
+    sp = min(SIGN_SPEED_MAX, speed * (tempo or 1.0))
     if step["level"] >= 2 or not ms > 0 or ms / sp >= MIN_SIGN_MS:
         return sp, 0
     return max(MIN_SPEED, ms / MIN_SIGN_MS), SHORT_HOLD_MS
@@ -103,7 +103,7 @@ def token_ms(t, step=STEPS[0]):
         ms = CATCHUP["captionMs"] / speed if captioned(t, step) else spell_ms(t["letters"], speed)
     elif t["type"] == "sign" and (t.get("pose") or t.get("clip")):
         raw = t.get("ms") or SIGN_MS
-        sp, extra = sign_timing(raw, speed, step) if t.get("pose") else (speed, 0)
+        sp, extra = sign_timing(raw, speed, step, t.get("tempo")) if t.get("pose") else (speed, 0)
         ms = raw / sp + extra + (TRANSITION_MS if t.get("pose") else 0)
     else:
         ms = CARD_MS / speed

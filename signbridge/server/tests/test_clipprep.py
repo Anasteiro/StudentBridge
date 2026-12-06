@@ -97,3 +97,33 @@ def test_load_caches_until_the_file_changes(tmp_path):
     assert C.load(p) is a
     p.write_text(json.dumps({"id": "s", "fps": 25, "frames": frames[:30]}), encoding="utf-8")
     assert C.load(p) is not a
+
+
+def test_face_track_is_merged_frame_aligned_before_trimming():
+    frames, s0, _ = isolated_sign()
+    keys = ["jawOpen", "browInnerUp"]
+    face = {"keys": keys, "corr": 0.9, "source": "test",
+            "frames": [[round(i / 100, 2), 0.5] if i != 3 else None for i in range(len(frames))]}
+    out = C.prepare({"id": "x", "fps": 25, "frames": frames}, face)
+    assert out["face_keys"] == keys
+    first = out["prep"]["from"]
+    assert out["frames"][0]["f"] == [round(first / 100, 2), 0.5]      # still the same video frame after the cut
+    assert "f" not in frames[0]                                       # input untouched
+
+
+def test_face_track_with_poor_alignment_or_wrong_length_is_ignored():
+    frames, _, _ = isolated_sign()
+    good = {"keys": ["jawOpen"], "corr": 0.9, "frames": [[0.1]] * len(frames)}
+    assert "face_keys" not in C.prepare({"id": "x", "fps": 25, "frames": frames}, dict(good, corr=0.2))
+    assert "face_keys" not in C.prepare({"id": "x", "fps": 25, "frames": frames}, dict(good, frames=[[0.1]] * 3))
+
+
+def test_load_reads_the_face_sidecar(tmp_path):
+    frames, _, _ = isolated_sign()
+    (tmp_path / "poses").mkdir(); (tmp_path / "faces").mkdir()
+    p = tmp_path / "poses" / "s.json"
+    p.write_text(json.dumps({"id": "s", "fps": 25, "frames": frames}), encoding="utf-8")
+    assert "face_keys" not in C.load(p)
+    (tmp_path / "faces" / "s.json").write_text(json.dumps({"keys": ["jawOpen"], "corr": 0.95,
+                                                           "frames": [[0.3]] * len(frames)}), encoding="utf-8")
+    assert C.load(p)["face_keys"] == ["jawOpen"]                      # the cache notices the new sidecar

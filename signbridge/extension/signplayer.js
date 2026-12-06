@@ -16,12 +16,12 @@ const sbSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 //             is never separated from its verb. Letters are never rushed past 1.2x (unreadable).
 const SB_LETTER_MS = 850, SB_FIRST_LETTER_MS = 450, SB_REPEAT_MS = 220, SB_SPELL_MAX = 1.2;
 const SB_SIGN_MS = 1200, SB_CARD_MS = 900;
-// Recorded signs are ISOLATED (citation) forms; the server already cuts their preparation and retraction
-// (server/clipprep.py). Inside a sentence signs are also shorter: 24.6-44.6 % shorter in ASL dialogue than the same
-// signs in isolation (motion capture; Neidle et al., research/PLAN.md). So a recorded sign plays at SB_CONTEXT_TEMPO
-// (23 % shorter, just under the smallest measured reduction) and catching up never takes it past SB_SIGN_SPEED_MAX
-// (the largest). Letters and captions keep their own pace.
-const SB_CONTEXT_TEMPO = 1.3, SB_SIGN_SPEED_MAX = 1.8;
+// Most recorded signs are ISOLATED (citation) forms; the server cuts their preparation and retraction
+// (server/clipprep.py) and gives each token its in-sentence tempo: 1.3 for an isolated recording (ASL dialogue signs
+// are 24.6-44.6 % shorter than in isolation; motion capture, Neidle et al.), 1.0 for a sign cut out of a continuous
+// sentence. Catching up never takes a sign past SB_SIGN_SPEED_MAX (the largest measured reduction).
+// Letters and captions keep their own pace.
+const SB_SIGN_SPEED_MAX = 1.8;
 // A recorded sign shorter than this is slowed to it and its last pose held briefly, so it can be seen before the
 // hands travel on (was 800 ms before strokes were trimmed; the hands' travel is added by the avatar on top).
 // Not at the catch-up level 2.
@@ -31,8 +31,8 @@ const SB_MIN_SIGN_MS = 500, SB_SHORT_HOLD_MS = 150, SB_MIN_SPEED = 0.5;
 const SB_TRANSITION_MS = 300;
 
 // Speed and extra hold for a recorded sign of `ms` at the ladder speed `speed`.
-function sbSignTiming(ms, speed, step) {
-  const sp = Math.min(SB_SIGN_SPEED_MAX, speed * SB_CONTEXT_TEMPO);
+function sbSignTiming(ms, speed, step, tempo = 1) {
+  const sp = Math.min(SB_SIGN_SPEED_MAX, speed * (tempo || 1));
   if (step.level >= 2 || !(ms > 0) || ms / sp >= SB_MIN_SIGN_MS) return { speed: sp, hold: 0 };
   return { speed: Math.max(SB_MIN_SPEED, ms / SB_MIN_SIGN_MS), hold: SB_SHORT_HOLD_MS };
 }
@@ -89,7 +89,7 @@ function sbTokenMs(t, step = SB_STEPS[0]) {
   if (sbSpelled(t)) {
     ms = sbCaptioned(t, step) ? SB_CATCHUP.captionMs / speed : sbSpellMs(t.letters, speed);
   } else if (t.type === "sign" && (t.pose || t.clip)) {
-    const raw = t.ms || SB_SIGN_MS, tm = t.pose ? sbSignTiming(raw, speed, step) : { speed, hold: 0 };
+    const raw = t.ms || SB_SIGN_MS, tm = t.pose ? sbSignTiming(raw, speed, step, t.tempo) : { speed, hold: 0 };
     ms = raw / tm.speed + tm.hold + (t.pose ? SB_TRANSITION_MS : 0);
   }
   else ms = SB_CARD_MS / speed;
@@ -305,7 +305,7 @@ class SignPlayer {
       if (clip && gen === this.generation) {
         this.label.textContent = sbWordLabel(t);
         this.show(sbCard("gloss", t.gloss, ""));
-        const tm = sbSignTiming(1000 * clip.frames.length / (clip.fps || 25), speed, step);
+        const tm = sbSignTiming(1000 * clip.frames.length / (clip.fps || 25), speed, step, clip.tempo || t.tempo);
         await this.avatar.play(clip, tm.speed);
         if (tm.hold && gen === this.generation) {
           this.avatar.restAt = performance.now() + tm.hold;  // a short sign keeps its last pose a moment

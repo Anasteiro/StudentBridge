@@ -143,7 +143,7 @@ def test_worklist_ranks_spelled_words_and_skips_names_numbers_and_english(tmp_pa
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node to run the player's own code")
 def test_short_signs_get_a_minimum_visible_time():
-    short = {"type": "sign", "word": "1000", "gloss": "1000", "pose": "/poses/1000.json", "ms": 480}
+    short = {"type": "sign", "word": "1000", "gloss": "1000", "pose": "/poses/1000.json", "ms": 480, "tempo": 1.3}
     longer = dict(short, ms=1600)
     tr = cu.TRANSITION_MS
     assert cu.token_ms(short, cu.STEPS[0]) == pytest.approx(500 + 150 + tr)   # 0.48 s -> 0.5 s + hold (+ travel)

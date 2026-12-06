@@ -10,6 +10,7 @@ import * as Kalidokit from "kalidokit";
 import { qVelocity, qExtrapolate, smoothstep, smootherstep, transitionNeed, transitionDuration, transitionWristArc,
   shapeChange, mixQuat, HEAD_MOVES, headAngle, idleMotion, limitJoint, limitFinger, exitSection, profileAt, clampWristDir,
   closestOnSegments, separate } from "./motion.js";
+import { frameChannels, grammarChannels, composeFace, easeChannels, faceRig, faceOutput } from "./face.js";
 
 // Co-articulation can be switched off from the console - localStorage.sb_coart = "off" - so the
 // old behaviour can be compared side by side. Measuring is the only way to know we improved it.
@@ -89,7 +90,8 @@ for (const [side, sg] of [["right", 1], ["left", -1]]) {
   }
 }
 const TORSO = ["spine", "chest", "upperChest", "neck", "head"];
-const EXPR = ["blink", "aa", "ih", "ee", "oh", "ou", "surprised", "happy", "angry"];
+// VRM expression presets the face can use when the character has no morph targets of its own (face.js toPresets)
+const FACE_PRESETS = ["blink", "blinkLeft", "blinkRight", "aa", "ih", "ee", "oh", "ou", "surprised", "happy", "angry", "sad"];
 
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const clamp = (v, m) => Math.max(-m, Math.min(m, v));
@@ -281,6 +283,7 @@ export class SignAvatar {
     this.scene.add(key);
 
     this.vrm = null;
+    if (typeof window !== "undefined") (window.sbAvatars = window.sbAvatars || []).push(this);   // tools (render_sign.mjs) and console
     this.handPts = {}; // side -> { pts: 63 numbers, at }
     this.armTgt = {}; // side -> { t: wrist, e: elbow|undefined, at }
     this.armRest = null;
@@ -388,8 +391,31 @@ export class SignAvatar {
     // console switch for comparisons: localStorage.sb_contacts = "off"
     try { this.contacts = localStorage.getItem("sb_contacts") !== "off"; } catch { this.contacts = true; }
     this.addArmColliders();
+    this.buildFace(vrm);
     this.rest();
     return vrm;
+  }
+
+  /**
+   * Which face this character can show (face.js faceRig): its own ARKit morph targets, VRoid's separate brow / eye /
+   * mouth targets, or only the VRM expression presets. Remembers where each morph target lives.
+   */
+  buildFace(vrm) {
+    const targets = new Map(), names = [];
+    vrm.scene.traverse((o) => {
+      if (!o.isMesh || !o.morphTargetDictionary || !o.morphTargetInfluences) return;
+      for (const [name, index] of Object.entries(o.morphTargetDictionary)) {
+        const bare = name.includes(".") ? name.slice(name.lastIndexOf(".") + 1) : name;
+        const key = bare.toLowerCase();
+        if (!targets.has(key)) { targets.set(key, []); names.push(bare); }
+        targets.get(key).push({ mesh: o, index });
+      }
+    });
+    this.faceRig = faceRig(names);
+    this.faceTargets = targets;
+    this.faceCur = {};
+    this.faceRec = null;
+    try { if (localStorage.getItem("sb_face") === "presets") this.faceRig = { mode: "presets", resolve: () => null }; } catch { /* no storage */ }
   }
 
   // Kalidokit rotations were designed for VRM 0 facing away; VRM 1 faces the camera,
@@ -414,6 +440,7 @@ export class SignAvatar {
     // until the whole character leant over and the camera, which follows the head, ended up looking up at it.
     for (const b of TORSO) if (!this.target[b]) this.target[b] = new THREE.Quaternion();
     this.expr = {};
+    this.faceRec = null;
   }
 
   /**
@@ -599,6 +626,8 @@ export class SignAvatar {
       this.target[b] = q;
     }
     this.expr = { ...(frame.e || {}) };
+    // the sign's own face (recorded "f" in clip.face_keys order, or the older "e" values) as ARKit channels
+    this.faceRec = frameChannels(frame, this.clip && this.clip.data && this.clip.data.face_keys);
   }
 
   // Read the character's own hand geometry in its rest pose (before any animation), per side.
@@ -1299,7 +1328,7 @@ export class SignAvatar {
     this.nmT = nm ? this.nmT + dt : 0;
     // Brows live apart from this.expr (which the face tracker owns) so a released marker
     // really is released instead of leaving the brows up for the rest of the session.
-    this.nmExpr = nm ? { surprised: Math.max(0, nm.brow), angry: Math.max(0, -nm.brow) } : null;
+    this.nmFace = nm ? grammarChannels(nm) : null;     // grammar brows, layered over the sign's face (face.js)
     const want = nm && HEAD_MOVES[nm.head];
     if (want) this.headMove = want;
     this.headAmp = (this.headAmp || 0) + ((want ? 1 : 0) - (this.headAmp || 0)) * Math.min(1, ease * 1.6);
@@ -1411,14 +1440,17 @@ export class SignAvatar {
       const idleTarget = !this.clip && !this.nm && !reducedMotion ? 1 : 0;
       this.idleWeight = (this.idleWeight ?? 0) + (idleTarget - (this.idleWeight ?? 0)) * (1 - Math.exp(-dt / 0.35));
       const idle = idleMotion(this.idleT, { reducedMotion });
+      // Face: the sign's own face, grammar brows on top, an idle blink when nothing else blinks (face.js).
+      const want = composeFace({ lexical: this.faceRec, grammar: this.nmFace, blink: idle.blink });
+      this.faceCur = easeChannels(this.faceCur, want, 1 - Math.exp(-dt / 0.06));
+      const rig = this.faceRig || { mode: "presets" };
+      this.faceOut = faceOutput(rig.mode, this.faceCur);
       const em = this.vrm.expressionManager;
       if (em) {
-        let blink = this.expr.blink;
-        if (blink === undefined) blink = idle.blink;
-        for (const e of EXPR) {
-          const v = e === "blink" ? blink : Math.max(this.expr[e] || 0, (this.nmExpr && this.nmExpr[e]) || 0);
+        for (const e of FACE_PRESETS) {
+          const v = rig.mode === "presets" ? (this.faceOut[e] || 0) : 0;   // morph-driven faces leave the presets at rest
           const cur = em.getValue(e) ?? 0;
-          em.setValue(e, cur + (v - cur) * ease);
+          if (cur || v) em.setValue(e, cur + (v - cur) * Math.min(1, ease * 3));
         }
       }
       const prevIdle = this.idleApplied || { spineX: 0, chestX: 0, shoulderZ: 0, headY: 0, headZ: 0 };
@@ -1443,6 +1475,12 @@ export class SignAvatar {
       }
       this.idleApplied = nextIdle;
       this.vrm.update(Math.min(dt, 1 / 30)); // a big step makes spring bones (hair, skirt) explode
+      // morph-driven face (ARKit / VRoid): written after the expression manager has run, so it is what renders
+      if (this.faceRig && this.faceRig.mode !== "presets" && this.faceOut) {
+        for (const [name, w] of Object.entries(this.faceOut)) {
+          for (const t of this.faceTargets.get(name.toLowerCase()) || []) t.mesh.morphTargetInfluences[t.index] = w;
+        }
+      }
       this.updateView(dt);
     }
     this.renderer.render(this.scene, this.camera);
