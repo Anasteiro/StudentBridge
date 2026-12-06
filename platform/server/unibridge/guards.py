@@ -30,6 +30,8 @@ def protected_items(text: str) -> list[str]:
         items.append(m.group())
     for m in _LATIN.finditer(text):
         tok = m.group().strip(".")
+        while tok.endswith(")") and tok.count(")") > tok.count("("):   # «(V, E)» gave «E)»: the bracket is not the term
+            tok = tok[:-1]
         if len(tok) >= 2 and tok.lower() not in _SKIP_LATIN:
             items.append(tok)
     for tok in text.split():

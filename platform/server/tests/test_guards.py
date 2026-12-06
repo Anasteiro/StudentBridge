@@ -100,3 +100,8 @@ def test_count_moved_to_another_noun_is_caught():
     invented = "Ο γράφος έχει 5 κορυφές και 7 ακμές.\nΆθροισμα βαθμών = 14 = 2 × 7 (ο γράφος έχει 2 κορυφές με βαθμό 7)."
     v = guards.check_rewrite(orig, invented)
     assert not v.ok and "2 κορυφ" in v.note()
+
+
+def test_unbalanced_bracket_is_not_part_of_a_term():
+    items = guards.protected_items("Ένας γράφος G = (V, E) και η συνάρτηση f(x) με όριο lim(f).")
+    assert "E)" not in items and "f(x)" in items
