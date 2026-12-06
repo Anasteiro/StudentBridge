@@ -123,13 +123,25 @@ app.include_router(review_api.router)
 
 # The current live session's lecture-term stems (wordcheck): set by /ws/live for the phrases of that session.
 _LIVE_STEMS = contextvars.ContextVar("live_stems", default=frozenset())
+_LIVE_TERMS = contextvars.ContextVar("live_terms", default=())
 
 
 def segment(start, end, text):
+    # A non-word that sounds like one of this lecture's terms is that term (wordcheck.correct_terms); the player
+    # shows what was heard next to it (token "heard").
+    text, fixes = wordcheck.correct_terms(text, _LIVE_TERMS.get())
     plan, tokens = library.plan(text)
+    for f in fixes:
+        for t in tokens:
+            if t.get("word") == f["to"] and "heard" not in t:
+                t["heard"] = f["heard"]
+                break
     # Never fingerspell what recognition invented: non-words become a brief «?» (wordcheck.py, review R0-1).
     tokens = wordcheck.mark_unclear(tokens, _LIVE_STEMS.get())
-    return {"start": start, "end": end, "text": text, "tokens": tokens, "plan": plan}
+    out = {"start": start, "end": end, "text": text, "tokens": tokens, "plan": plan}
+    if fixes:
+        out["corrected"] = fixes
+    return out
 
 
 # ---------- pages ----------
@@ -514,6 +526,7 @@ async def live(ws: WebSocket):
     await ws.accept()
     session = speech.LiveSession(vocab=ws.query_params.get("vocab", ""))   # the lecture's terms, cleaned + capped
     _LIVE_STEMS.set(frozenset(wordcheck.stems_of(session.vocab)))
+    _LIVE_TERMS.set(tuple(t.strip() for t in session.vocab.split(",") if t.strip()))
     log("Live client connected." + (f" Terms: {session.vocab[:80]}…" if session.vocab else ""))
     await asyncio.to_thread(speech.init_engine)
     if speech.LiveSession.partials_need_model():

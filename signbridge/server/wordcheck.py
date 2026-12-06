@@ -58,6 +58,73 @@ def is_real_word(word: str, stems: set[str] = frozenset()) -> bool:
     return f in words or f[:6] in stems
 
 
+# ---- non-words heard for a lecture term ---------------------------------------------------------------------------
+# Recognition errs by sound: «δένισματά», «ιδανίσματα», «ειδενίσματα», «αδένισματά», «διευθύνσματα» were all
+# «διανύσματα» (K03 live runs: 20 of 97 non-word occurrences). Compared on a Greek phonetic key (ι η υ ει οι -> i,
+# ε αι -> e, ο ω -> o, ου -> u, μπ ντ γκ γγ -> b d g g, double letters single), one inflectional ending off,
+# a non-word is replaced by the lecture term it sounds like - only if it is close (<= TERM_MAX) and clearly closer than
+# any other term (TERM_MARGIN). Tuned on those 24 non-words: the true corrections scored <= 0.36, the closest wrong
+# one 0.44. Not yet checked on another lecture.
+TERM_MAX, TERM_MARGIN = 0.38, 0.10
+_PAIRS = [("ου", "u"), ("ει", "i"), ("οι", "i"), ("υι", "i"), ("αι", "e"), ("μπ", "b"), ("ντ", "d"), ("γκ", "g"),
+          ("γγ", "g"), ("τσ", "c"), ("τζ", "j"), ("αυ", "av"), ("ευ", "ev")]
+_ONE = str.maketrans({"α": "a", "β": "v", "ε": "e", "ζ": "z", "η": "i", "ι": "i", "κ": "k", "λ": "l", "μ": "m",
+                      "ν": "n", "ξ": "x", "ο": "o", "π": "p", "ρ": "r", "σ": "s", "τ": "t", "υ": "i", "φ": "f",
+                      "ω": "o"})
+_END = re.compile(r"(on|a|es|os|u|is|i|e|o|s|n)$")
+
+
+def sound_key(word: str) -> str:
+    f = fold(word)
+    for a, b in _PAIRS:
+        f = f.replace(a, b)
+    f = re.sub(r"(.)\1+", r"\1", f.translate(_ONE))     # double letters sound single
+    return _END.sub("", f) if len(f) > 5 else f
+
+
+def _lev(a: str, b: str) -> int:
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        p, d[0] = d[0], i
+        for j in range(1, len(b) + 1):
+            p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] != b[j - 1]))
+    return d[-1]
+
+
+def closest_term(word: str, terms: list[str]) -> str | None:
+    """The lecture term a non-word was most likely heard for, or None when no term is close and clear."""
+    k = sound_key(word)
+    if len(k) < 5:
+        return None
+    scored = sorted((_lev(k, sound_key(t)) / max(len(k), len(sound_key(t))), t) for t in terms if t)
+    if not scored or scored[0][0] > TERM_MAX:
+        return None
+    if len(scored) > 1 and scored[1][0] - scored[0][0] < TERM_MARGIN and fold(scored[1][1])[:6] != fold(scored[0][1])[:6]:
+        return None
+    return scored[0][1]
+
+
+def correct_terms(text: str, terms: list[str]) -> tuple[str, list[dict]]:
+    """Replace the non-words in `text` that sound like one of this lecture's terms. Returns (text, corrections)."""
+    terms = [t.strip() for t in (terms.split(",") if isinstance(terms, str) else terms) if t and t.strip()]
+    if not terms:
+        return text, []
+    stems = stems_of(terms)
+    fixes = []
+
+    def fix(m):
+        w = m.group(0)
+        if is_real_word(w, stems):
+            return w
+        t = closest_term(w, terms)
+        if not t:
+            return w
+        fixes.append({"heard": w, "to": t})
+        return t
+
+    return GREEK_WORD.sub(fix, text), fixes
+
+
 def mark_unclear(tokens: list[dict], stems: set[str] = frozenset()) -> list[dict]:
     """Spelled tokens that are not words become {"type": "caption", "word": "?", "reason": "unclear", "heard": …}."""
     out = []
