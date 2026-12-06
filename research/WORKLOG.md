@@ -22,3 +22,12 @@ Environment notes for resuming:
 - Dicta-Sign videos: C:\signdata\dictasign_videos (887/896 mp4).
 - Pre-existing, not touched: lexicon check reports 208 "changed_file" (poses edited after registration) - they play.
 - Next: T8 sign verification (flag wrong/weird signs), T6 ASR, T9 ClearNotes readability, T7 realistic avatar notes.
+- bddb1a8 T6b: wordcheck.correct_terms (phonetic match of non-words to lecture terms), wired in app.segment.
+- T6a left context (speech.py LiveSession.LEFT_CONTEXT, SB_LEFT_CONTEXT) written + unit tests, NOT committed until
+  measured: research/tools/live_sim.py replays K03 wavs (C:\Users\aanas\studentbridge\.worktrees\audio) vs offline
+  beam-5 reference. Baseline disagreement 24.6 % / 22.5 %; with context clip 1 -> 16.9 %, clip 2 very slow (check latency).
+- 070693c T7 Rocketbox->VRM scripts; running downloaded Blender was blocked by auto mode: user must run research/avatar.
+- T8: SA1 fidelity sweep over all 2,298 clips: eval_runs/sa1_full (fidelity/ summary when scoring finishes).
+- T9: already existed (adapter before/after readability + rare_pct); plan overstated the gap.
+- Grammar eval unchanged vs private repo (F1 0.785, tau 0.61); low-tau categories have unreviewed [RULE] references only.
+- No Claude/AI attribution in any changed file or commit (checked).

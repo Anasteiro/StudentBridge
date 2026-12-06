@@ -624,3 +624,24 @@ Same lecture, same fixed library, condensing off → on:
 The trade is deliberate: fewer signs in total at 140, 220 and 260 WPM (repeats become captions), more of the signs that
 carry the meaning. Content words silently dropped: still 0 %. Not measured: whether Deaf viewers prefer this; the
 "key" list is a rule, not a learned model of importance.
+
+## What the avatar actually renders, every sign (SA1, 6 Dec)
+
+First run of `tools/eval/fidelity.py --replay-library` over the whole library: every clip replayed through the real
+SignAvatar in headless Chrome, the avatar's joints compared with the clip's targets (DTW-aligned). 2,298 clips, 0
+replay errors, about 8 minutes of replay plus scoring.
+
+| Source | Clips | Pass | Median hand-shape error | Palm | Wrist |
+|---|---:|---:|---:|---:|---:|
+| Dicta-Sign (finger rotations given) | 893 | 99.7 % | 7.0° | 2.8° | 0.017 |
+| Spread the Sign and team clips (21 hand points, rtmw-x + handprior) | 1,144 | 88.5 % | 19.0° | 12.6° | 0.066 |
+| CERTH dataset (21 hand points, MediaPipe) | 237 | 74.3 % | 12.4° | 7.3° | 0.085 |
+| Letters | 24 | 95.8 % | 5.4° | 2.4° | 0.015 |
+
+Of the 197 failures, 167 fail on hand shape. Where the time goes for STS hands (60 random clips): 18.6° with the
+production easing, 14.6° with easing off, so about 4° is finger smoothing lag and the rest is the landmark-to-finger
+solve. The worst clips are CERTH clips whose hands swap identity in up to half the frames, and clips with a finger
+off by 70-87°. The list, worst first, is `research/flagged_signs.csv` for a person to check against the source video.
+Nothing was quarantined automatically: a swap may be the renderer's hand assignment rather than the recording.
+Not established: whether the STS error comes from the 2D-to-3D hand lifting (handprior) or the avatar's solver; the
+next step is a side-by-side render of the worst STS signs with their source video, then re-tracking with WiLoR.
