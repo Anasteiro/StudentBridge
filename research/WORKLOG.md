@@ -37,3 +37,17 @@ Environment notes for resuming:
 - Open next: side-by-side render of worst STS signs vs source video; WiLoR re-tracking of STS hands; finger easing
   (~4 deg of the STS hand error); run research/avatar (Blender) by hand; Deaf-signer review of flagged signs and of
   the [RULE] grammar references.
+
+## Publishing rule (owner, 6 Dec)
+Push every commit of branch `research` to BOTH remotes: `project` (github.com/Anasteiro/StudentBridge, branch
+`research` only; never `main`, never touch its README) and `origin` (the private StudentBridge-research). Plans,
+notes and measurements go along (research/PLAN.md, research/WORKLOG.md, signbridge/docs/MEASUREMENTS.md).
+No AI attribution anywhere. Lecture transcripts and term lists stay out of git (research/.gitignore).
+
+- ce55d0e Fingers: zero-phase smoothing of tracked hand points (sigma 1.2 frames) + faster finger following
+  (HAND_EASE 1e-16). SA1 sample: STS 20.6 -> 19.0 deg, CERTH 16.6 -> 14.6, Dicta 6.2 -> 5.1, jitter unchanged.
+  Full-library confirmation run: eval_runs/sa1_v2.
+- b0a48fc render_sign.mjs uses virtual time; before it skipped most of each sign under the software renderer, so earlier
+  visual checks saw fragments.
+- T8 recogniser (plan): needs tracking of the 3,041 unpacked GSL isolated clips (C:\signdata\gsl_iso) first; no
+  tracked takes exist on this PC. Deferred behind direct visual QA of sentences.
