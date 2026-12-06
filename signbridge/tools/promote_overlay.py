@@ -1,7 +1,7 @@
 """Promote gate-passed Spread the Sign signs from an overlay folder into the live sign library (STS-4 → live).
 Only signs with gate_passed = true in the gate report are touched; everything else stays quarantined in the overlay.
-Dry run by default (prints what would change). --apply first copies library.json and every pose it will overwrite to
-server/backups/promote_<time>/, then writes. Every promoted pose must carry source "Spread the Sign (team-internal)"
+Dry run by default (prints what would change). --apply first copies library.json and lexicon.json to server/backups/promote_<time>/, then
+adds each sign as a new lexicon version (see apply()); no pose file is overwritten. Every promoted pose must carry source "Spread the Sign (team-internal)"
 (principle 4, docs/PRINCIPLES.md); data stays out of git (server/signs is ignored).
 
     python tools/promote_overlay.py --overlay server/signs/poses_sts_tier0_v2 --report server/signs/meta/runs/<gate>.json
@@ -49,22 +49,45 @@ def plan(overlay: Path, report: dict, signs: Path) -> list[dict]:
 
 
 def apply(changes: list[dict], signs: Path) -> Path:
+    """Promote through the lexicon (the only writer of lexicon.json), never by overwriting a pose in place.
+
+    Until 6 Dec this copied the pose over poses/<id>.json and appended to library.json without telling the lexicon:
+    new words never played (1,131 STS signs, see register_unlisted.py) and replaced ones broke the lexicon's checksum
+    (lexicon.check: changed_file). Now each sign becomes a NEW version file (lexicon.add_recording):
+      * a word with no playable recording: version 1, status "unreviewed" (plays, like every sign nobody has reviewed);
+      * a word that already plays: the new version stays "pending" for a person to compare at /review, because a
+        recording that plays is never replaced automatically (same rule as review_queue.py).
+    """
+    sys.path.insert(0, str(ROOT / "server"))
+    import lexicon as L
+    import lexicon_migrate as M
     backup = signs.parent / "backups" / f"promote_{dt.datetime.now():%Y%m%d_%H%M%S}"
-    (backup / "poses").mkdir(parents=True)
+    backup.mkdir(parents=True)
     shutil.copy2(signs / "library.json", backup / "library.json")
-    lib = json.loads((signs / "library.json").read_text(encoding="utf-8"))
+    if L.path_for(signs).exists():
+        shutil.copy2(L.path_for(signs), backup / "lexicon.json")
     for c in changes:
         if c["action"] not in ("add", "replace"):
             continue
-        live = signs / "poses" / f"{c['id']}.json"
-        if live.exists():
-            shutil.copy2(live, backup / "poses" / live.name)
-        shutil.copy2(c["src"], live)
-        if not c["in_library"]:
-            lib["signs"].append({"id": c["id"], "gloss": c["gloss"], "words": c["words"], "pack": "sts"})
-    tmp = signs / "library.json.tmp"
-    tmp.write_text(json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(signs / "library.json")
+        pose = json.loads(Path(c["src"]).read_text(encoding="utf-8"))
+        v, created = L.add_recording(signs, c["id"], pose, provenance=M.provenance_of(pose, Path(c["src"]).name),
+                                     created_by="promote_overlay", note="Spread the Sign, passed the accuracy gate",
+                                     library_entry={"id": c["id"], "gloss": c["gloss"], "words": c["words"], "pack": "sts"})
+        c["version"] = v["version"]
+        if not created:
+            c["result"] = "same motion already stored"
+            continue
+        with L.transaction(signs) as lx:
+            rec = lx["signs"][c["id"]]
+            plays = any(x["status"] in L.PLAYABLE for x in rec["versions"] if x["version"] != v["version"])
+            if plays:
+                c["result"] = "pending: compare at /review"
+                continue
+            mine = L.version(rec, v["version"])
+            mine["status"] = "unreviewed"
+            rec["active_version"] = v["version"]
+            L._log(rec, "migrated", v["version"], "pending", "unreviewed", "new word, passed the accuracy gate", by="system")
+            c["result"] = "plays (unreviewed)"
     return backup
 
 
@@ -87,6 +110,9 @@ def main(argv=None) -> int:
     print(f"{n} sign(s) to promote into {signs}" + ("" if a.apply else "  (dry run: add --apply to write)"))
     if a.apply and n:
         print("backup:", apply(changes, signs))
+        for c in changes:
+            if c.get("result"):
+                print(f"  {c['id']:14} v{c.get('version')}  {c['result']}")
     return 0
 
 

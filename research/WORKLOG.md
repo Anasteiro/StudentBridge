@@ -51,3 +51,28 @@ No AI attribution anywhere. Lecture transcripts and term lists stay out of git (
   visual checks saw fragments.
 - T8 recogniser (plan): needs tracking of the 3,041 unpacked GSL isolated clips (C:\signdata\gsl_iso) first; no
   tracked takes exist on this PC. Deferred behind direct visual QA of sentences.
+
+## State at end of session (6 Dec, evening) — DONE
+- Fingers: zero-phase hand smoothing + faster finger following; SA1 full library 91.4 -> 93.6 % pass.
+- Avatar: starts at rest (no T-pose swing on load); repaint on resize (no blank frame). Eval page measures fingers
+  against the bind pose (fixed a false 103 deg error the snap caused in the eval only).
+- render_sign.mjs: virtual time (frames no longer skipped), fixed viewport, --probe.
+- ClearNotes: Easy-to-Read measures (passive %, abstract nouns %, clauses/sentence) shown before -> after; guard
+  accepts number words as digits, prose may gain = × + −, only NEW rare words count, «E)» bracket bug fixed, new
+  count-conflict check. Benchmark unchanged 61/69, 35/35; pilot acceptance 2 -> 7 of 13. Prompt change tried, rejected.
+- Speech: held-out check of term correction (degraded audio): no false corrections.
+- Lexicon: promote_overlay goes through lexicon.add_recording; reconcile_repairs fixed 202 of 208 changed_file
+  (research copy). clipprep finds faces for poses/<id>.vN.json.
+
+## LEFT (in priority order)
+1. Owner's private repo: run, dry run first, `tools/register_unlisted.py` then
+   `tools/reconcile_repairs.py --backup server/backups/promote-20261124-152836` (both have --apply).
+2. Remaining 6 changed_file + lec_* signs with no active version: inspect by hand.
+3. STS general-word import prepared, NOT run: research/sts_plan_general.json (185 frequent words, forced to the
+   general «Γλώσσα» video). Run tools/sts_pipeline.py --plan research/sts_plan_general.json, then promote_overlay.
+   Excluded on purpose (wrong sense): ακμή (acne), πλευρό (rib), συνεκτικός, βάση (needs a Deaf teacher's choice).
+4. STS hand error (~19 deg): not limits; try WiLoR re-tracking of the worst clips (research/flagged_signs.csv).
+5. T8 recogniser: needs tracking of 3,041 GSL isolated clips first.
+6. T7 realistic avatar: run Blender steps in research/avatar/README.md by hand.
+7. Term correction recall on a second lecture with its own term list; ClearNotes A/B on more paragraphs.
+8. Deaf signer review: flagged signs, grammar [RULE] references, every "unreviewed" sign.

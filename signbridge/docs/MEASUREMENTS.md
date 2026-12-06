@@ -668,3 +668,15 @@ far microphone, echo), replayed live. 15 non-word occurrences (14 distinct), non
 («μπράξεις», «αλγόρθι», «δικότερο»…); the correction changed none of them, and the closest wrong candidate scored
 0.43 against the 0.38 threshold. So no false corrections on text it was not tuned on; recall on new terms is still
 unmeasured (it needs another lecture with its own term list).
+
+## Fingers after smoothing (SA1, full library, 6 Dec)
+With zero-phase hand smoothing (sigma 1.2 frames) and faster finger following: 2,298 clips, 2,150 pass (93.6 %, was
+91.4 %), median score 80.3. Joint limits are not the cause of the remaining STS hand error: on the 120-clip sample,
+finger limits off changes nothing (STS 19.0 deg) and wrist limit off only CERTH (15.8 -> 15.2). The rest is in the
+landmarks themselves (2D->3D lifting) or the bone proportions; next: re-track the worst STS hands with WiLoR.
+
+## Lexicon integrity (6 Dec)
+The 208 lexicon changed_file errors: 206 were poses that tools/promote_repairs.py copied over registered recordings
+(24 Nov). tools/reconcile_repairs.py stored each repaired motion as its own version (active, what plays is unchanged)
+and restored the original from the promotion backup (checksums verified). changed_file errors 208 -> 6. promote_overlay
+now adds new versions through the lexicon instead of overwriting (root cause of both this and the 1,131 unlisted signs).

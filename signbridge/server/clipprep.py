@@ -283,7 +283,9 @@ def load(path) -> dict:
     from pathlib import Path
     p = Path(path)
     st = p.stat()
-    fp = p.parent.parent / "faces" / p.name          # signs/faces/<id>.json, next to signs/poses/
+    # signs/faces/<id>.json, next to signs/poses/; a later version of the sign (poses/<id>.v2.json) is the same sign
+    import re
+    fp = p.parent.parent / "faces" / re.sub(r"\.v\d+\.json$", ".json", p.name)
     fst = fp.stat() if faces_enabled() and fp.is_file() else None
     key = (str(p), st.st_mtime_ns, st.st_size, enabled(), strokes_enabled(),
            fst and (fst.st_mtime_ns, fst.st_size))
