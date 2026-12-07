@@ -1,0 +1,1051 @@
+{
+  "base": {
+    "track_run": "wilor_sts_base",
+    "built": 15,
+    "build_errors": {},
+    "evaluated": 15,
+    "signcheck_counts": {
+      "ok": 14,
+      "warn": 1
+    },
+    "sa1_clip_pass": "0/15",
+    "sa1_src_pass": "0/15",
+    "gate_pass": "0/15",
+    "clip_hs_median": 33.73,
+    "clip_score_median": 53.54,
+    "src_hs_median": 35.63,
+    "src_score_median": 49.59,
+    "track_summary": {
+      "kind": "track",
+      "items": 15,
+      "measured": 15,
+      "failed": [],
+      "metrics": {
+        "pose_found": {
+          "n": 15,
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "hand_recall_R": {
+          "n": 15,
+          "mean": 0.9964,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 0.9677,
+          "max": 1.0
+        },
+        "hand_recall_L": {
+          "n": 14,
+          "mean": 0.9815,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "gap_max": {
+          "n": 15,
+          "mean": 0.2667,
+          "median": 0.0,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "id_switch": {
+          "n": 15,
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "id_disagree": {
+          "n": 15,
+          "mean": 0.0265,
+          "median": 0.0,
+          "p90": 0.0663,
+          "min": 0.0,
+          "max": 0.1682
+        },
+        "wrist_gap_med": {
+          "n": 15,
+          "mean": 0.0797,
+          "median": 0.073,
+          "p90": 0.1055,
+          "min": 0.0454,
+          "max": 0.1503
+        },
+        "wrist_gap_bad": {
+          "n": 15,
+          "mean": 0.0649,
+          "median": 0.029,
+          "p90": 0.1835,
+          "min": 0.0,
+          "max": 0.2615
+        },
+        "bone_cv3d": {
+          "n": 15,
+          "mean": 0.3226,
+          "median": 0.3263,
+          "p90": 0.4019,
+          "min": 0.1971,
+          "max": 0.4332
+        },
+        "bone_cv2d": {
+          "n": 15,
+          "mean": 0.741,
+          "median": 0.4459,
+          "p90": 0.6924,
+          "min": 0.2388,
+          "max": 4.8741
+        },
+        "joint_bad": {
+          "n": 15,
+          "mean": 0.2401,
+          "median": 0.1932,
+          "p90": 0.3665,
+          "min": 0.1084,
+          "max": 0.4608
+        },
+        "palm_flip": {
+          "n": 15,
+          "mean": 7.2667,
+          "median": 7.0,
+          "p90": 11.6,
+          "min": 1.0,
+          "max": 18.0
+        },
+        "out_of_frame": {
+          "n": 15,
+          "mean": 0.0753,
+          "median": 0.0755,
+          "p90": 0.1716,
+          "min": 0.0,
+          "max": 0.1964
+        },
+        "palm_px": {
+          "n": 15,
+          "mean": 24.6856,
+          "median": 25.7464,
+          "p90": 30.9425,
+          "min": 17.4282,
+          "max": 32.5678
+        },
+        "overlap": {
+          "n": 15,
+          "mean": 0.0869,
+          "median": 0.0517,
+          "p90": 0.1662,
+          "min": 0.0,
+          "max": 0.4286
+        },
+        "recall_overlap": {
+          "n": 11,
+          "mean": 0.9545,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 0.5,
+          "max": 1.0
+        },
+        "ms_frame": {
+          "n": 15,
+          "mean": 139.0967,
+          "median": 129.4,
+          "p90": 159.03,
+          "min": 122.7,
+          "max": 160.8
+        },
+        "kept_frames": {
+          "n": 15,
+          "mean": 48.7333,
+          "median": 44.0,
+          "p90": 64.8,
+          "min": 33.0,
+          "max": 76.0
+        },
+        "jit_h_raw": {
+          "n": 15,
+          "mean": 0.281,
+          "median": 0.289,
+          "p90": 0.3761,
+          "min": 0.1653,
+          "max": 0.4318
+        },
+        "jit_h_smooth": {
+          "n": 15,
+          "mean": 0.0836,
+          "median": 0.0748,
+          "p90": 0.1143,
+          "min": 0.0432,
+          "max": 0.136
+        },
+        "jit_a_raw": {
+          "n": 15,
+          "mean": 0.0612,
+          "median": 0.0544,
+          "p90": 0.0957,
+          "min": 0.0289,
+          "max": 0.1041
+        },
+        "jit_a_smooth": {
+          "n": 15,
+          "mean": 0.0255,
+          "median": 0.0244,
+          "p90": 0.0319,
+          "min": 0.016,
+          "max": 0.0363
+        },
+        "z_floor": {
+          "n": 15,
+          "mean": 0.0006,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0088
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "example",
+        "gloss": "ΠΑΡΑΔΕΙΓΜΑ",
+        "prev_score": 61.64,
+        "prev_hs": 28.26,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 59.68,
+        "clip_hs": 29.75,
+        "clip_palm": 18.64,
+        "src_passed": false,
+        "src_score": 54.83,
+        "src_hs": 32.53,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 29.7 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 32.5 > 25"
+        ]
+      },
+      {
+        "id": "g-09061fe2",
+        "gloss": "ΦΟΊΝΙΚΑΣ",
+        "prev_score": 49.84,
+        "prev_hs": 36.43,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 49.72,
+        "clip_hs": 36.1,
+        "clip_palm": 29.55,
+        "src_passed": false,
+        "src_score": 44.28,
+        "src_hs": 38.89,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 36.1 > 25"
+        ],
+        "src_fail_reasons": [
+          "palm_orient_deg: 34.7 > 30",
+          "handshape_deg: 38.9 > 25",
+          "worst_finger_deg: 42.5 > 40"
+        ]
+      },
+      {
+        "id": "g-14de48b5",
+        "gloss": "ΚΑΘΡΈΦΤΗΣ ΓΙΑ ΠΊΣΩ ΟΡΑΤΌΤΗΤΑ",
+        "prev_score": 52.4,
+        "prev_hs": 35.47,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 53.18,
+        "clip_hs": 34.8,
+        "clip_palm": 21.93,
+        "src_passed": false,
+        "src_score": 49.35,
+        "src_hs": 36.82,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 34.8 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 36.8 > 25",
+          "worst_finger_deg: 40.4 > 40"
+        ]
+      },
+      {
+        "id": "g-1d8a6063",
+        "gloss": "ΑΝΑΚΟΥΦΊΖΩ",
+        "prev_score": 53.99,
+        "prev_hs": 33.34,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 53.54,
+        "clip_hs": 33.73,
+        "clip_palm": 25.75,
+        "src_passed": false,
+        "src_score": 50.04,
+        "src_hs": 36.14,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 33.7 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 36.1 > 25"
+        ]
+      },
+      {
+        "id": "g-55e9e12b",
+        "gloss": "ΑΠΛΆ",
+        "prev_score": 55.62,
+        "prev_hs": 32.64,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 51.68,
+        "clip_hs": 34.95,
+        "clip_palm": 25.33,
+        "src_passed": false,
+        "src_score": 54.5,
+        "src_hs": 33.01,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 35 > 25",
+          "worst_finger_deg: 41 > 40"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 33 > 25"
+        ]
+      },
+      {
+        "id": "g-56e442c7",
+        "gloss": "ΕΠΙΜΈΛΕΙΑ",
+        "prev_score": 56.23,
+        "prev_hs": 32.8,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 58.45,
+        "clip_hs": 30.83,
+        "clip_palm": 22.87,
+        "src_passed": false,
+        "src_score": 54.11,
+        "src_hs": 33.54,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 30.8 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 33.5 > 25"
+        ]
+      },
+      {
+        "id": "g-66ec6e50",
+        "gloss": "ΑΎΞΗΣΗ",
+        "prev_score": 53.7,
+        "prev_hs": 33.78,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 55.28,
+        "clip_hs": 32.57,
+        "clip_palm": 25.64,
+        "src_passed": false,
+        "src_score": 56.84,
+        "src_hs": 30.35,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 32.6 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 30.3 > 25"
+        ]
+      },
+      {
+        "id": "g-75718615",
+        "gloss": "ΡΗΧΌΣ",
+        "prev_score": 51.67,
+        "prev_hs": 35.7,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 51.08,
+        "clip_hs": 35.58,
+        "clip_palm": 25.53,
+        "src_passed": false,
+        "src_score": 45.63,
+        "src_hs": 35.47,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 35.6 > 25"
+        ],
+        "src_fail_reasons": [
+          "palm_orient_deg: 34.3 > 30",
+          "handshape_deg: 35.5 > 25"
+        ]
+      },
+      {
+        "id": "g-790b9601",
+        "gloss": "ΤΟΥΛΊΠΑ",
+        "prev_score": 54.03,
+        "prev_hs": 33.39,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 51.97,
+        "clip_hs": 35.03,
+        "clip_palm": 26.53,
+        "src_passed": false,
+        "src_score": 44.27,
+        "src_hs": 39.76,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 35 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 39.8 > 25",
+          "worst_finger_deg: 42.6 > 40"
+        ]
+      },
+      {
+        "id": "g-90d417d6",
+        "gloss": "ΦΏΚΙΑ",
+        "prev_score": 44.79,
+        "prev_hs": 40.99,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 45.2,
+        "clip_hs": 40.63,
+        "clip_palm": 32.69,
+        "src_passed": false,
+        "src_score": 35.85,
+        "src_hs": 47.82,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "palm_orient_deg: 32.7 > 30",
+          "handshape_deg: 40.6 > 25",
+          "worst_finger_deg: 41.9 > 40"
+        ],
+        "src_fail_reasons": [
+          "palm_orient_deg: 35.1 > 30",
+          "handshape_deg: 47.8 > 25",
+          "worst_finger_deg: 49.4 > 40"
+        ]
+      },
+      {
+        "id": "g-92170f26",
+        "gloss": "ΑΠΟΛΎΤΩΣ",
+        "prev_score": 54.72,
+        "prev_hs": 33.28,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 54.61,
+        "clip_hs": 33.39,
+        "clip_palm": 19.1,
+        "src_passed": false,
+        "src_score": 47.92,
+        "src_hs": 37.39,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 33.4 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 37.4 > 25",
+          "worst_finger_deg: 43.9 > 40"
+        ]
+      },
+      {
+        "id": "g-9a4dc187",
+        "gloss": "ΜΙΚΡΌ ΚΎΤΤΑΡΟ",
+        "prev_score": 54.09,
+        "prev_hs": 32.91,
+        "signcheck": "warn",
+        "clip_passed": false,
+        "clip_score": 56.82,
+        "clip_hs": 31.17,
+        "clip_palm": 27.09,
+        "src_passed": false,
+        "src_score": 50.85,
+        "src_hs": 35.36,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 31.2 > 25"
+        ],
+        "src_fail_reasons": [
+          "palm_orient_deg: 30.7 > 30",
+          "handshape_deg: 35.4 > 25"
+        ]
+      },
+      {
+        "id": "g-dc6f4238",
+        "gloss": "ΕΥΘΎΣ",
+        "prev_score": 53.48,
+        "prev_hs": 33.67,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 55.22,
+        "clip_hs": 32.06,
+        "clip_palm": 28.83,
+        "src_passed": false,
+        "src_score": 47.0,
+        "src_hs": 36.27,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 32.1 > 25"
+        ],
+        "src_fail_reasons": [
+          "palm_orient_deg: 31.9 > 30",
+          "handshape_deg: 36.3 > 25",
+          "worst_finger_deg: 41.2 > 40"
+        ]
+      },
+      {
+        "id": "g-e04c359e",
+        "gloss": "ΣΚΆΠΤΩ",
+        "prev_score": 52.51,
+        "prev_hs": 33.92,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 51.48,
+        "clip_hs": 34.81,
+        "clip_palm": 30.11,
+        "src_passed": false,
+        "src_score": 49.59,
+        "src_hs": 35.63,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "palm_orient_deg: 30.1 > 30",
+          "handshape_deg: 34.8 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 35.6 > 25"
+        ]
+      },
+      {
+        "id": "g-fa98a27e",
+        "gloss": "ΔΊΠΛΑ",
+        "prev_score": 61.92,
+        "prev_hs": 27.31,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 64.43,
+        "clip_hs": 25.21,
+        "clip_palm": 15.82,
+        "src_passed": false,
+        "src_score": 57.05,
+        "src_hs": 30.41,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 25.2 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 30.4 > 25"
+        ]
+      }
+    ]
+  },
+  "wilor": {
+    "track_run": "wilor_sts_wilor",
+    "built": 15,
+    "build_errors": {},
+    "evaluated": 15,
+    "signcheck_counts": {
+      "ok": 15
+    },
+    "sa1_clip_pass": "7/15",
+    "sa1_src_pass": "5/15",
+    "gate_pass": "4/15",
+    "clip_hs_median": 26.46,
+    "clip_score_median": 63.57,
+    "src_hs_median": 33.0,
+    "src_score_median": 55.93,
+    "track_summary": {
+      "kind": "track",
+      "items": 15,
+      "measured": 15,
+      "failed": [],
+      "metrics": {
+        "pose_found": {
+          "n": 15,
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "hand_recall_R": {
+          "n": 15,
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "hand_recall_L": {
+          "n": 14,
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "gap_max": {
+          "n": 15,
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "id_switch": {
+          "n": 15,
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "id_disagree": {
+          "n": 15,
+          "mean": 0.0034,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0508
+        },
+        "wrist_gap_med": {
+          "n": 15,
+          "mean": 0.0837,
+          "median": 0.0747,
+          "p90": 0.1228,
+          "min": 0.0425,
+          "max": 0.149
+        },
+        "wrist_gap_bad": {
+          "n": 15,
+          "mean": 0.0473,
+          "median": 0.0286,
+          "p90": 0.0947,
+          "min": 0.0,
+          "max": 0.2609
+        },
+        "bone_cv3d": {
+          "n": 15,
+          "mean": 0.1787,
+          "median": 0.1631,
+          "p90": 0.247,
+          "min": 0.0806,
+          "max": 0.4219
+        },
+        "bone_cv2d": {
+          "n": 15,
+          "mean": 0.7999,
+          "median": 0.4191,
+          "p90": 1.0454,
+          "min": 0.2328,
+          "max": 5.0085
+        },
+        "joint_bad": {
+          "n": 15,
+          "mean": 0.1805,
+          "median": 0.1519,
+          "p90": 0.2816,
+          "min": 0.0641,
+          "max": 0.5596
+        },
+        "palm_flip": {
+          "n": 15,
+          "mean": 1.6667,
+          "median": 1.0,
+          "p90": 4.6,
+          "min": 0.0,
+          "max": 5.0
+        },
+        "out_of_frame": {
+          "n": 15,
+          "mean": 0.1394,
+          "median": 0.1186,
+          "p90": 0.2287,
+          "min": 0.0385,
+          "max": 0.3167
+        },
+        "palm_px": {
+          "n": 15,
+          "mean": 27.3487,
+          "median": 30.8546,
+          "p90": 34.5285,
+          "min": 10.5844,
+          "max": 37.0031
+        },
+        "overlap": {
+          "n": 15,
+          "mean": 0.1029,
+          "median": 0.0862,
+          "p90": 0.2179,
+          "min": 0.0,
+          "max": 0.4286
+        },
+        "recall_overlap": {
+          "n": 12,
+          "mean": 0.9583,
+          "median": 1.0,
+          "p90": 1.0,
+          "min": 0.5,
+          "max": 1.0
+        },
+        "ms_frame": {
+          "n": 15,
+          "mean": 152.19,
+          "median": 157.7,
+          "p90": 158.63,
+          "min": 134.45,
+          "max": 162.6
+        },
+        "kept_frames": {
+          "n": 15,
+          "mean": 48.7333,
+          "median": 46.0,
+          "p90": 62.2,
+          "min": 35.0,
+          "max": 76.0
+        },
+        "jit_h_raw": {
+          "n": 15,
+          "mean": 0.1444,
+          "median": 0.1387,
+          "p90": 0.222,
+          "min": 0.0572,
+          "max": 0.2243
+        },
+        "jit_h_smooth": {
+          "n": 15,
+          "mean": 0.0497,
+          "median": 0.0447,
+          "p90": 0.0749,
+          "min": 0.0179,
+          "max": 0.0777
+        },
+        "jit_a_raw": {
+          "n": 15,
+          "mean": 0.0408,
+          "median": 0.039,
+          "p90": 0.054,
+          "min": 0.0276,
+          "max": 0.0588
+        },
+        "jit_a_smooth": {
+          "n": 15,
+          "mean": 0.0222,
+          "median": 0.022,
+          "p90": 0.0284,
+          "min": 0.0139,
+          "max": 0.0306
+        },
+        "z_floor": {
+          "n": 15,
+          "mean": 0.0006,
+          "median": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0086
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "example",
+        "gloss": "ΠΑΡΑΔΕΙΓΜΑ",
+        "prev_score": 61.64,
+        "prev_hs": 28.26,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 72.46,
+        "clip_hs": 20.1,
+        "clip_palm": 11.89,
+        "src_passed": false,
+        "src_score": 65.82,
+        "src_hs": 25.18,
+        "gate_passed": false,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": [
+          "handshape_deg: 25.2 > 25"
+        ]
+      },
+      {
+        "id": "g-09061fe2",
+        "gloss": "ΦΟΊΝΙΚΑΣ",
+        "prev_score": 49.84,
+        "prev_hs": 36.43,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 52.56,
+        "clip_hs": 35.04,
+        "clip_palm": 18.48,
+        "src_passed": false,
+        "src_score": 45.98,
+        "src_hs": 39.88,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 35 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 39.9 > 25",
+          "worst_finger_deg: 44.3 > 40"
+        ]
+      },
+      {
+        "id": "g-14de48b5",
+        "gloss": "ΚΑΘΡΈΦΤΗΣ ΓΙΑ ΠΊΣΩ ΟΡΑΤΌΤΗΤΑ",
+        "prev_score": 52.4,
+        "prev_hs": 35.47,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 58.75,
+        "clip_hs": 30.05,
+        "clip_palm": 22.07,
+        "src_passed": false,
+        "src_score": 50.27,
+        "src_hs": 36.18,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 30.1 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 36.2 > 25",
+          "worst_finger_deg: 42.6 > 40"
+        ]
+      },
+      {
+        "id": "g-1d8a6063",
+        "gloss": "ΑΝΑΚΟΥΦΊΖΩ",
+        "prev_score": 53.99,
+        "prev_hs": 33.34,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 40.18,
+        "clip_hs": 45.29,
+        "clip_palm": 18.47,
+        "src_passed": false,
+        "src_score": 20.54,
+        "src_hs": 61.02,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 45.3 > 25",
+          "worst_finger_deg: 50 > 40"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 61 > 25",
+          "worst_finger_deg: 66.2 > 40"
+        ]
+      },
+      {
+        "id": "g-55e9e12b",
+        "gloss": "ΑΠΛΆ",
+        "prev_score": 55.62,
+        "prev_hs": 32.64,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 79.44,
+        "clip_hs": 15.21,
+        "clip_palm": 7.17,
+        "src_passed": true,
+        "src_score": 72.89,
+        "src_hs": 20.05,
+        "gate_passed": true,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": []
+      },
+      {
+        "id": "g-56e442c7",
+        "gloss": "ΕΠΙΜΈΛΕΙΑ",
+        "prev_score": 56.23,
+        "prev_hs": 32.8,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 66.58,
+        "clip_hs": 24.96,
+        "clip_palm": 13.88,
+        "src_passed": false,
+        "src_score": 55.93,
+        "src_hs": 33.07,
+        "gate_passed": false,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": [
+          "handshape_deg: 33.1 > 25"
+        ]
+      },
+      {
+        "id": "g-66ec6e50",
+        "gloss": "ΑΎΞΗΣΗ",
+        "prev_score": 53.7,
+        "prev_hs": 33.78,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 63.57,
+        "clip_hs": 26.46,
+        "clip_palm": 18.03,
+        "src_passed": true,
+        "src_score": 65.94,
+        "src_hs": 23.84,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 26.5 > 25"
+        ],
+        "src_fail_reasons": []
+      },
+      {
+        "id": "g-75718615",
+        "gloss": "ΡΗΧΌΣ",
+        "prev_score": 51.67,
+        "prev_hs": 35.7,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 84.12,
+        "clip_hs": 10.94,
+        "clip_palm": 7.15,
+        "src_passed": true,
+        "src_score": 74.78,
+        "src_hs": 17.82,
+        "gate_passed": true,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": []
+      },
+      {
+        "id": "g-790b9601",
+        "gloss": "ΤΟΥΛΊΠΑ",
+        "prev_score": 54.03,
+        "prev_hs": 33.39,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 57.19,
+        "clip_hs": 30.51,
+        "clip_palm": 26.8,
+        "src_passed": false,
+        "src_score": 50.96,
+        "src_hs": 34.83,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 30.5 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 34.8 > 25",
+          "worst_finger_deg: 42.1 > 40"
+        ]
+      },
+      {
+        "id": "g-90d417d6",
+        "gloss": "ΦΏΚΙΑ",
+        "prev_score": 44.79,
+        "prev_hs": 40.99,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 68.7,
+        "clip_hs": 21.92,
+        "clip_palm": 18.19,
+        "src_passed": false,
+        "src_score": 61.4,
+        "src_hs": 27.89,
+        "gate_passed": false,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": [
+          "handshape_deg: 27.9 > 25"
+        ]
+      },
+      {
+        "id": "g-92170f26",
+        "gloss": "ΑΠΟΛΎΤΩΣ",
+        "prev_score": 54.72,
+        "prev_hs": 33.28,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 61.43,
+        "clip_hs": 28.01,
+        "clip_palm": 17.98,
+        "src_passed": false,
+        "src_score": 50.75,
+        "src_hs": 36.09,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 28 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 36.1 > 25",
+          "worst_finger_deg: 41.2 > 40"
+        ]
+      },
+      {
+        "id": "g-9a4dc187",
+        "gloss": "ΜΙΚΡΌ ΚΎΤΤΑΡΟ",
+        "prev_score": 54.09,
+        "prev_hs": 32.91,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 59.69,
+        "clip_hs": 28.63,
+        "clip_palm": 21.96,
+        "src_passed": false,
+        "src_score": 53.61,
+        "src_hs": 33.0,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 28.6 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 33 > 25"
+        ]
+      },
+      {
+        "id": "g-dc6f4238",
+        "gloss": "ΕΥΘΎΣ",
+        "prev_score": 53.48,
+        "prev_hs": 33.67,
+        "signcheck": "ok",
+        "clip_passed": false,
+        "clip_score": 58.17,
+        "clip_hs": 29.94,
+        "clip_palm": 24.18,
+        "src_passed": false,
+        "src_score": 42.8,
+        "src_hs": 41.73,
+        "gate_passed": false,
+        "clip_fail_reasons": [
+          "handshape_deg: 29.9 > 25"
+        ],
+        "src_fail_reasons": [
+          "handshape_deg: 41.7 > 25",
+          "worst_finger_deg: 44 > 40"
+        ]
+      },
+      {
+        "id": "g-e04c359e",
+        "gloss": "ΣΚΆΠΤΩ",
+        "prev_score": 52.51,
+        "prev_hs": 33.92,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 82.48,
+        "clip_hs": 11.6,
+        "clip_palm": 10.15,
+        "src_passed": true,
+        "src_score": 74.99,
+        "src_hs": 16.97,
+        "gate_passed": true,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": []
+      },
+      {
+        "id": "g-fa98a27e",
+        "gloss": "ΔΊΠΛΑ",
+        "prev_score": 61.92,
+        "prev_hs": 27.31,
+        "signcheck": "ok",
+        "clip_passed": true,
+        "clip_score": 74.01,
+        "clip_hs": 19.12,
+        "clip_palm": 8.5,
+        "src_passed": true,
+        "src_score": 67.54,
+        "src_hs": 23.59,
+        "gate_passed": true,
+        "clip_fail_reasons": [],
+        "src_fail_reasons": []
+      }
+    ]
+  }
+}

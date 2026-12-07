@@ -371,7 +371,8 @@ def wait_for_gpu_vram(min_free_mb: int = 4096, max_wait_s: int = 300) -> int | N
 
 
 def run_chrome_eval(run_dir: Path, kind: str, total: int, *, use_gpu: bool = True,
-                    chrome_exe: str = "", timeout_s: int = 7200, min_vram_mb: int = 4096) -> float:
+                    chrome_exe: str = "", timeout_s: int = 7200, min_vram_mb: int = 4096,
+                    wilor: bool = False) -> float:
     """Drive web/eval.html in headless Chrome for a track or rig job. Returns elapsed seconds."""
     left = R.remaining(run_dir)
     if left == 0:
@@ -381,7 +382,7 @@ def run_chrome_eval(run_dir: Path, kind: str, total: int, *, use_gpu: bool = Tru
         if free_mb is not None:
             print(f"  [gpu] nvidia-smi free VRAM: {free_mb} MB", flush=True)
     port = R.free_port()
-    srv = R.serve(run_dir, port, wilor=False)
+    srv = R.serve(run_dir, port, wilor=wilor)
     url = f"http://127.0.0.1:{port}/eval.html"
     exe = chrome_exe or F.find_chrome()
     import shutil

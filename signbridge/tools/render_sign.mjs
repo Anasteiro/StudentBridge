@@ -14,6 +14,7 @@ const [text, outDir = "render_out", ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? Number(rest[i + 1]) : d; };
 const EVERY = opt("--every", 150), COUNT = opt("--count", 24), PORT = opt("--port", 9333);
 const sizeArg = rest.indexOf("--size") >= 0 ? rest[rest.indexOf("--size") + 1] : "420,560";   // e.g. --size 900,1000
+const avatarArg = rest.indexOf("--avatar") >= 0 ? rest[rest.indexOf("--avatar") + 1] : "";
 if (!text) { console.error('usage: node tools/render_sign.mjs "text" out_dir'); process.exit(2); }
 const BROWSERS = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium",
@@ -44,7 +45,8 @@ try {
   await send("Page.enable");
   const [vw, vh] = sizeArg.split(",").map(Number);                // a fixed viewport: headless Chrome shrank it mid-run
   await send("Emulation.setDeviceMetricsOverride", { width: vw, height: vh, deviceScaleFactor: 1, mobile: false });
-  await send("Page.navigate", { url: `http://127.0.0.1:8000/embed?play=${encodeURIComponent(text)}` });
+  const avQ = avatarArg ? `&avatar=${encodeURIComponent(avatarArg)}` : "";
+  await send("Page.navigate", { url: `http://127.0.0.1:8000/embed?play=${encodeURIComponent(text)}${avQ}` });
   // wait until a sign is actually playing (the word card appears), then capture
   for (let i = 0; i < 80; i++) {
     const r = await send("Runtime.evaluate", { expression: "(document.getElementById('now')||{}).textContent||''", returnByValue: true });

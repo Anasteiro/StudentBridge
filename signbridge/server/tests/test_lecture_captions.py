@@ -62,3 +62,38 @@ def test_whisper_artifacts_are_removed_before_saving():
             {"start": 645.0, "end": 646.0, "text": " 들"}]
     out = lecture_asr.clean_captions(segs, "Διάλεξη πανεπιστημίου: Γραμμική Άλγεβρα (K03).")
     assert [s["text"] for s in out] == ["το Δ No στην Κ."]
+
+
+def test_progressive_cues_published_before_completion(monkeypatch):
+    import threading
+    gate = threading.Event()
+    seg1 = types.SimpleNamespace(start=0.5, end=2.0, text="Καλημέρα >>:", no_speech_prob=0.0, avg_logprob=-0.2)
+    seg2 = types.SimpleNamespace(start=3.0, end=4.0, text="Ξεκινάμε", no_speech_prob=0.0, avg_logprob=-0.2)
+
+    class Model:
+        def transcribe(self, audio, **kw):
+            def gen():
+                yield seg1
+                gate.wait(timeout=5)
+                yield seg2
+            return gen(), None
+    fake_speech = types.SimpleNamespace(get_model=lambda: Model(), BEAM=1, MODEL_NAME="fake", DEVICE="cpu")
+    monkeypatch.setitem(sys.modules, "speech", fake_speech)
+    monkeypatch.setattr(L, "_decode", lambda url, job: np.zeros(L.SR * 6, dtype=np.float32))
+    j = c.post("/api/lecture-captions", json={"url": "https://uniflix.uoa.gr/media/prog.mp4"}).json()
+    try:
+        mid = None
+        for _ in range(100):
+            mid = c.get(f"/api/lecture-captions/{j['id']}").json()
+            if mid.get("cues"):
+                break
+            time.sleep(0.02)
+        assert mid["state"] == "speech" and mid["cues"] == [{"start": 0.5, "end": 2.0, "text": "Καλημέρα"}]
+    finally:
+        gate.set()
+    for _ in range(100):
+        done = c.get(f"/api/lecture-captions/{j['id']}").json()
+        if done["state"] == "done":
+            break
+        time.sleep(0.02)
+    assert done["state"] == "done" and len(done["cues"]) == 2

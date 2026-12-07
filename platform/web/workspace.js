@@ -189,9 +189,18 @@
     return sec > 0 && sec < 6 * 3600 ? sec : 0;
   }
 
+  function cueIndexAt(cues, t, partial) {
+    if (!cues || !cues.length) return -1;
+    if (partial && t > cues[cues.length - 1].end + 4) return -1;
+    var lo = 0, hi = cues.length - 1, best = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (cues[mid].start <= t) { best = mid; lo = mid + 1; } else hi = mid - 1; }
+    return best;
+  }
+
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       startFromHash: startFromHash,
+      cueIndexAt: cueIndexAt,
       UNCLEAR_LABEL: UNCLEAR_LABEL,
       renderSignNote: renderSignNote,
       orderMaterials: orderMaterials,
@@ -211,7 +220,7 @@
   var reduced = matchMedia("(prefers-reduced-motion: reduce)");
   var S = {cues: [], blocks: [], align: {}, cue: -1, block: null, video: null, duration: 0,
            playing: false, t: 0, base: 0, sign: false, adapted: false, signer: null, signReady: false, signOrigin: "",
-           userScrolled: 0, jobs: {}, loaded: false, shownTitle: "", vidTimer: null};
+           userScrolled: 0, jobs: {}, loaded: false, shownTitle: "", vidTimer: null, captionsInProgress: false};
 
   var ICO_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>';
   var ICO_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
@@ -381,9 +390,10 @@
       box.className = "mkcap";
       $("cues-box").prepend(box);
     }
-    if (state.state === "done") { box.remove(); reload(); return; }
+    if (state.state === "done") { S.captionsInProgress = false; box.remove(); reload(); return; }
     var mins = S.lessonSeconds ? Math.round(S.lessonSeconds / 60) : 0;
     if (state.state === "none" || state.state === "error" || state.state === "cancelled") {
+      S.captionsInProgress = false;
       box.innerHTML = '<p class="mkcap-title">Η νοηματική δεν είναι ακόμα έτοιμη για αυτή τη διάλεξη</p>' +
         "<p>Ο χαρακτήρας ΕΝΓ ακολουθεί την ομιλία του διδάσκοντα. Ετοιμάζεται μία φορά, τοπικά.</p>" +
         '<p class="hint">Σε αυτόν τον υπολογιστή' + (mins ? " (περίπου " + mins + " λεπτά ομιλίας)" : "") +
@@ -399,9 +409,22 @@
       };
       return;
     }
+    S.captionsInProgress = true;
+    if (Array.isArray(state.cues) && state.cues.length > S.cues.length) {
+      S.cues = state.cues;
+      S.duration = Math.max(S.duration, state.duration || 0, S.cues[S.cues.length - 1].end);
+      $("seek").max = S.duration || 1;
+      if ($("cues-loading")) $("cues-loading").hidden = true;
+      if ($("nocues")) $("nocues").remove();
+      autoNote({captions_auto: true});
+      tick();
+    }
+    var readyHint = S.cues.length
+      ? " Μπορείς να πατήσεις Αναπαραγωγή τώρα — τα έτοιμα τμήματα νοηματίζονται ήδη."
+      : " Μπορείς να βλέπεις το βίντεο στο μεταξύ.";
     box.innerHTML = '<p class="mkcap-title">Προετοιμασία νοηματικής…</p><progress max="1" value="' + (state.progress || 0) +
       '"></progress><p class="hint" role="status">' + esc(state.label || "Αναγνώριση ομιλίας") + " · " + Math.round((state.progress || 0) * 100) +
-      "%. Μπορείς να βλέπεις το βίντεο στο μεταξύ.</p>";
+      "%." + readyHint + "</p>";
   }
   function pollCaptions() {
     fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/captions").then(function (r) { return r.json(); }).then(function (st) {
@@ -411,9 +434,12 @@
   }
   function reload() {
     fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/content").then(function (r) { return r.json(); }).then(function (c) {
+      var prevText = (S.cue >= 0 && S.cues[S.cue]) ? S.cues[S.cue].text : "";
       S.cues = c.cues; S.blocks = c.blocks; S.align = c.alignment;
       if (S.cues.length) S.duration = Math.max(S.duration, S.cues[S.cues.length - 1].end);
-      S.cue = -2; S.block = null;
+      var ni = cueAt(now());
+      S.cue = (ni >= 0 && S.cues[ni] && S.cues[ni].text === prevText) ? ni : -2;
+      S.block = null;
       drawCues(); drawNotes(c.materials); autoNote(c.lesson); tick();
     });
   }
@@ -429,9 +455,7 @@
 
   /* ------------------------------------------------------------------ the tick */
   function cueAt(t) {
-    var lo = 0, hi = S.cues.length - 1, best = -1;
-    while (lo <= hi) { var mid = (lo + hi) >> 1; if (S.cues[mid].start <= t) { best = mid; lo = mid + 1; } else hi = mid - 1; }
-    return best;
+    return cueIndexAt(S.cues, t, S.captionsInProgress);
   }
   function blockAt(t) {
     var cur = null;

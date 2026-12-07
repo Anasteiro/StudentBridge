@@ -175,3 +175,18 @@ test("#t= in the study-space address opens the lecture at that second (demo link
   assert.equal(startFromHash("#t=abc"), 0);
   assert.equal(startFromHash("#t=999999"), 0);
 });
+
+test("cueIndexAt signs ready progressive cues and ignores future unprocessed timestamps", () => {
+  const { cueIndexAt } = require("../workspace.js");
+  const cues = [
+    { start: 1.0, end: 3.0, text: "Πρώτη" },
+    { start: 5.0, end: 8.0, text: "Δεύτερη" },
+  ];
+  assert.equal(cueIndexAt(cues, 0.5, true), -1);
+  assert.equal(cueIndexAt(cues, 2.0, true), 0);
+  assert.equal(cueIndexAt(cues, 6.0, true), 1);
+  // Scrubbing well past the 15% processed region does not replay the last processed cue
+  assert.equal(cueIndexAt(cues, 20.0, true), -1);
+  // Once complete (partial = false), normal end-of-lecture behavior stays unchanged
+  assert.equal(cueIndexAt(cues, 20.0, false), 1);
+});

@@ -63,8 +63,8 @@ def is_real_word(word: str, stems: set[str] = frozenset()) -> bool:
 # «διανύσματα» (K03 live runs: 20 of 97 non-word occurrences). Compared on a Greek phonetic key (ι η υ ει οι -> i,
 # ε αι -> e, ο ω -> o, ου -> u, μπ ντ γκ γγ -> b d g g, double letters single), one inflectional ending off,
 # a non-word is replaced by the lecture term it sounds like - only if it is close (<= TERM_MAX) and clearly closer than
-# any other term (TERM_MARGIN). Tuned on those 24 non-words: the true corrections scored <= 0.36, the closest wrong
-# one 0.44. Not yet checked on another lecture.
+# any other term (TERM_MARGIN). Tuned on K03 (true <= 0.36, plus «διευθύνσματα» len 11 d=4; wrong >= 0.44).
+# Checked on K04 Programming: requiring length >= 9 when edit distance >= 3 prevents «παραστήσω» -> «χαρακτήρες» (d=3, len 8).
 TERM_MAX, TERM_MARGIN = 0.38, 0.10
 _PAIRS = [("ου", "u"), ("ει", "i"), ("οι", "i"), ("υι", "i"), ("αι", "e"), ("μπ", "b"), ("ντ", "d"), ("γκ", "g"),
           ("γγ", "g"), ("τσ", "c"), ("τζ", "j"), ("αυ", "av"), ("ευ", "ev")]
@@ -96,7 +96,17 @@ def closest_term(word: str, terms: list[str]) -> str | None:
     k = sound_key(word)
     if len(k) < 5:
         return None
-    scored = sorted((_lev(k, sound_key(t)) / max(len(k), len(sound_key(t))), t) for t in terms if t)
+    scored = []
+    for t in terms:
+        if not t:
+            continue
+        kt = sound_key(t)
+        m = max(len(k), len(kt))
+        d = _lev(k, kt)
+        if d >= 3 and m < 9:
+            continue
+        scored.append((d / m, t))
+    scored.sort()
     if not scored or scored[0][0] > TERM_MAX:
         return None
     if len(scored) > 1 and scored[1][0] - scored[0][0] < TERM_MARGIN and fold(scored[1][1])[:6] != fold(scored[0][1])[:6]:

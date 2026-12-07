@@ -1,0 +1,146 @@
+{
+  "total_clips": 3041,
+  "valid_clips": 3041,
+  "feature_dim": 1186,
+  "rep5_eval": {
+    "split": "rep5_heldout",
+    "classes": 307,
+    "train_n": 2472,
+    "test_n": 569,
+    "top1": 0.717,
+    "top5": 0.8858,
+    "top10": 0.942,
+    "proto_top1": 0.5905
+  },
+  "signer7_eval": {
+    "split": "signer7_heldout",
+    "classes": 306,
+    "train_n": 2736,
+    "test_n": 304,
+    "top1": 0.4967,
+    "top5": 0.7105,
+    "top10": 0.7961,
+    "proto_top1": 0.3421
+  },
+  "library_audit": {
+    "overlapping_clips": 289,
+    "lib_top1": 0.5536,
+    "lib_top5": 0.7336,
+    "lib_top10": 0.7889,
+    "median_rank": 1,
+    "flagged_mismatch_count": 51,
+    "worst_10": [
+      {
+        "id": "ds-276",
+        "lib_gloss": "ΥΠΑΛΛΗΛΟΣ",
+        "target_gsl_gloss": "ΥΠΑΛΛΗΛΟΣ",
+        "source": "dictasign:gsl_276",
+        "rank": 258,
+        "pred_top1_gloss": "ΜΕΤΑΦΕΡΩ",
+        "target_cos": -0.2645,
+        "top1_cos": 0.545,
+        "score_margin": 0.2856
+      },
+      {
+        "id": "ds-670",
+        "lib_gloss": "ΦΤΩΧΟΣ",
+        "target_gsl_gloss": "ΦΤΩΧΟΣ",
+        "source": "dictasign:gsl_670",
+        "rank": 255,
+        "pred_top1_gloss": "ΕΣΥ",
+        "target_cos": -0.276,
+        "top1_cos": 0.5039,
+        "score_margin": 0.3272
+      },
+      {
+        "id": "ds-514",
+        "lib_gloss": "ΜΗΧΑΝΗ",
+        "target_gsl_gloss": "ΜΗΧΑΝΗ",
+        "source": "dictasign:gsl_514",
+        "rank": 249,
+        "pred_top1_gloss": "ΟΜΑΔΑ",
+        "target_cos": 0.0135,
+        "top1_cos": 0.5633,
+        "score_margin": 0.3675
+      },
+      {
+        "id": "ds-422",
+        "lib_gloss": "ΝΟΣΟΚΟΜΕΙΟ",
+        "target_gsl_gloss": "ΝΟΣΟΚΟΜΕΙΟ",
+        "source": "dictasign:gsl_422",
+        "rank": 193,
+        "pred_top1_gloss": "ΜΑΚΑΡΟΝΙΑ",
+        "target_cos": -0.2424,
+        "top1_cos": 0.556,
+        "score_margin": 0.3507
+      },
+      {
+        "id": "ds-654",
+        "lib_gloss": "ΧΑΠΙ",
+        "target_gsl_gloss": "ΧΑΠΙ",
+        "source": "dictasign:gsl_654",
+        "rank": 181,
+        "pred_top1_gloss": "ΤΟΠΟΘΕΤΩ",
+        "target_cos": 0.0805,
+        "top1_cos": 0.5191,
+        "score_margin": 0.2997
+      },
+      {
+        "id": "prove",
+        "lib_gloss": "ΑΠΟΔΕΙΞΗ",
+        "target_gsl_gloss": "ΑΠΟΔΕΙΞΗ",
+        "source": "dictasign:gsl_691",
+        "rank": 173,
+        "pred_top1_gloss": "ΟΜΑΔΑ",
+        "target_cos": 0.0903,
+        "top1_cos": 0.375,
+        "score_margin": 0.2432
+      },
+      {
+        "id": "ds-944",
+        "lib_gloss": "ΠΑΝΤΕΛΟΝΙ",
+        "target_gsl_gloss": "ΠΑΝΤΕΛΟΝΙ",
+        "source": "dictasign:gsl_944",
+        "rank": 163,
+        "pred_top1_gloss": "ΩΡΑ",
+        "target_cos": -0.1603,
+        "top1_cos": 0.363,
+        "score_margin": 0.235
+      },
+      {
+        "id": "after",
+        "lib_gloss": "ΜΕΤΑ",
+        "target_gsl_gloss": "ΜΕΤΑ",
+        "source": "dictasign:gsl_907",
+        "rank": 158,
+        "pred_top1_gloss": "ΤΟΠΟΘΕΤΩ",
+        "target_cos": 0.0321,
+        "top1_cos": 0.6511,
+        "score_margin": 0.3791
+      },
+      {
+        "id": "ds-622",
+        "lib_gloss": "ΙΔΙΟΚΤΗΤΗΣ",
+        "target_gsl_gloss": "ΙΔΙΟΚΤΗΤΗΣ",
+        "source": "dictasign:gsl_622",
+        "rank": 158,
+        "pred_top1_gloss": "ΕΣΥ",
+        "target_cos": 0.17,
+        "top1_cos": 0.6127,
+        "score_margin": 0.3439
+      },
+      {
+        "id": "ds-833",
+        "lib_gloss": "ΣΠΟΡ",
+        "target_gsl_gloss": "ΣΠΟΡ",
+        "source": "dictasign:gsl_833",
+        "rank": 151,
+        "pred_top1_gloss": "ΜΑΚΑΡΟΝΙΑ",
+        "target_cos": 0.1179,
+        "top1_cos": 0.6054,
+        "score_margin": 0.4076
+      }
+    ]
+  },
+  "elapsed_s": 4.03
+}

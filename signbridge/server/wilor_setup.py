@@ -22,7 +22,7 @@ VPY = VENV / ("Scripts/python.exe" if WIN else "bin/python")
 
 # Exact versions that are known to work together (WiLoR-mini asks for torch <= 2.5 and Python 3.10).
 TORCH = ["torch==2.5.1", "torchvision==0.20.1"]
-PACKAGES = ["numpy==1.26.4", "scipy==1.13.1", "six", "opencv-python==4.10.0.84", "smplx==0.1.28", "timm==0.9.16",
+PACKAGES = ["numpy==1.26.4", "scipy==1.13.1", "six", "dill", "opencv-python==4.10.0.84", "smplx==0.1.28", "timm==0.9.16",
             "einops", "ultralytics==8.1.34", "huggingface_hub", "scikit-image", "roma"]
 # Pure-Python projects that have no proper installer; pinned to the exact commits that were reviewed.
 ZIPS = {

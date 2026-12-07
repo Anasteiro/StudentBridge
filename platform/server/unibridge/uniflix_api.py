@@ -253,6 +253,9 @@ def build_router(lib: Library, lessons: LessonStore, profile: ProfileStore, data
         if job["state"] in ("error", "cancelled"):
             with jlock:
                 caption_jobs.pop(lid, None)
-        return {k: job.get(k) for k in ("state", "progress", "label", "duration")}
+        out = {k: job.get(k) for k in ("state", "progress", "label", "duration")}
+        if job.get("cues"):
+            out["cues"] = job["cues"]
+        return out
 
     return r

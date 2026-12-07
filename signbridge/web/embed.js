@@ -209,7 +209,9 @@
 
   fetch("/api/avatars").then(function (r) { return r.json(); }).then(function (list) {
     // The default character only (own uploaded characters are used when the parent asks for one).
-    var def = (list || []).filter(function (a) { return !a.custom; })[0];
+    var avMatch = window.parent === window && /[?&]avatar=([\w\-]+)/.exec(location.search);
+    var wanted = avMatch && (list || []).find(function (a) { return a.id === avMatch[1] || a.name === avMatch[1]; });
+    var def = wanted || (list || []).filter(function (a) { return !a.custom; })[0];
     return def ? player.enableAvatar(def.url) : null;
   }).catch(function () { /* cards and clips still work without the character */ }).then(function () {
     // The parent may not have sent anything yet: announce to every allowed origin; only the real parent receives it.

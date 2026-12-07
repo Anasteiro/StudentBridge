@@ -64,15 +64,14 @@ No AI attribution anywhere. Lecture transcripts and term lists stay out of git (
 - Lexicon: promote_overlay goes through lexicon.add_recording; reconcile_repairs fixed 202 of 208 changed_file
   (research copy). clipprep finds faces for poses/<id>.vN.json.
 
-## LEFT (in priority order)
-1. Owner's private repo: run, dry run first, `tools/register_unlisted.py` then
-   `tools/reconcile_repairs.py --backup server/backups/promote-20261124-152836` (both have --apply).
-2. Remaining 6 changed_file + lec_* signs with no active version: inspect by hand.
-3. STS general-word import prepared, NOT run: research/sts_plan_general.json (local only: STS data stays out of git) (185 frequent words, forced to the
-   general «Γλώσσα» video). Run tools/sts_pipeline.py --plan research/sts_plan_general.json, then promote_overlay.
-   Excluded on purpose (wrong sense): ακμή (acne), πλευρό (rib), συνεκτικός, βάση (needs a Deaf teacher's choice).
-4. STS hand error (~19 deg): not limits; try WiLoR re-tracking of the worst clips (research/flagged_signs.csv).
-5. T8 recogniser: needs tracking of 3,041 GSL isolated clips first.
-6. T7 realistic avatar: run Blender steps in research/avatar/README.md by hand.
-7. Term correction recall on a second lecture with its own term list; ClearNotes A/B on more paragraphs.
-8. Deaf signer review: flagged signs, grammar [RULE] references, every "unreviewed" sign.
+## State (7 Dec) — DONE
+- Lexicon: private repo synced with `register_unlisted.py --apply` (`1,136` registered) and `reconcile_repairs.py` updated to accept multiple `--backup` directories and `active_version: None` records -> `0` `changed_file` errors in both repos (`lexicon.py check` exit 0).
+- STS general-word import (`research/sts_plan_general.json`, 185 words): `185/185` tracked (`8.55 s/video`, `signcheck` `168 ok / 14 warn / 3 broken`, SA1 clip `89/185` / src `35/185`, `11/185` passed every strict gate) -> all `11` promoted via `tools/promote_overlay.py --apply`.
+- WiLoR re-tracking (`signbridge/server/wilor_setup.py` + `dill`, `tools/sts_pipeline.py`, `research/tools/wilor_ab.py`): RTX 3060 selftest `116 ms`/image; 15-clip A/B (`research/wilor_ab_report.json`) improved full gate `0/15 -> 4/15`, SA1 clip `0/15 -> 7/15`, median clip handshape error `33.73° -> 26.46°`, `bone_cv3d` `0.3226 -> 0.1787`, `palm_flip` `7.27 -> 1.67`. Promoted the `4` gate-passed repairs (`g-55e9e12b` `απλά`, `g-75718615`, `g-e04c359e`, `g-fa98a27e`) as `v2` (`pending: compare at /review`).
+- T8 GSL isolated tracking & recogniser (`research/tools/gsl_iso_track.py`, `research/tools/gsl_recogniser.py`): tracked all `3,041` unpacked clips in `C:\signdata\gsl_iso` (`2.72 clips/s`); held-out `rep5` (`307` classes, `2472/569`): `71.70%` Top-1 / `88.58%` Top-5 / `94.20%` Top-10; unseen `signer7` (`306` classes, `2736/304`): `49.67%` Top-1 / `71.05%` Top-5; cross-domain audit of `289` overlapping library clips (`certh_dataset` `75.88%` Top-1 / `98.49%` Top-10 vs `dictasign` `10.0%` Top-1), saving `51` flagged mismatches to `research/t8_flagged_signs.csv`.
+- T7 realistic avatar (`research/avatar/rocketbox_to_vrm.py`): built `rocketbox-female.vrm` in Blender 4.2.3 (`52` ARKit shape keys, `sw=0.344`); SA1 60-clip replay `56/60` pass (`93.3%`), median `84.39`; added `?avatar=` & `render_sign.mjs --avatar`.
+- Lecture ASR & ClearNotes: fixed false term match `παραστήσω -> χαρακτήρες` (`d=3, len<9`) on second lecture (K04, 6,272 words) in `wordcheck.py`; ran `easy_ab.py` on `30` course PDF paragraphs (guard accepted `7/30` old `18.99 -> 8.23` words/sentence, `4/30` new).
+- Progressive lecture signing (`lecture_asr.py`, `uniflix_api.py`, `workspace.js`): incrementally publishes cleaned Whisper cues while captioning is still running so learners can sign/scrub processed segments immediately.
+
+## LEFT (human review required)
+- Deaf signer review: flagged signs (`research/flagged_signs.csv`, `research/t8_flagged_signs.csv`), the 4 WiLoR `v2` pending repairs at `/review`, grammar `[RULE]` references, and unreviewed signs.

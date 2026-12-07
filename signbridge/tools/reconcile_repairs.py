@@ -27,13 +27,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "server"))
 import lexicon as L  # noqa: E402
 import lexicon_migrate as M  # noqa: E402
+import signcheck  # noqa: E402
 
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
 
-def plan(signs: Path, backup_poses: Path) -> tuple[list[dict], list[dict]]:
+def plan(signs: Path, backup_poses: Path | list[Path]) -> tuple[list[dict], list[dict]]:
+    dirs = [backup_poses] if isinstance(backup_poses, Path) else list(backup_poses)
     lex = L.load(signs) or {"signs": {}}
     todo, left = [], []
     for e in L.check(signs):
@@ -43,15 +45,21 @@ def plan(signs: Path, backup_poses: Path) -> tuple[list[dict], list[dict]]:
         rec = lex["signs"].get(sid) or {}
         live = L.active_file(rec)
         v = next((x for x in rec.get("versions", []) if x.get("file") == live), None)
-        b = backup_poses / Path(live or "").name
+        if not v and rec.get("versions"):
+            v = rec["versions"][0]
+            live = v.get("file")
         if not v or not live:
-            left.append({"id": sid, "why": "no active version"})
-        elif not b.is_file():
+            left.append({"id": sid, "why": "no registered version"})
+            continue
+        cands = [d / Path(live).name for d in dirs if (d / Path(live).name).is_file()]
+        if not cands:
             left.append({"id": sid, "why": "original not in the backup"})
-        elif L.sha256_file(b) != v["sha256"]:
+            continue
+        match = next((b for b in cands if L.sha256_file(b) == v["sha256"]), None)
+        if not match:
             left.append({"id": sid, "why": "backup differs from the registered recording"})
         else:
-            todo.append({"id": sid, "file": live, "version": v["version"], "backup": b})
+            todo.append({"id": sid, "file": live, "version": v["version"], "backup": match})
     return todo, left
 
 
@@ -65,18 +73,20 @@ def apply(signs: Path, todo: list[dict]) -> Path:
         repaired = json.loads(cur.read_text(encoding="utf-8"))
         v, created = L.add_recording(signs, t["id"], repaired, provenance=M.provenance_of(repaired, cur.name),
                                      created_by="reconcile_repairs",
-                                     note=f"mechanical repair of v{t['version']} (promote_repairs, 24 Nov)")
+                                     note=f"reconciled change over v{t['version']}")
         shutil.copy2(t["backup"], cur)                                    # v1 verifies again
+        should_activate = signcheck.check_pose(repaired).get("verdict") != "broken"
         with L.transaction(signs) as lx:
             rec = lx["signs"][t["id"]]
             new = L.version(rec, v["version"])
             if new["status"] == "pending":
                 new["status"] = "unreviewed"
             before = rec.get("active_version")
-            rec["active_version"] = v["version"]
+            if before is not None or should_activate:
+                rec["active_version"] = v["version"]
             L._log(rec, "migrated", v["version"], "pending", new["status"],
                    "repaired motion that already played; original restored as its own version", by="system")
-            if before != v["version"]:
+            if rec.get("active_version") == v["version"] and before != v["version"]:
                 L._log(rec, "activated", v["version"], before, v["version"], "", by="system")
         t["new_version"] = v["version"]
     return bk
@@ -85,11 +95,11 @@ def apply(signs: Path, todo: list[dict]) -> Path:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--signs", default=str(ROOT / "server" / "signs"))
-    ap.add_argument("--backup", required=True, help="the promote_repairs backup folder (holds poses/)")
+    ap.add_argument("--backup", action="append", required=True, help="backup folder holding poses/ (repeatable)")
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
     signs = Path(a.signs)
-    todo, left = plan(signs, Path(a.backup) / "poses")
+    todo, left = plan(signs, [Path(b) / "poses" for b in a.backup])
     print(f"{len(todo)} sign(s) to reconcile; {len(left)} left alone")
     for x in left:
         print(f"  left: {x['id']}  {x['why']}")

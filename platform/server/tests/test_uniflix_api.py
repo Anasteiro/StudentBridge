@@ -162,3 +162,21 @@ def test_lesson_from_an_older_parser_gets_its_lecturer_back(env):
     n = len(env["net"].calls)
     assert env["c"].post(f"/api/uniflix/lectures/{vid}/open?course_id={cid}").json()["lecturers"] == fresh["lecturers"]
     assert len(env["net"].calls) == n                                        # filled once: no more requests
+
+
+def test_progressive_cues_returned_while_captioning_in_progress(env, monkeypatch):
+    cid = course(env["lib"], "K04", "K04 Εισαγωγή στον Προγραμματισμό (2026)", ["Θανάσης Αυγερινός"])
+    env["c"].get(f"/api/library/courses/{cid}/uniflix")
+    vid = "6af6d3fcdcc976a7bf982912"
+    lesson = env["c"].post(f"/api/uniflix/lectures/{vid}/open?course_id={cid}").json()
+
+    def fake_local(url, method="GET", body=None, timeout=5.0):
+        if method == "POST":
+            return {"id": "j2", "state": "queued", "progress": 0, "label": ""}
+        return {"id": "j2", "state": "speech", "progress": 0.4, "label": "Αναγνώριση ομιλίας…", "duration": 600.0,
+                "cues": [{"start": 1.0, "end": 3.5, "text": "Καλημέρα σας"}]}
+    monkeypatch.setattr(uniflix_api, "_local", fake_local)
+    assert env["c"].post(f"/api/lessons/{lesson['id']}/captions").json()["state"] == "queued"
+    mid = env["c"].get(f"/api/lessons/{lesson['id']}/captions").json()
+    assert mid["state"] == "speech" and mid["progress"] == 0.4
+    assert mid["cues"] == [{"start": 1.0, "end": 3.5, "text": "Καλημέρα σας"}]

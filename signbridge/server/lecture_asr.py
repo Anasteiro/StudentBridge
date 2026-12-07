@@ -125,10 +125,17 @@ def _run(job: dict, prompt: str) -> None:
                     raise InterruptedError
                 if getattr(s, "no_speech_prob", 0) > 0.8 and getattr(s, "avg_logprob", 0) < -1.0:
                     continue
-                out.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text})
+                raw_item = {"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text}
+                out.append(raw_item)
+                cleaned = clean_caption_text(s.text)
+                if re.search(r"[^\W\d_]", cleaned):
+                    # Publish progressive cues as each Whisper segment finishes so playback can sign immediately.
+                    cues = list(job.get("cues") or ())
+                    cues.append({"start": raw_item["start"], "end": raw_item["end"], "text": cleaned})
+                    job["cues"] = cues
                 job["progress"] = round(0.25 + 0.75 * min(1.0, s.end / max(total, 1)), 3)
             out = clean_captions(out, prompt)
-            job.update(state="done", progress=1.0, label="", vtt=to_vtt(out), segments=len(out),
+            job.update(state="done", progress=1.0, label="", vtt=to_vtt(out), cues=out, segments=len(out),
                        model=f"{speech.MODEL_NAME} ({'GPU' if speech.DEVICE == 'cuda' else 'CPU'})",
                        seconds=round(time.time() - job["started"], 1))
         except InterruptedError:
@@ -146,7 +153,7 @@ def start(url: str, prompt: str = "") -> dict:
                 return j
         jid = uuid.uuid4().hex[:12]
         job = {"id": jid, "url": url, "state": "queued", "progress": 0.0, "label": "Σε αναμονή…",
-               "started": time.time(), "duration": 0.0}
+               "started": time.time(), "duration": 0.0, "cues": []}
         JOBS[jid] = job
         if len(JOBS) > 50:  # forget the oldest finished jobs
             for k in [k for k, v in JOBS.items() if v["state"] in ("done", "error", "cancelled")][:10]:
@@ -156,4 +163,7 @@ def start(url: str, prompt: str = "") -> dict:
 
 
 def public(job: dict) -> dict:
-    return {k: v for k, v in job.items() if k not in ("cancel",)}
+    out = {k: v for k, v in job.items() if k not in ("cancel",)}
+    if "cues" in out:
+        out["cues"] = list(out["cues"])
+    return out

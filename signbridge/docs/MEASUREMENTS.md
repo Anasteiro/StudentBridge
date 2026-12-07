@@ -675,8 +675,36 @@ With zero-phase hand smoothing (sigma 1.2 frames) and faster finger following: 2
 finger limits off changes nothing (STS 19.0 deg) and wrist limit off only CERTH (15.8 -> 15.2). The rest is in the
 landmarks themselves (2D->3D lifting) or the bone proportions; next: re-track the worst STS hands with WiLoR.
 
-## Lexicon integrity (6 Dec)
+## Lexicon integrity (6–7 Dec)
 The 208 lexicon changed_file errors: 206 were poses that tools/promote_repairs.py copied over registered recordings
 (24 Nov). tools/reconcile_repairs.py stored each repaired motion as its own version (active, what plays is unchanged)
-and restored the original from the promotion backup (checksums verified). changed_file errors 208 -> 6. promote_overlay
-now adds new versions through the lexicon instead of overwriting (root cause of both this and the 1,131 unlisted signs).
+and restored the original from the promotion backup (checksums verified). changed_file errors 208 -> 6; extending `reconcile_repairs.py` across multiple `--backup` folders and `active_version: None` records resolved the remaining 6 (`who`, `g-8f6674c2`, `g-cff7c716`, `lec_opinion`, `lec_algorithm`, `lec_like`) -> **0** `changed_file` errors in both repos (`lexicon.py check` exit 0). promote_overlay now adds new versions through the lexicon instead of overwriting.
+
+## STS general-word batch (`sts_general`, 7 Dec)
+185/185 frequent Greek words from `research/sts_plan_general.json` tracked in headless GPU Chrome (`8.55 s/video` mean, `8.08 s` median, `1632.4 s` wall):
+- `signcheck`: `168 ok / 14 warn / 3 broken` (`90.8% ok`, `98.4%` not-broken).
+- SA1 (`clip -> avatar`): `89/185 (48.1%)`, median score `64.41`.
+- SA1 (`source -> avatar`): `35/185 (18.9%)`, median score `55.26` (`wrist 0.096 sw`, `palm 19.31 deg`, `hs 30.9 deg`).
+- SA2 hold agreement: `clip 79/185 (42.7%)`, `source 61/185 (33.0%)`.
+- Full strict gate: `11/185 (5.9%)` passed every gate and were promoted into `server/signs/`.
+
+## WiLoR vs RTMW on worst STS handshape failures (7 Dec)
+Selftest on RTX 3060 (`float16`): `116 ms` per picture. Paired A/B (`research/tools/wilor_ab.py`, `eval_runs/wilor_sts_subset.json`) on 15 worst/highest-use STS clips flagged with `handshape_deg > 25` in `research/flagged_signs.csv`:
+
+| Run | Built | Full gate | SA1 clip pass | SA1 src pass | Clip hs median | Clip score median | Src hs median | `signcheck` |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Baseline (RTMW) | 15/15 | 0/15 | 0/15 | 0/15 | 33.73° | 53.54 | 35.63° | 14 ok, 1 warn |
+| Candidate (RTMW + WiLoR) | 15/15 | **4/15** | **7/15** | **5/15** | **26.46°** | **63.57** | **33.0°** | **15/15 ok** |
+
+Paired `compare.py` 95% bootstrap improvements (candidate vs baseline): `bone_cv3d` `0.3226 -> 0.1787`, `palm_flip` `7.267 -> 1.667`, `joint_bad` `0.2401 -> 0.1805`, `jit_h_raw` `0.281 -> 0.1444`, `jit_h_smooth` `0.08357 -> 0.04972`, `gap_max` `0.2667 -> 0`, `id_disagree` `0.02649 -> 0.003387`; cost `+13.09 ms/frame` (`139.1 -> 152.2 ms`). Notable fix: `g-55e9e12b` (`ΑΠΛΆ`, 42 uses in sample lectures) dropped from `32.64°` (`34.95°` base) to **`15.21°`** (`SA1` score `79.44`). The 4 full-gate passers (`g-55e9e12b`, `g-75718615`, `g-e04c359e`, `g-fa98a27e`) were promoted as `v2` (`pending: compare at /review`).
+
+## T8 GSL isolated recogniser & library audit (7 Dec)
+Tracked all `3,041` unpacked clips in `C:\signdata\gsl_iso` on CPU (`research/tools/gsl_iso_track.py`, 6 workers, `2.72 clips/s`, `1118.1 s`) using `rig_node.mjs` + canonical `112`-dim `fidelity.py` features (`28.19 MB` `.npz`). Standardized RBF+Linear Kernel Ridge + Cosine Prototype recogniser (`1186` dims, `research/tools/gsl_recogniser.py`, `4.03 s`):
+- Held-out `rep5` (`307` classes, `2,472` train / `569` test): **Top-1 `71.70%`**, **Top-5 `88.58%`**, **Top-10 `94.20%`** (centroid baseline `59.05%`).
+- Unseen `signer7` (`306` classes, `2,736` train / `304` test): **Top-1 `49.67%`**, **Top-5 `71.05%`**, **Top-10 `79.61%`** (centroid `34.21%`).
+- Cross-domain library audit (`289` overlapping `library.json` signs): overall Top-1 `55.36%`, Top-5 `73.36%`, Top-10 `78.89%`, median rank `1`; `certh_dataset` (`n=199`) hit **Top-1 `75.88%` / Top-5 `93.47%` / Top-10 `98.49%`**, while `dictasign` (`n=90`) hit `10.0%` Top-1 (`35.56%` Top-10) due to domain differences; `51` mismatches (`rank > 10`, `target_cos < 0.35`) saved in `research/t8_flagged_signs.csv`.
+
+## T7 Realistic avatar & second-lecture / ClearNotes checks (7 Dec)
+- Built `rocketbox-female.vrm` (`research/avatar/rocketbox_to_vrm.py`, Blender 4.2.3, `52` ARKit shape keys, `sw=0.344`); SA1 60-clip replay (`eval_runs/sa1_rocketbox_sample`): `56/60` pass (`93.3%`), median `84.39`.
+- Second-lecture term correction check (K04 Programming, `6,272` words): caught false match `παραστήσω -> χαρακτήρες` (`0.375`, `d=3`, `len=8`); rejecting `d >= 3 and max(len) < 9` eliminated the false positive while keeping legitimate long-word fixes (`ΣΤΙΒΑ -> στοίβα`, `ακυραίους -> ακέραιοι`).
+- ClearNotes Easy-to-Read A/B (`research/tools/easy_ab.py`) on `30` course PDF Greek paragraphs: original `18.99` words/sentence (`2.08` clauses/sentence); strict hallucination guard accepted `7/30` old (`8.23` words/sentence, `1.28` clauses) and `4/30` new (`8.47` words/sentence, `1.33` clauses).
