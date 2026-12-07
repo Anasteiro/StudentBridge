@@ -574,8 +574,10 @@ body.ws main{max-width:none;padding:0;display:flex;flex-direction:column;min-hei
 .pane-notes .pane-b{padding:var(--sp-5) clamp(var(--sp-4),2.5vw,var(--sp-6))}
 
 .player-wrap{padding:var(--sp-3) var(--sp-3) 0;background:var(--bg);flex:none}
-.player{background:var(--sunk);color:var(--ink);aspect-ratio:16/9;display:grid;place-items:center;position:relative;
+.player{--player-max-h:42vh;background:var(--sunk);color:var(--ink);aspect-ratio:16/9;width:100%;max-height:var(--player-max-h);margin-inline:auto;display:grid;place-items:center;position:relative;
   border-radius:var(--r-m);overflow:hidden;border:1px solid var(--rule)}
+.ws-grid.no-notes .player{--player-max-h:56vh}
+.player.has-video{max-width:min(100%,calc(var(--player-max-h) * 16 / 9))}
 .player.has-frame{background:var(--letterbox);border-color:var(--stage-rule)}
 .player video{width:100%;height:100%;object-fit:contain;background:var(--letterbox);display:block}
 .player video[hidden]{display:none}
@@ -683,7 +685,8 @@ body.ws main{max-width:none;padding:0;display:flex;flex-direction:column;min-hei
 @media (max-width:1060px){
   body.ws{height:auto;overflow:visible}
   body.ws main{overflow:visible}
-  .ws-grid,.ws-grid.no-sign{grid-template-columns:1fr}
+  .ws-grid,.ws-grid.no-sign,.ws-grid.no-notes{grid-template-columns:1fr}
+  .player,.player.has-video,.ws-grid.no-notes .player,.ws-grid.no-notes .player.has-video{max-height:none;max-width:100%}
   .pane{border-right:0;border-bottom:1px solid var(--rule)}
   .pane-b{max-height:60vh}
   #ad-frame{height:65vh}
@@ -969,8 +972,8 @@ body[data-page=how] main{padding-top:var(--sp-1);padding-bottom:var(--sp-3)}
 /* ---------------------------------------------------------------------------------------------- 1280x720 projector polish */
 @media (max-height:760px){
   body.ws .player-wrap{padding:var(--sp-2) var(--sp-3) 0}
-  body.ws .player{max-height:29vh}
-  body.ws .ws-grid.no-notes .player{max-height:56vh}   /* notes hidden: the video takes the room */
+  body.ws .player{--player-max-h:29vh}
+  body.ws .ws-grid.no-notes .player{--player-max-h:56vh}   /* notes hidden: the video takes the room */
   body.ws .controls{padding:var(--sp-2) var(--sp-3)}
   body.ws .pane-b{padding:var(--sp-3)}
   body.ws .mkcap{padding:var(--sp-3);gap:var(--sp-1);margin-bottom:var(--sp-2)}
